@@ -496,24 +496,78 @@ $("#wordBtn").onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Word file downloaded");
 };
 
-/* ---------- Publish portfolio (localStorage now; Supabase-ready shape) ---------- */
+/* ---------- Publish portfolio (Supabase cloud + localStorage fallback/cache) ----------
+   Cloud table: public.portfolios (slug text primary key, data jsonb,
+   created_at timestamptz default now) — see supabase-portfolios.sql.
+   The whole record is stored in the `data` jsonb column, so a published
+   link (#/p/<slug>) opens on any device. localStorage remains a cache /
+   offline fallback if the cloud save or load fails. */
 function slugify(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"my-portfolio"}
-$("#publishBtn").onclick=()=>{
- const slug=slugify(state.data.name);
+function supabaseHeaders(extra={}){
+ return Object.assign({
+   "apikey":CONFIG.SUPABASE_ANON_KEY,
+   "Authorization":"Bearer "+CONFIG.SUPABASE_ANON_KEY
+ },extra);
+}
+function cachePortfolioLocal(record){
+ try{
+   const all=JSON.parse(localStorage.getItem("rb_portfolios")||"{}");
+   all[record.slug]=record;
+   localStorage.setItem("rb_portfolios",JSON.stringify(all));
+ }catch(e){/* storage full/blocked — cloud copy is the source of truth */}
+}
+function readPortfolioLocal(slug){
+ try{return JSON.parse(localStorage.getItem("rb_portfolios")||"{}")[slug]||null}
+ catch(e){return null}
+}
+async function cloudSavePortfolio(record){
+ const res=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/portfolios",{
+   method:"POST",
+   headers:supabaseHeaders({
+     "Content-Type":"application/json",
+     "Prefer":"resolution=merge-duplicates,return=minimal"
+   }),
+   body:JSON.stringify([{slug:record.slug,data:record}])
+ });
+ if(!res.ok)throw new Error("Supabase save failed ("+res.status+")");
+}
+async function cloudLoadPortfolio(slug){
+ const url=CONFIG.SUPABASE_URL+"/rest/v1/portfolios?slug=eq."
+   +encodeURIComponent(slug)+"&select=data";
+ const res=await fetch(url,{headers:supabaseHeaders({"Accept":"application/json"})});
+ if(!res.ok)throw new Error("Supabase load failed ("+res.status+")");
+ const rows=await res.json();
+ return (Array.isArray(rows)&&rows[0]&&rows[0].data)?rows[0].data:null;
+}
+$("#publishBtn").onclick=async()=>{
+ const btn=$("#publishBtn"),slug=slugify(state.data.name);
  const record={slug,templateId:state.template.id,accent:state.accent,font:state.font,
    fontSize:state.fontSize,density:state.density,sections:state.sections,show:state.show,
    data:JSON.parse(JSON.stringify(state.data)),publishedAt:new Date().toISOString()};
- const all=JSON.parse(localStorage.getItem("rb_portfolios")||"{}");
- all[slug]=record;localStorage.setItem("rb_portfolios",JSON.stringify(all));
+ cachePortfolioLocal(record);
+ btn.disabled=true;const oldText=btn.textContent;btn.textContent="Publishing…";
+ let cloudOk=false;
+ try{await cloudSavePortfolio(record);cloudOk=true}
+ catch(e){cloudOk=false}
+ btn.disabled=false;btn.textContent=oldText;
  location.hash="#/p/"+slug;
- toast("Portfolio published — free live link ready");
+ toast(cloudOk
+   ?"Portfolio published — your free live link works on any device"
+   :"Saved on this device only — cloud publish failed, please try Publish again");
 };
-function renderPortfolio(slug){
- const all=JSON.parse(localStorage.getItem("rb_portfolios")||"{}");
- const rec=all[slug],box=$("#portfolio");
+let portfolioLoadToken=0;
+async function renderPortfolio(slug){
+ const token=++portfolioLoadToken,box=$("#portfolio");
  $("#site").style.display="none";box.classList.add("open");
+ box.innerHTML=`<div class="wrap" style="padding:60px 16px"><h2>Loading portfolio…</h2>
+   <p class="sub">Fetching this live portfolio, one moment.</p></div>`;
+ let rec=null;
+ try{rec=await cloudLoadPortfolio(slug);if(rec)cachePortfolioLocal(rec)}
+ catch(e){rec=null}
+ if(token!==portfolioLoadToken)return; /* user navigated away meanwhile */
+ if(!rec)rec=readPortfolioLocal(slug);
  if(!rec){box.innerHTML=`<div class="wrap" style="padding:60px 16px"><h2>Portfolio not found</h2>
-   <p class="sub">This link has not been published on this device yet.</p><a class="btn" href="#top">Build yours free</a></div>`;return}
+   <p class="sub">This portfolio link has not been published yet, or it could not be loaded. Check the link, or build yours free.</p><a class="btn" href="#top">Build yours free</a></div>`;return}
  const tpl=TEMPLATES.find(t=>t.id===rec.templateId)||TEMPLATES[0],d=rec.data,accent=rec.accent;
  const saved={sections:state.sections,show:state.show};state.sections=rec.sections;state.show=rec.show;
  const cv=renderCV(tpl,d,{accent,font:rec.font,fontSize:rec.fontSize,density:rec.density});
