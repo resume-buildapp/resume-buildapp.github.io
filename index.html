@@ -3,60 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume Builder — 200+ Free Templates, Canva-Style Editor & Live Portfolio</title>
-<meta name="description" content="Pick from 200+ free resume templates, edit Canva-style, check your ATS score, download PDF/Word, and publish your CV as a live portfolio website.">
+<title>Folivex — Your Career. Your Canvas. | Free Resume & Portfolio Builder</title>
+<meta name="description" content="Folivex: create stunning resumes and professional portfolio websites with ease. 480 free templates, Canva-style editor, ATS score, PDF/Word download and a live portfolio link.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#4f46e5;--brand2:#06b6d4;--ok:#16a34a;--card:#fff}
+:root{--ink:#0b1026;--navy:#070b24;--navy2:#0d1233;--mut:#64748b;--line:#e6e8f5;--bg:#f6f7ff;--brand:#7c3aed;--brand2:#a855f7;--vio:#6d28d9;--ok:#16a34a;--card:#fff}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;height:64px}
-.logo{font-weight:900;font-size:21px;letter-spacing:-.5px}
-.logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav nav{display:flex;gap:16px;margin-left:auto;font-size:14px;font-weight:600;color:#334155}
-.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--brand);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn.green{background:var(--ok)}
-.btn.small{padding:7px 11px;font-size:13px;border-radius:8px}
-.hero{padding:56px 0 34px;text-align:center;background:radial-gradient(800px 340px at 50% -80px,#c7d2fe,transparent),radial-gradient(600px 300px at 85% 0,#a5f3fc,transparent)}
-.hero h1{font-size:clamp(32px,5.4vw,58px);line-height:1.05;letter-spacing:-1.5px;max-width:880px;margin:0 auto}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);font-size:17px;max-width:720px;margin:16px auto 22px;line-height:1.6}
-.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
-section{padding:42px 0}
-h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.8px}
-.sub{color:var(--mut);margin:8px 0 20px;line-height:1.6}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.step b.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;margin-bottom:10px}
-.step p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:5px}
+body{font-family:Poppins,Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.grad{background:linear-gradient(92deg,#8b5cf6,#c084fc 55%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;background:linear-gradient(92deg,#7c3aed,#a855f7);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center;box-shadow:0 10px 24px rgba(124,58,237,.35)}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.small{padding:8px 16px;font-size:13.5px}
+.btn.green{background:linear-gradient(92deg,#7c3aed,#a855f7)}
+header{position:sticky;top:0;z-index:60;background:rgba(7,11,36,.96);backdrop-filter:blur(10px);color:#fff}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.5px;color:#fff}
+.fmark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#6d28d9);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:23px;color:#fff;flex:none;box-shadow:0 8px 18px rgba(168,85,247,.45)}
+.fmark.sm{width:30px;height:30px;font-size:19px;border-radius:8px}
+.nav nav{display:flex;gap:24px;margin-left:18px;font-size:14.5px;font-weight:500;color:#e7e9ff}
+.nav nav a:hover{color:#c4b5fd}
+.nav .sp{flex:1}
+.iconbtn{background:transparent;border:0;color:#fff;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:hover{background:rgba(255,255,255,.12)}
+.loginlink{color:#fff;font-weight:600;font-size:14px;background:none;border:0}
+/* HERO */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(168,85,247,.5),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(124,58,237,.45),transparent 60%),linear-gradient(160deg,#070b24,#0d1233 60%,#150a38);color:#fff;padding:64px 0 76px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
+.hero-brand{display:flex;align-items:center;gap:16px;font-size:clamp(38px,4.6vw,58px);font-weight:800;letter-spacing:-1px}
+.hero-brand .fmark{width:64px;height:64px;font-size:42px;border-radius:16px}
+.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.04;letter-spacing:-1.6px;margin:14px 0 18px;font-weight:800}
+.hero p.lead{color:#c9cdf5;font-size:17px;line-height:1.65;max-width:520px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 26px}
+.social{display:flex;align-items:center;gap:12px;color:#c9cdf5;font-size:13.5px;line-height:1.45}
+.avatars{display:flex}
+.avatars span{width:38px;height:38px;border-radius:50%;border:2.5px solid #141a45;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;margin-left:-9px}
+.avatars span:first-child{margin-left:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#e7e9ff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600}
+.hero-visual{position:relative;min-height:520px}
+.mock-resume{position:absolute;left:0;top:56px;width:300px;background:#fff;color:var(--ink);border-radius:18px;padding:24px;transform:rotate(-7deg);box-shadow:0 30px 60px rgba(0,0,0,.45);z-index:2}
+.mock-resume .who{display:flex;gap:14px;align-items:center}
+.mock-resume .face{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#312e81,#a855f7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.mock-resume h3{font-size:20px}.mock-resume .role2{color:var(--brand);font-size:13px;font-weight:600}
+.mock-resume h4{font-size:13px;margin:18px 0 6px}
+.mock-resume p{font-size:11.5px;color:var(--mut);line-height:1.55}
+.bar{height:7px;border-radius:99px;background:#e9e7ff;margin:7px 0;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#c084fc)}
+.mock-portfolio{position:absolute;right:0;top:0;width:390px;max-width:78%;background:linear-gradient(150deg,#1b1145,#3b1470 70%,#6d28d9);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:30px;transform:rotate(5deg);box-shadow:0 34px 70px rgba(0,0,0,.5);color:#fff}
+.mock-portfolio .browser{display:flex;gap:6px;margin-bottom:20px}.mock-portfolio .browser i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5)}
+.mock-portfolio h3{font-size:34px;line-height:1.12;letter-spacing:-.8px}
+.mock-portfolio p{color:#ddd6fe;margin:10px 0 18px;line-height:1.55;font-size:14.5px}
+.chip-float{position:absolute;background:linear-gradient(140deg,#7c3aed,#9333ea);color:#fff;border-radius:16px;padding:16px 18px;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 22px 44px rgba(109,40,217,.5);z-index:3;display:flex;flex-direction:column;gap:8px;min-width:128px}
+.chip-float.white{background:#fff;color:var(--ink)}
+.chip-float svg{width:24px;height:24px}
+.cf1{right:26px;top:296px;transform:rotate(4deg)}
+.cf2{right:158px;top:398px;transform:rotate(-4deg)}
+.cf3{left:120px;bottom:0;transform:rotate(-3deg);flex-direction:row;align-items:center;min-width:0}
+/* SECTIONS */
+section{padding:64px 0}
+.pill-label{display:inline-block;background:#ede9fe;color:var(--vio);font-weight:700;font-size:13px;border-radius:999px;padding:7px 16px;margin-bottom:16px}
+h2{font-size:clamp(28px,3.8vw,44px);letter-spacing:-1px;line-height:1.15;font-weight:800}
+.sub{color:var(--mut);margin:12px 0 26px;line-height:1.65;font-size:16px}
+.center{text-align:center}.center .sub{max-width:680px;margin-left:auto;margin-right:auto}
+.features{background:linear-gradient(180deg,#f3f1ff,#fff)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(76,29,149,.06)}
+.feat .fic{width:54px;height:54px;border-radius:16px;background:#ede9fe;color:var(--vio);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.feat .fic svg{width:26px;height:26px}
+.feat h3{font-size:18px;margin-bottom:8px}.feat p{color:var(--mut);line-height:1.6;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.step b.num{display:inline-flex;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.step p{color:var(--mut);font-size:14px;line-height:1.6;margin-top:6px}
+/* TEMPLATES */
+.tpl-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;margin-bottom:34px}
+.checklist{list-style:none;margin:20px 0 26px;display:grid;gap:12px;font-weight:600}
+.checklist li{display:flex;gap:10px;align-items:center}
+.checklist .ck{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.checklist .ck svg{width:14px;height:14px}
+.fan{position:relative;height:360px}
+.fan .mock-resume{width:250px}
+.fan .f1{left:6%;top:52px;transform:rotate(-11deg);opacity:.92}
+.fan .f2{left:32%;top:26px;transform:rotate(-3deg);background:#171233;color:#fff;z-index:2}
+.fan .f2 p{color:#c9cdf5}.fan .f3{left:56%;top:44px;transform:rotate(7deg);z-index:3}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.search{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tcard{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s;text-align:left;padding:0;width:100%}
-.tcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.12)}
-.tcard.sel{border-color:var(--brand);box-shadow:0 0 0 3px #c7d2fe}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 17px;font-weight:700;font-size:13.5px}
+.chip.on{background:linear-gradient(92deg,#7c3aed,#a855f7);color:#fff;border-color:transparent}
+.search{flex:1;min-width:200px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tcard{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.18s;text-align:left;padding:0;width:100%}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(76,29,149,.16)}
+.tcard.sel{border-color:var(--brand);box-shadow:0 0 0 3px #ddd6fe}
 .mini{height:230px;overflow:hidden;background:#fff;border-bottom:1px solid var(--line);position:relative;pointer-events:none}
-.mini-inner{transform:scale(.42);transform-origin:top left;width:238%;padding:0}
-.tmeta{padding:12px 14px}
-.tmeta b{font-size:14px;display:flex;justify-content:space-between;gap:8px}
-.tmeta p{color:var(--mut);font-size:12.5px;line-height:1.45;margin-top:4px}
-.tag{font-size:10.5px;background:#eef2ff;color:var(--brand);border-radius:999px;padding:2px 8px;font-weight:800;white-space:nowrap}
+.mini-inner{transform:scale(.42);transform-origin:top left;width:238%}
+.tmeta{padding:13px 15px}.tmeta b{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.tmeta p{color:var(--mut);font-size:12.5px;line-height:1.5;margin-top:4px}
+.tag{font-size:10.5px;background:#ede9fe;color:var(--vio);border-radius:999px;padding:2px 8px;font-weight:800;white-space:nowrap}
 .tag.pic{background:#fdf2f8;color:#be185d}
-.more{display:block;margin:22px auto 0}
-.editor{display:grid;grid-template-columns:430px 1fr;gap:20px;align-items:start}
+.more{display:block;margin:26px auto 0}
+/* EDITOR SHELL */
+.editor-sec{background:linear-gradient(180deg,#fff,#f3f1ff)}
+.shell{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(76,29,149,.14)}
+.shell-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfbff;flex-wrap:wrap}
+.shell-top .sp{flex:1}
+.shell-top .dots{display:flex;gap:6px}.shell-top .dots i{width:11px;height:11px;border-radius:50%}
+.shell-body{display:grid;grid-template-columns:196px 370px 1fr 238px;align-items:stretch}
+.side{background:linear-gradient(180deg,#0d1233,#171233);color:#e7e9ff;padding:20px 14px}
+.side .logo{font-size:20px;margin:2px 6px 22px}
+.side a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;font-size:14px;font-weight:500;color:#c9cdf5}
+.side a svg{width:18px;height:18px;flex:none}
+.side a:hover,.side a.on{background:rgba(168,85,247,.2);color:#fff}
+.form-col{padding:18px;background:#fbfbff;border-right:1px solid var(--line);max-height:1180px;overflow:auto}
+.canvas-col{padding:20px;background:radial-gradient(600px 300px at 50% 0,#ede9fe,transparent),#f6f7ff;min-width:0}
+.textset{padding:20px 16px;border-left:1px solid var(--line);background:#fff}
+.textset h3{font-size:16px;margin-bottom:6px}
+.ts-row{display:flex;gap:8px;margin:10px 0}
+.ts-btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 0;font-weight:800}
+.ts-btn.on{background:#ede9fe;border-color:var(--brand);color:var(--vio)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-.panel h3{font-size:16px;margin-bottom:12px}
-label.f{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:10px 0 4px}
-input[type=text],input[type=email],input[type=password],input[type=url],input[type=tel],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:#fff}
+.panel h3{font-size:15.5px;margin-bottom:12px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:12px 0 5px}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=tel],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
 textarea{min-height:76px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fbfdff}
@@ -66,27 +137,24 @@ textarea{min-height:76px;resize:vertical}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
 input[type=color]{width:52px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:3px}
-input[type=range]{width:100%}
+input[type=range]{width:100%;accent-color:var(--brand)}
 .toggles label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:5px 0}
 .secorder{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600}
 .secorder button{border:1px solid var(--line);background:#fff;border-radius:7px;width:28px;height:26px}
-.preview-col{position:sticky;top:80px}
-.preview-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.preview-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .preview-bar .sp{flex:1}
-.sheet{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 44px rgba(15,23,42,.13);overflow:hidden;animation:pop .35s ease}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 22px 50px rgba(15,23,42,.16);overflow:hidden;animation:pop .35s ease}
 @keyframes pop{from{opacity:.35;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
 .cv{padding:38px 42px;line-height:1.5;color:#1e293b}
 .cv [contenteditable]{outline:none;border-radius:4px}
-.cv [contenteditable]:hover{background:rgba(79,70,229,.07)}
-.cv [contenteditable]:focus{background:rgba(79,70,229,.12);box-shadow:0 0 0 2px #c7d2fe}
+.cv [contenteditable]:hover{background:rgba(124,58,237,.08)}
+.cv [contenteditable]:focus{background:rgba(124,58,237,.13);box-shadow:0 0 0 2px #ddd6fe}
 .cv h1{font-size:32px;line-height:1.1;letter-spacing:-.5px}
 .cv .role{font-size:16px;font-weight:700;margin-top:3px}
 .cv .contact{font-size:12.5px;color:#475569;margin-top:8px;word-break:break-word}
 .cv h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:1.6px;margin:20px 0 8px;padding-bottom:5px}
-.cv p,.cv li{font-size:13.5px}
-.cv ul{padding-left:17px}
-.cv .entry{margin-bottom:12px}
-.cv .entry b{font-size:14.5px}
+.cv p,.cv li{font-size:13.5px}.cv ul{padding-left:17px}
+.cv .entry{margin-bottom:12px}.cv .entry b{font-size:14.5px}
 .cv .when{float:right;font-size:12px;color:#64748b;font-weight:700}
 .cv .skills{display:flex;flex-wrap:wrap;gap:6px}
 .cv .skill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
@@ -96,69 +164,175 @@ input[type=range]{width:100%}
 .ring{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
 .check{font-size:13.5px;line-height:1.9}
 .kw{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin:2px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:10px}
-.faq summary{font-weight:800;cursor:pointer}
-.faq p{color:var(--mut);line-height:1.6;margin-top:8px;font-size:14.5px}
-footer{background:var(--ink);color:#cbd5e1;padding:38px 0;margin-top:30px}
-footer .cols{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
-footer a{display:block;padding:4px 0;font-size:14px}
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+/* PORTFOLIO BUILDER */
+.pf-sec{background:radial-gradient(800px 420px at 90% 0,rgba(168,85,247,.45),transparent 60%),linear-gradient(160deg,#070b24,#150a38);color:#fff}
+.pf-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+.pf-sec .sub{color:#c9cdf5}
+.pf-preview{position:relative;background:linear-gradient(150deg,#1b1145,#3b1470);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:34px;box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.pf-preview h3{font-size:32px;line-height:1.18;letter-spacing:-.8px}
+.pf-preview p{color:#ddd6fe;margin:10px 0 20px}
+.pf-checks{position:absolute;right:-14px;top:64px;background:rgba(13,18,51,.92);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:18px;display:grid;gap:14px;font-weight:600;font-size:14px}
+.pf-checks span{display:flex;gap:10px;align-items:center}
+.pf-checks .ck{width:24px;height:24px;border-radius:50%;background:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pf-checks svg{width:14px;height:14px}
+/* DASHBOARD */
+.dash{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(76,29,149,.12);display:grid;grid-template-columns:230px 1fr}
+.dash-side{padding:22px 16px;border-right:1px solid var(--line);background:#fbfbff}
+.dash-side .logo{color:var(--ink);font-size:21px;margin-bottom:24px}
+.dash-side a{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:11px;font-size:14px;font-weight:600;color:#475569}
+.dash-side a svg{width:18px;height:18px}
+.dash-side a.on{background:#ede9fe;color:var(--vio)}
+.upgrade{margin-top:26px;background:linear-gradient(140deg,#7c3aed,#a855f7);color:#fff;border-radius:16px;padding:18px}
+.upgrade b{display:block;margin-bottom:5px}.upgrade p{font-size:12.5px;color:#ede9fe;line-height:1.55}
+.dash-main{padding:28px;min-width:0}
+.dash-main h3{font-size:25px;letter-spacing:-.6px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 30px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;background:#fff}
+.stat .sic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.stat .sic svg{width:22px;height:22px}
+.stat b{font-size:21px;display:block;line-height:1.1}.stat span{color:var(--mut);font-size:12.5px;font-weight:600}
+.proj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proj{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.proj .thumb{height:130px;padding:16px;color:#fff;font-weight:800;line-height:1.35}
+.proj .pmeta{padding:12px 14px;font-size:13px}.proj .pmeta span{color:var(--mut)}
+/* PRICING / FAQ / FOOTER */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:34px auto 0}
+.price{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px}
+.price.hot{border:2px solid var(--brand);box-shadow:0 24px 50px rgba(124,58,237,.18)}
+.price .amt{font-size:42px;font-weight:900;letter-spacing:-1px;margin:10px 0}
+.price ul{list-style:none;display:grid;gap:11px;margin:20px 0 26px;color:#334155;font-weight:500}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 20px;margin-bottom:11px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--mut);line-height:1.65;margin-top:9px;font-size:14.5px}
+footer{background:var(--navy);color:#c9cdf5;padding:52px 0 34px}
+footer .cols{display:flex;gap:36px;flex-wrap:wrap;justify-content:space-between}
+footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
+.modal{position:fixed;inset:0;background:rgba(7,11,36,.62);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
 .modal.open{display:flex}
-.modal-box{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:26px;position:relative}
-.gbtn{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:800}
+.modal-box{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px;position:relative}
+.gbtn{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:700;box-shadow:none}
 .or{text-align:center;color:var(--mut);font-size:12px;font-weight:700;margin:14px 0}
-.note{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:99;transition:.3s;max-width:92vw;text-align:center}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;z-index:99;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .toast.show{transform:translateX(-50%)}
-.portfolio{display:none}
-.portfolio.open{display:block}
-.pf-hero{padding:54px 0 30px;color:#fff}
+.portfolio{display:none}.portfolio.open{display:block}
+.pf-hero{padding:56px 0 32px;color:#fff}
 .pf-body{padding:30px 0 60px}
 .pf-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:18px}
 .linkbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.editor{grid-template-columns:1fr}.preview-col{position:static}.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.nav nav{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.mini{height:180px}.cv{padding:24px 18px}.row2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding-top:36px}}
+@media(max-width:1180px){.shell-body{grid-template-columns:180px 340px 1fr}.textset{grid-column:2/4;border-left:0;border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(3,1fr)}.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.hero-grid,.tpl-intro,.pf-grid{grid-template-columns:1fr}.hero-visual{min-height:500px;max-width:560px}.feat-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:1fr}.dash-side{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dash-side .logo{width:100%}.upgrade{width:100%}.stat-grid{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
+@media(max-width:760px){.shell-body{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px;padding:12px}.side .logo{display:none}.side a{white-space:nowrap;padding:9px 11px}.form-col{max-height:none;border-right:0}.textset{grid-column:auto}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.mini{height:180px}.cv{padding:24px 18px}.row2{grid-template-columns:1fr}.feat-grid,.steps,.price-grid{grid-template-columns:1fr}.hero{padding:44px 0 56px}.hero-visual{min-height:470px}.mock-resume{width:238px;top:120px}.mock-portfolio{width:300px}.cf1{top:330px;right:0}.cf2{display:none}.cf3{left:10px}.fan{height:330px}.fan .mock-resume{width:205px}.pf-checks{position:static;margin-top:18px}.loginlink{display:none}}
+@media(max-width:460px){.grid{grid-template-columns:1fr 1fr}.stat-grid,.proj-grid{grid-template-columns:1fr}.hero-brand{font-size:36px}.mock-portfolio h3{font-size:26px}}
 @media print{header,.hero,section,footer,.preview-bar,.toast,.modal{display:none!important}.sheet{box-shadow:none;border:0}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="#top">Resume<span>Builder</span></a>
-<nav><a href="#templates">Templates</a><a href="#editor">Editor</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
-<button class="btn ghost small" id="loginBtn" style="margin-left:auto">Log in</button>
-<button class="btn small" id="signupBtn">Sign up free</button>
+<a class="logo" href="#top"><span class="fmark">F</span>Folivex</a>
+<nav><a href="#top">Home</a><a href="#templates">Templates</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Resources</a></nav>
+<span class="sp"></span>
+<button class="iconbtn" id="searchBtn" aria-label="Search templates"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+<button class="loginlink" id="loginBtn">Log in</button>
+<button class="btn small" id="signupBtn">Get Started →</button>
 </div></header>
 
 <main id="site">
-<div class="hero" id="top"><div class="wrap">
-<h1>Pick a template. Edit it like Canva. <em>Publish it as your portfolio.</em></h1>
-<p>200+ free resume designs — ATS-safe, modern, creative and picture templates. Fill fields made for your template, design it your way, download PDF/Word, or live your CV as a portfolio website with your backlinks. Everything is free.</p>
-<button class="btn" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">Choose a template</button>
-<button class="btn ghost" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Start editing</button>
-<div class="pills"><span class="pill" id="countPill">200+ designs</span><span class="pill">ATS score</span><span class="pill">Job match</span><span class="pill">PDF + Word</span><span class="pill">1 free live portfolio</span><span class="pill">No payment — all free</span></div>
+<div class="hero" id="top"><div class="wrap hero-grid">
+<div>
+<div class="hero-brand"><span class="fmark">F</span>Folivex</div>
+<h1>Your <span class="grad">Career.</span><br>Your <span class="grad">Canvas.</span></h1>
+<p class="lead">Create stunning resumes and professional portfolio websites with ease. Design, customize, and share your story — all in one place.</p>
+<div class="hero-cta">
+<button class="btn" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">Start Creating Free →</button>
+<button class="btn outline" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">▶ Watch Demo</button>
+</div>
+<div class="social"><div class="avatars"><span style="background:#7c3aed">AK</span><span style="background:#0ea5e9">SM</span><span style="background:#db2777">AR</span><span style="background:#059669">FH</span></div>
+<div><b style="color:#fff">Join 500K+ professionals</b><br>building their careers with Folivex</div></div>
+<div class="pills"><span class="pill" id="countPill">480 free designs</span><span class="pill">ATS score</span><span class="pill">Job match</span><span class="pill">PDF + Word</span><span class="pill">1 free live portfolio</span><span class="pill">No payment — all free</span></div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<div class="mock-portfolio"><div class="browser"><i></i><i></i><i></i></div>
+<h3>Build Your<br>Portfolio</h3><p>Showcase your work,<br>get noticed.</p>
+<span class="btn small">Explore My Work →</span></div>
+<div class="mock-resume"><div class="who"><div class="face">AC</div><div><h3>Alex Carter</h3><div class="role2">Software Developer</div></div></div>
+<h4>About Me</h4><p>Passionate developer with a love for building innovative solutions.</p>
+<h4>Experience</h4><p><b style="color:#0b1026">Senior Developer</b><br>ABC Tech | 2021 – Present</p>
+<h4>Skills</h4><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:72%"></i></div><div class="bar"><i style="width:94%"></i></div></div>
+<div class="chip-float cf1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume<br>Builder</div>
+<div class="chip-float cf2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Portfolio<br>Creator</div>
+<div class="chip-float white cf3"><svg viewBox="0 0 24 24" fill="#7c3aed"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg><span>AI Powered<br>Assistant</span></div>
+</div>
 </div></div>
 
-<section id="how"><div class="wrap"><h2>How it works</h2><p class="sub">A proper tool flow, from template to live portfolio.</p>
+<section class="features" id="features"><div class="wrap center">
+<span class="pill-label">Powerful Features</span>
+<h2>Everything You Need<br>to Build Your Professional Presence</h2>
+<div class="feat-grid" style="text-align:left">
+<div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div><h3>Drag &amp; Drop Editor</h3><p>Design effortlessly with our intuitive editor — click any text and type, reorder sections, change colours and fonts live.</p></div>
+<div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="10" r="1.4" fill="currentColor"/><path d="M12 21c4 0 9-2.5 9-9"/></svg></div><h3>Stunning Templates</h3><p>Choose from <span id="tplCount">480+ modern resume &amp; portfolio templates</span> — ATS, modern, classic, creative and picture designs.</p></div>
+<div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg></div><h3>AI Assistant</h3><p>ATS scoring and job-description match show exactly which keywords to add so your resume gets noticed.</p></div>
+<div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>Personal Portfolio</h3><p>Create a portfolio website in just minutes — publish the same design as a live page with your backlinks.</p></div>
+<div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg></div><h3>Share Anywhere</h3><p>Get a custom link to share your resume or portfolio anywhere — it opens on any device.</p></div>
+<div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/><path d="M12 12v8m0 0 3-3m-3 3-3-3"/></svg></div><h3>Export &amp; Download</h3><p>Download or export in PDF, Word and more — ready to send to employers.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap"><span class="pill-label">How It Works</span><h2>From template to live portfolio</h2><p class="sub">A proper tool flow, in four steps.</p>
 <div class="steps">
-<div class="step"><b class="num">1</b><h3>Select a template</h3><p>Browse 200+ designs and pick the style that fits your job or your portfolio.</p></div>
+<div class="step"><b class="num">1</b><h3>Select a template</h3><p>Browse <span id="heroCount">480 professionally-designed resumes</span> and pick your style.</p></div>
 <div class="step"><b class="num">2</b><h3>Fill its fields</h3><p>Input fields appear according to your template. Typing updates the design live.</p></div>
 <div class="step"><b class="num">3</b><h3>Design it Canva-style</h3><p>Click text to edit in place, change colours, fonts, photo, sections and spacing.</p></div>
 <div class="step"><b class="num">4</b><h3>Download or publish</h3><p>Get PDF/Word, or publish the same design as a website-like portfolio with backlinks.</p></div>
 </div></div></section>
 
-<section id="templates"><div class="wrap">
-<h2>Template gallery</h2><p class="sub" id="gallerySub">Every design is free. Picture designs are made for portfolios and are labelled not-ATS.</p>
+<section id="templates" style="background:#fff"><div class="wrap">
+<div class="tpl-intro">
+<div><span class="pill-label">Templates</span>
+<h2>Professional Templates<br>for Every Style</h2>
+<p class="sub">Stand out with beautifully designed resume and portfolio templates.</p>
+<ul class="checklist">
+<li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></span>Modern &amp; Clean Designs</li>
+<li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></span>Creative &amp; Bold Styles</li>
+<li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></span>Fully Customizable</li>
+</ul>
+<button class="btn" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Browse Templates →</button></div>
+<div class="fan" aria-hidden="true">
+<div class="mock-resume f1"><div class="who"><div class="face">JS</div><div><h3>John Smith</h3><div class="role2">Software Engineer</div></div></div><h4>About Me</h4><p>Building reliable products with clean code.</p><h4>Skills</h4><div class="bar"><i style="width:80%"></i></div><div class="bar"><i style="width:64%"></i></div></div>
+<div class="mock-resume f2"><div class="who"><div class="face">AC</div><div><h3>Alex Carter</h3><div class="role2">Software Developer</div></div></div><h4>About Me</h4><p>Passionate developer building innovative solutions.</p><h4>Experience</h4><p>Senior Developer<br>ABC Tech | 2021 – Present</p></div>
+<div class="mock-resume f3"><div class="who"><div class="face">JS</div><div><h3>John Smith</h3><div class="role2">Software Engineer</div></div></div><h4>About Me</h4><p>Detail-focused engineer who ships on time.</p><h4>Experience</h4><p><b style="color:#0b1026">Senior Engineer</b><br>XYZ Corp | 2019 – 2021</p><h4>Skills</h4><div class="bar"><i style="width:92%"></i></div></div>
+</div></div>
+<p class="sub" id="gallerySub">Every design is free. Picture designs are made for portfolios and are labelled not-ATS.</p>
 <div class="toolbar" id="filters"></div>
 <div class="toolbar"><input class="search" id="search" type="text" placeholder="Search designs — e.g. navy, elegant, sidebar, photo…"></div>
 <div class="grid" id="grid"></div>
 <button class="btn ghost more" id="moreBtn">Show more designs</button>
 </div></section>
 
-<section id="editor"><div class="wrap">
-<h2>Editor</h2><p class="sub">Selected design: <b id="selName">—</b>. Fill the fields for this template, or click any text in the preview to edit it directly.</p>
-<div class="editor">
-<div id="formCol"></div>
-<div class="preview-col">
+<section class="editor-sec" id="editor"><div class="wrap">
+<span class="pill-label">Editor</span>
+<h2>Design it your way</h2>
+<p class="sub">Selected design: <b id="selName">—</b>. Fill the fields for this template, or click any text in the preview to edit it directly.</p>
+<div class="shell">
+<div class="shell-top"><span class="dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></span>
+<b style="font-size:14px">Folivex Editor</b><span class="sp"></span>
+<button class="btn ghost small" id="previewBtn">◉ Preview</button>
+<button class="btn small" id="downloadTopBtn">⬇ Download</button></div>
+<div class="shell-body">
+<aside class="side">
+<a class="logo" href="#top"><span class="fmark sm">F</span>Folivex</a>
+<a href="#templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Templates</a>
+<a href="#editor" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Elements</a>
+<a href="#editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16m-3 0h6"/></svg>Text</a>
+<a href="#editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>Photos</a>
+<a href="#features"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Icons</a>
+<a href="#editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Shapes</a>
+<a href="#editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Background</a>
+<a href="#editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 20h16"/></svg>Uploads</a>
+<a href="#dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Settings</a>
+</aside>
+<div class="form-col"><div id="formCol"></div></div>
+<div class="canvas-col">
 <div class="preview-bar">
 <button class="btn small" id="pdfBtn">Download PDF</button>
 <button class="btn small ghost" id="wordBtn">Download Word</button>
@@ -166,38 +340,125 @@ footer a{display:block;padding:4px 0;font-size:14px}
 <button class="btn small green" id="publishBtn">Publish portfolio</button>
 </div>
 <div class="sheet" id="sheet"><div id="preview"></div></div>
-<p class="note">Tip: click your name, role or summary in the preview and type — the form updates too. Publishing gives you a shareable portfolio link from this same design. Your first live portfolio is free, like everything here.</p>
-<div class="panel" style="margin-top:16px"><h3>ATS score & job match</h3>
+<p class="note">Tip: click your name, role or summary in the preview and type — the form updates too. Publishing gives you a shareable Folivex portfolio link from this same design. Your first live portfolio is free, like everything here.</p>
+<div class="panel" id="atsPanel" style="margin-top:16px"><h3>AI Assistant — ATS score &amp; job match</h3>
 <div class="score"><div class="ring" id="ring">0</div><div class="check" id="atsCheck"></div></div>
 <label class="f">Paste a job description</label>
 <textarea id="jd" placeholder="Paste the job description here to see your match % and missing keywords…"></textarea>
 <div id="jdOut" style="margin-top:10px"></div>
 </div>
 </div>
+<aside class="textset">
+<h3>Text Settings</h3>
+<label class="f">Font</label>
+<select id="tsFont">
+<option value="Poppins,Inter,Arial,sans-serif" selected>Poppins</option>
+<option value="Inter,system-ui,Arial,sans-serif">Inter</option>
+<option value="Georgia,'Times New Roman',serif">Georgia</option>
+<option value="Verdana,Geneva,sans-serif">Verdana</option>
+<option value="'Trebuchet MS',Verdana,sans-serif">Trebuchet</option>
+</select>
+<label class="f">Size</label>
+<input type="range" id="tsSize" min="70" max="150" value="100">
+<div class="ts-row">
+<button class="ts-btn" id="tsBold" title="Bold">B</button>
+<button class="ts-btn" id="tsItalic" title="Italic"><i>I</i></button>
+<button class="ts-btn" id="tsUnderline" title="Underline"><u>U</u></button>
 </div>
+<label class="f">Color</label>
+<input type="color" id="tsColor" value="#7c3aed" style="width:100%">
+<label class="f">Alignment</label>
+<div class="ts-row">
+<button class="ts-btn on" data-align="left" title="Align left">☰</button>
+<button class="ts-btn" data-align="center" title="Align center">≡</button>
+<button class="ts-btn" data-align="right" title="Align right">☰</button>
+</div>
+<p class="note">Text settings apply to your name and role in the preview. Accent colour, spacing and sections are in the Design panel.</p>
+</aside>
+</div></div>
 </div></section>
 
-<section id="faq" class="faq"><div class="wrap"><h2>FAQ</h2><p class="sub">Quick answers.</p>
-<details><summary>Is everything really free?</summary><p>Yes. All 200+ designs, the editor, downloads and your live portfolio are free. There is no payment step.</p></details>
+<section class="pf-sec" id="portfolio-builder"><div class="wrap pf-grid">
+<div><span class="pill-label" style="background:rgba(255,255,255,.14);color:#fff">Portfolio Builder</span>
+<h2>Create Your<br>Portfolio Website</h2>
+<p class="sub">Showcase your skills, projects and achievements with a stunning portfolio website.</p>
+<button class="btn" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Build Portfolio →</button></div>
+<div class="pf-preview">
+<div class="browser" style="display:flex;gap:6px;margin-bottom:20px"><i style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5)"></i><i style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5)"></i><i style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5)"></i></div>
+<h3>Hello, I'm Alex<br>Creative Developer</h3>
+<p>Turning Ideas into Reality</p>
+<span class="btn small">View My Work →</span>
+<div class="pf-checks">
+<span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></span>Custom Domain · Coming Soon</span>
+<span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></span>SEO Ready</span>
+<span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></span>Mobile Responsive</span>
+</div></div>
+</div></section>
+
+<section id="dashboard"><div class="wrap">
+<span class="pill-label">Dashboard</span>
+<h2>Your Folivex workspace</h2>
+<p class="sub">Your resumes, portfolios and downloads — all in one place.</p>
+<div class="dash">
+<aside class="dash-side">
+<a class="logo" href="#top"><span class="fmark sm">F</span>Folivex</a>
+<a href="#dashboard" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Dashboard</a>
+<a href="#editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>My Resumes</a>
+<a href="#portfolio-builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>My Portfolios</a>
+<a href="#templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Templates</a>
+<a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Settings</a>
+<div class="upgrade"><b>Upgrade to Pro</b><p>Pro plans are coming soon. Everything on Folivex is free right now — no payment needed.</p></div>
+</aside>
+<div class="dash-main">
+<h3>Welcome back, Mateen 👋</h3>
+<p class="sub" style="margin:6px 0 0">Let's build something amazing today.</p>
+<div class="stat-grid">
+<div class="stat"><span class="sic" style="background:#ede9fe;color:#7c3aed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div><b id="dashResumes">1</b><span>Resumes</span></div></div>
+<div class="stat"><span class="sic" style="background:#e0f2fe;color:#0369a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><b id="dashPortfolios">0</b><span>Portfolio</span></div></div>
+<div class="stat"><span class="sic" style="background:#ffedd5;color:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 20h16"/></svg></span><div><b id="dashDownloads">0</b><span>Downloads</span></div></div>
+<div class="stat"><span class="sic" style="background:#dcfce7;color:#16a34a"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.3 5.6.7-4.1 3.9 1.1 5.6L12 14.8 7 17.5l1.1-5.6L4 8l5.6-.7z"/></svg></span><div><b style="font-size:17px">Free Plan</b><span>Active</span></div></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="font-size:19px">Your Recent Projects</h3><a href="#templates" style="color:var(--vio);font-weight:700;font-size:14px">View All →</a></div>
+<div class="proj-grid" id="recentProjects" style="margin-top:16px"></div>
+</div></div>
+</div></section>
+
+<section id="pricing" style="background:#fff"><div class="wrap center">
+<span class="pill-label">Pricing</span>
+<h2>Free now. Pro later.</h2>
+<p class="sub">Everything on Folivex is free today — every template, the editor, downloads and your live portfolio. Paid Pro plans will come later.</p>
+<div class="price-grid" style="text-align:left">
+<div class="price hot"><span class="pill-label">Free Plan · Active</span><div class="amt">$0</div>
+<ul><li>✓ All 480 resume &amp; portfolio templates</li><li>✓ Canva-style editor</li><li>✓ ATS score &amp; job match</li><li>✓ PDF &amp; Word downloads</li><li>✓ 1 free live portfolio with backlinks</li></ul>
+<button class="btn" style="width:100%" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">Start Creating Free →</button></div>
+<div class="price"><span class="pill-label">Pro · Coming Soon</span><div class="amt">Soon</div>
+<ul><li>✓ Premium design packs</li><li>✓ Custom domain for your portfolio</li><li>✓ More live portfolios</li><li>✓ Priority new templates</li></ul>
+<button class="btn ghost" style="width:100%" onclick="toast('Folivex Pro is coming soon — everything is free right now')">Notify Me</button></div>
+</div></div></section>
+
+<section id="faq" class="faq"><div class="wrap"><span class="pill-label">Resources</span><h2>Frequently asked questions</h2><p class="sub">Quick answers about Folivex.</p>
+<details><summary>Is everything really free?</summary><p>Yes. All 480 designs, the editor, downloads and your live portfolio are free. Pro plans are coming later — there is no payment step today.</p></details>
 <details><summary>Which templates are ATS-safe?</summary><p>Templates in the ATS, Modern and Classic filters use clean single-column layouts that applicant tracking systems read well. Picture/Portfolio designs look great for humans and portfolios, and are labelled not-ATS.</p></details>
-<details><summary>Can I add my links and backlinks?</summary><p>Yes. Add your website, LinkedIn, GitHub or any backlinks in the Links section — they show on your resume and on your published portfolio page.</p></details>
-<details><summary>How does the live portfolio work?</summary><p>Publish turns your current design into a website-like portfolio page with its own link you can share anywhere. It uses the same template, colours and content as your resume.</p></details>
-<details><summary>Do I need an account?</summary><p>You can build and download without one. Sign up with Google or email to keep your work saved to your account.</p></details>
+<details><summary>Can I add my links and backlinks?</summary><p>Yes. Add your website, LinkedIn, GitHub or any backlinks in the Links section — they show on your resume and on your published Folivex portfolio page.</p></details>
+<details><summary>How does the live portfolio work?</summary><p>Publish turns your current design into a website-like portfolio page with its own link you can share anywhere. It uses the same template, colours and content as your resume, and opens on any device.</p></details>
+<details><summary>Do I need an account?</summary><p>You can build and download without one. Sign up with Google or email to keep your work saved to your Folivex account.</p></details>
 </div></section>
 </main>
 
 <div class="portfolio" id="portfolio"></div>
 
 <footer><div class="wrap cols">
-<div><div class="logo" style="color:#fff">Resume<span>Builder</span></div><p style="font-size:14px;margin-top:8px;max-width:320px;line-height:1.6">Free resume templates, a Canva-style editor, and a live portfolio from the same design.</p></div>
-<div><b style="color:#fff">Tool</b><a href="#templates">Templates</a><a href="#editor">Editor</a><a href="#how">How it works</a></div>
-<div><b style="color:#fff">Company</b><a href="#faq">FAQ</a><a href="#top">About</a><a href="#top">Contact</a><a href="#top">Privacy Policy</a></div>
-</div></footer>
+<div><a class="logo" href="#top"><span class="fmark">F</span>Folivex</a><p style="font-size:14px;margin-top:14px;max-width:330px;line-height:1.65">Your Career. Your Canvas. Free resume templates, a Canva-style editor, and a live portfolio from the same design.</p></div>
+<div><b style="color:#fff">Tool</b><a href="#templates">Templates</a><a href="#editor">Editor</a><a href="#portfolio-builder">Portfolio Builder</a><a href="#dashboard">Dashboard</a></div>
+<div><b style="color:#fff">Company</b><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Resources / FAQ</a><a href="#top">About</a></div>
+<div><b style="color:#fff">Legal</b><a href="#top">Privacy Policy</a><a href="#top">Terms</a><a href="#top">Contact</a></div>
+</div><div class="wrap" style="margin-top:34px;font-size:13px;color:#8b90c4">© 2026 Folivex. Made for careers everywhere.</div></footer>
 
 <div class="modal" id="authModal"><div class="modal-box">
 <button class="x" id="authClose" style="position:absolute;top:14px;right:14px">×</button>
+<div class="logo" style="color:var(--ink);font-size:21px;margin-bottom:14px"><span class="fmark sm">F</span>Folivex</div>
 <h3 style="font-size:20px;margin-bottom:6px" id="authTitle">Create your free account</h3>
-<p class="note" style="margin:0 0 16px">Save your resumes and portfolio to your account. Free, always.</p>
+<p class="note" style="margin:0 0 16px">Save your resumes and portfolio to your Folivex account. Free, always.</p>
 <button class="btn gbtn" id="googleBtn">Continue with Google</button>
 <div class="or">OR WITH EMAIL</div>
 <label class="f">Email</label><input type="email" id="authEmail" placeholder="you@example.com">
@@ -206,6 +467,7 @@ footer a{display:block;padding:4px 0;font-size:14px}
 <p class="note" id="authNote"></p>
 </div></div>
 <div class="toast" id="toast"></div>
+
 <script>
 /* ================= CONFIG (fill / verify at deploy) =================
    Supabase project 'Resume Builder' (resume.buildapp@gmail.com, Mumbai).
@@ -256,6 +518,7 @@ LAYOUTS.forEach(L=>PALETTES.forEach((P,pi)=>FONTS.forEach((F,fi)=>{
 /* TEMPLATES.length is >= 200 by construction (verified in tests) */
 
 let state={
+ textStyle:{bold:false,italic:false,underline:false,align:'left',size:100,color:''},
  template:TEMPLATES[0], accent:TEMPLATES[0].accent, font:TEMPLATES[0].font, fontSize:100, density:100,
  sections:["summary","experience","education","skills","projects","certifications","languages","links"],
  show:{summary:true,experience:true,education:true,skills:true,projects:true,certifications:true,languages:true,links:true},
@@ -340,7 +603,18 @@ function renderPreview(){
  $$("#preview [contenteditable]").forEach(n=>{
    n.addEventListener("blur",()=>{const k=n.dataset.edit;if(k){state.data[k]=n.textContent.trim();syncForm();updateATS();}});
  });
- updateATS();
+ updateATS(); applyTextSettings();
+}
+function applyTextSettings(){
+ const ts=state.textStyle||{}; const pv=document.querySelector('#preview'); if(!pv)return;
+ pv.querySelectorAll('.cv h1, .cv .role, [data-edit="name"], [data-edit="role"]').forEach(n=>{
+   n.style.fontWeight=ts.bold?'900':'';
+   n.style.fontStyle=ts.italic?'italic':'';
+   n.style.textDecoration=ts.underline?'underline':'';
+   n.style.textAlign=ts.align||'';
+   if(ts.color && n.classList.contains('role')) n.style.color=ts.color;
+ });
+ const h=pv.querySelector('h1'); if(h&&ts.size) h.style.fontSize=(32*ts.size/100)+'px';
 }
 </script>
 <script>
@@ -472,7 +746,7 @@ $("#jd").addEventListener("input",jdMatch);
 </script>
 <script>
 /* ---------- Downloads ---------- */
-$("#pdfBtn").onclick=()=>{
+$("#pdfBtn").onclick=()=>{bumpDownloads();
  const w=window.open("","_blank");
  if(!w){window.print();return}
  w.document.write(`<!DOCTYPE html><html><head><title>${esc(state.data.name)} — Resume</title>
@@ -487,7 +761,7 @@ $("#pdfBtn").onclick=()=>{
  ${$("#preview").innerHTML}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
  w.document.close();
 };
-$("#wordBtn").onclick=()=>{
+$("#wordBtn").onclick=()=>{bumpDownloads();
  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
  <head><meta charset="utf-8"><title>${esc(state.data.name)} Resume</title></head><body>${$("#preview").innerHTML}</body></html>`;
  const a=document.createElement("a");
@@ -552,7 +826,7 @@ $("#publishBtn").onclick=async()=>{
  btn.disabled=false;btn.textContent=oldText;
  location.hash="#/p/"+slug;
  toast(cloudOk
-   ?"Portfolio published — your free live link works on any device"
+   ?"Portfolio published to cloud — your free Folivex link works on any device"
    :"Saved on this device only — cloud publish failed, please try Publish again");
 };
 let portfolioLoadToken=0;
@@ -590,7 +864,7 @@ async function renderPortfolio(slug){
      <div class="linkbtns">${d.links.filter(l=>l.url).map(l=>`<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label||l.url)}</a>`).join("")}</div>`:""}
    </div>
    <div class="sheet">${cv}</div>
-   <p class="note" style="text-align:center;margin-top:18px">Made free with ResumeBuilder · Design: ${esc(tpl.name)}</p>
+   <p class="note" style="text-align:center;margin-top:18px">Made free with Folivex · Design: ${esc(tpl.name)}</p>
  </div>`;
  $("#copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Portfolio link copied")}
    catch(e){prompt("Copy your portfolio link:",link)}};
@@ -643,7 +917,42 @@ $("#authSubmit").onclick=async()=>{
 $("#countPill").textContent=TEMPLATES.length+" free designs";
 $("#gallerySub").textContent=TEMPLATES.length+" free designs. Picture designs are made for portfolios and are labelled not-ATS.";
 $("#selName").textContent=state.template.name;
+const hc=$("#heroCount"); if(hc)hc.textContent=TEMPLATES.length+" professionally-designed resumes";
+const tc=$("#tplCount"); if(tc)tc.textContent=TEMPLATES.length+"+ modern resume & portfolio templates";
 renderFilters();renderGrid();buildForm();renderPreview();route();
+/* ---------- Folivex shell wiring ---------- */
+function bumpDownloads(){
+ try{const n=+(localStorage.getItem("rb_downloads")||0)+1;
+ localStorage.setItem("rb_downloads",n);
+ const el=$("#dashDownloads");if(el)el.textContent=n;}catch(e){}
+}
+function renderDashboard(){
+ let portfolios={};
+ try{portfolios=JSON.parse(localStorage.getItem("rb_portfolios")||"{}")}catch(e){}
+ const slugs=Object.keys(portfolios);
+ const dp=$("#dashPortfolios");if(dp)dp.textContent=slugs.length;
+ const dd=$("#dashDownloads");if(dd)dd.textContent=localStorage.getItem("rb_downloads")||0;
+ const box=$("#recentProjects");if(!box)return;
+ const cards=[`<div class="proj"><div class="thumb" style="background:linear-gradient(140deg,#171233,#7c3aed)">${esc(state.data.name)}<br><span style="font-weight:500;font-size:13px;opacity:.9">${esc(state.data.role)}</span></div><div class="pmeta"><b>Current resume</b><br><span>${esc(state.template.name)} · editing now</span></div></div>`];
+ slugs.slice(-3).reverse().forEach(slug=>{const r=portfolios[slug];
+   cards.push(`<div class="proj"><div class="thumb" style="background:linear-gradient(140deg,${esc(r.accent||"#7c3aed")},#171233)">My Portfolio<br><span style="font-weight:500;font-size:13px;opacity:.9">folivex · #/p/${esc(slug)}</span></div><div class="pmeta"><b>${esc((r.data&&r.data.name)||slug)}</b><br><span><a href="#/p/${esc(slug)}" style="color:var(--vio);font-weight:700">Open live portfolio →</a></span></div></div>`)});
+ const samples=[["John Smith","Software Engineer","linear-gradient(140deg,#334e68,#0ea5e9)"],["Mountain Portfolio","Creative showcase","linear-gradient(140deg,#0f766e,#164e63)"],["Alex Carter","Software Developer","linear-gradient(140deg,#3b1470,#a855f7)"]];
+ samples.forEach(([n,r,g])=>{if(cards.length<4)cards.push(`<div class="proj"><div class="thumb" style="background:${g}">${n}<br><span style="font-weight:500;font-size:13px;opacity:.9">${r}</span></div><div class="pmeta"><b>Sample project</b><br><span>Start from a template</span></div></div>`)});
+ box.innerHTML=cards.slice(0,4).join("");
+}
+const _sb=$("#searchBtn");if(_sb)_sb.onclick=()=>{document.getElementById("templates").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#search").focus(),450)};
+const _pv=$("#previewBtn");if(_pv)_pv.onclick=()=>{$("#sheet").scrollIntoView({behavior:"smooth",block:"center"});toast("Preview — click your name, role or summary to edit")};
+const _dt=$("#downloadTopBtn");if(_dt)_dt.onclick=()=>$("#pdfBtn").click();
+/* Text Settings panel -> editor state */
+const _tsf=$("#tsFont");if(_tsf)_tsf.onchange=e=>{state.font=e.target.value;const fs=$("#fontSel");if(fs&&[...fs.options].some(o=>o.value===e.target.value))fs.value=e.target.value;renderPreview()};
+const _tss=$("#tsSize");if(_tss)_tss.oninput=e=>{state.textStyle.size=+e.target.value;applyTextSettings()};
+function tsToggle(id,key){const b=$(id);if(!b)return;b.onclick=()=>{state.textStyle[key]=!state.textStyle[key];b.classList.toggle("on",state.textStyle[key]);applyTextSettings()}}
+tsToggle("#tsBold","bold");tsToggle("#tsItalic","italic");tsToggle("#tsUnderline","underline");
+const _tsc=$("#tsColor");if(_tsc)_tsc.oninput=e=>{state.textStyle.color=e.target.value;state.accent=e.target.value;const ap=$("#accentPick");if(ap)ap.value=e.target.value;renderPreview()};
+$$("[data-align]").forEach(b=>b.onclick=()=>{state.textStyle.align=b.dataset.align;$$("[data-align]").forEach(x=>x.classList.toggle("on",x===b));applyTextSettings()});
+const _pub=$("#publishBtn");if(_pub)_pub.addEventListener("click",()=>setTimeout(renderDashboard,1200));
+renderDashboard();
+
 </script>
 </body>
 </html>
