@@ -29,19 +29,56 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .btn.outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
 .btn.small{padding:8px 16px;font-size:13.5px}
 .btn.green{background:linear-gradient(92deg,#7c3aed,#a855f7)}
-header{position:sticky;top:0;z-index:60;background:rgba(7,11,36,.96);backdrop-filter:blur(10px);color:#fff}
-.nav{display:flex;align-items:center;gap:26px;height:70px}
+header{position:sticky;top:0;z-index:60;background:rgba(7,11,36,.88);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:#fff;border-bottom:1px solid rgba(168,85,247,.28);box-shadow:0 10px 34px rgba(7,11,36,.35)}
+.nav{display:flex;align-items:center;gap:18px;min-height:64px;padding-top:8px;padding-bottom:8px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.5px;color:#fff}
 .fmark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#6d28d9);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:23px;color:#fff;flex:none;box-shadow:0 8px 18px rgba(168,85,247,.45)}
 .fmark.sm{width:30px;height:30px;font-size:19px;border-radius:8px}
-.nav nav{display:flex;gap:24px;margin-left:18px;font-size:14.5px;font-weight:500;color:#e7e9ff}
-.nav nav a:hover{color:#c4b5fd}
+.nav nav{display:flex;gap:4px;margin-left:10px;font-size:14.5px;font-weight:500;color:#e7e9ff}
+.nav nav a{position:relative;padding:9px 11px;border-radius:10px;white-space:nowrap;transition:.18s}
+.nav nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,#a855f7,#c084fc);transform:scaleX(0);transform-origin:left;transition:.2s}
+.nav nav a:hover{color:#fff;background:rgba(168,85,247,.14)}
+.nav nav a:hover::after{transform:scaleX(1)}
+.dash-btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:9px 17px;font-weight:700;font-size:13.5px;white-space:nowrap;transition:.18s}
+.dash-btn:hover{background:rgba(168,85,247,.28);border-color:#a855f7}
+.avatar-btn{position:relative;width:42px;height:42px;border-radius:50%;border:2px solid rgba(192,132,252,.85);background:linear-gradient(135deg,#db2777,#7c3aed);color:#fff;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 18px rgba(168,85,247,.45);transition:.18s}
+.avatar-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(168,85,247,.6)}
+.avatar-btn #userAvatar{width:100%;height:100%;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;overflow:hidden}
+.avatar-btn #userAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar-dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2.5px solid #0d1233;box-shadow:0 0 0 2px rgba(34,197,94,.35)}
+.user-menu{position:absolute;right:0;top:54px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px rgba(7,11,36,.35);min-width:248px;padding:14px;z-index:90}
+.user-menu a{display:block;padding:9px 10px;border-radius:9px;font-weight:700}
+.user-menu a:hover{background:#f3f1ff}
+.hamburger{display:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;flex:none}
+.hamburger svg{width:21px;height:21px}
+.mobile-menu{display:none;border-top:1px solid rgba(168,85,247,.25);background:rgba(10,14,42,.97);padding:10px 20px 18px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 10px;border-radius:11px;font-weight:700;color:#e7e9ff}
+.mobile-menu a:hover{background:rgba(168,85,247,.16);color:#fff}
+.mobile-menu .mm-actions{display:flex;gap:10px;margin-top:10px}
+.mobile-menu .mm-actions .btn{flex:1}
+body.logged-in .mm-loggedout{display:none}
+body:not(.logged-in) .mm-loggedin{display:none}
+@media(max-width:1180px){.nav{gap:12px}.nav nav a{padding:9px 8px}.head-search{min-width:180px}.head-search input{width:96px}}
+@media(max-width:980px){.nav nav{display:none}.hamburger{display:inline-flex}.head-search{flex:1;min-width:0}.head-search input{width:100%}}
+@media(max-width:640px){.nav{flex-wrap:wrap;row-gap:10px}.logo{font-size:21px}.head-search{order:5;flex:1 1 100%;width:100%}.dash-btn{display:none}.loginlink{display:none}#signupBtn{display:none}}
+body.portfolio-mode header,body.portfolio-mode footer{display:none}
+.publish-linkbox{display:flex;gap:8px;margin:14px 0}
+.publish-linkbox input{flex:1;background:#f3f1ff;font-weight:700;color:var(--vio)}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ai-tool-grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+.ai-out-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.ai-out-card h4{font-size:15px;margin-bottom:8px;color:var(--vio)}
+.ai-out-card p,.ai-out-card li{color:#334155;line-height:1.65;font-size:14.5px}
+.ai-out-card ul{padding-left:18px}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:980px){.ai-tool-grid{grid-template-columns:1fr}}
 .nav .sp{flex:1}
 .iconbtn{background:transparent;border:0;color:#fff;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .iconbtn:hover{background:rgba(255,255,255,.12)}
 .loginlink{color:#fff;font-weight:600;font-size:14px;background:none;border:0}
 /* HERO */
-.hero{background:radial-gradient(900px 500+px at 85% -10%,rgba(168,85,247,.5),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(124,58,237,.45),transparent 60%),linear-gradient(160deg,#070b24,#0d1233 60%,#150a38);color:#fff;padding:64px 0 76px;overflow:hidden}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.5),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(124,58,237,.45),transparent 60%),linear-gradient(160deg,#070b24,#0d1233 60%,#150a38);color:#fff;padding:64px 0 76px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
 .hero-brand{display:flex;align-items:center;gap:16px;font-size:clamp(38px,4.6vw,58px);font-weight:800;letter-spacing:-1px}
 .hero-brand .fmark{width:64px;height:64px;font-size:42px;border-radius:16px}
@@ -230,14 +267,14 @@ footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
 .pf-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:18px}
 .linkbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 @media(max-width:1180px){.shell-body{grid-template-columns:180px 340px 1fr}.textset{grid-column:2/4;border-left:0;border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(3,1fr)}.proj-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:980px){.hero-grid,.tpl-intro,.pf-grid{grid-template-columns:1fr}.hero-visual{min-height:500px;max-width:560px}.feat-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:1fr}.dash-side{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dash-side .logo{width:100%}.upgrade{width:100%}.stat-grid{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
-@media(max-width:760px){.shell-body{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px;padding:12px}.side .logo{display:none}.side a{white-space:nowrap;padding:9px 11px}.form-col{max-height:none;border-right:0}.textset{grid-column:auto}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.mini{height:180px}.cv{padding:24px 18px}.row2{grid-template-columns:1fr}.feat-grid,.steps,.price-grid{grid-template-columns:1fr}.hero{padding:44px 0 56px}.hero-visual{min-height:470px}.mock-resume{width:238px;top:120px}.mock-portfolio{width:300px}.cf1{top:330px;right:0}.cf2{display:none}.cf3{left:10px}.fan{height:330px}.fan .mock-resume{width:205px}.pf-checks{position:static;margin-top:18px}.loginlink{display:none}}
+@media(max-width:980px){.hero-grid,.tpl-intro,.pf-grid{grid-template-columns:1fr}.hero-visual{min-height:500px;max-width:560px}.feat-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:1fr}.dash-side{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dash-side .logo{width:100%}.upgrade{width:100%}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.shell-body{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px;padding:12px}.side .logo{display:none}.side a{white-space:nowrap;padding:9px 11px}.form-col{max-height:none;border-right:0}.textset{grid-column:auto}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.mini{height:180px}.cv{padding:24px 18px}.row2{grid-template-columns:1fr}.feat-grid,.steps,.price-grid{grid-template-columns:1fr}.hero{padding:44px 0 56px}.hero-visual{min-height:470px}.mock-resume{width:238px;top:120px}.mock-portfolio{width:300px}.cf1{top:330px;right:0}.cf2{display:none}.cf3{left:10px}.fan{height:330px}.fan .mock-resume{width:205px}.pf-checks{position:static;margin-top:18px}}
 @media(max-width:460px){.grid{grid-template-columns:1fr 1fr}.stat-grid,.proj-grid{grid-template-columns:1fr}.hero-brand{font-size:36px}.mock-portfolio h3{font-size:26px}}
 
 /* ===== Folivex showcase upgrade ===== */
 .hand{font-family:Caveat,cursive;font-weight:700}
-.head-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;color:#c9cdf5;font-size:13px;min-width:210px}
-.head-search input{background:none;border:0;outline:0;color:#fff;font:inherit;width:130px}
+.head-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;color:#c9cdf5;font-size:13px;min-width:220px;flex:0 1 270px}
+.head-search input{background:none;border:0;outline:0;color:#fff;font:inherit;width:100%;min-width:0}
 .head-search input::placeholder{color:#a5a9d6}.head-search kbd{font-size:10.5px;border:1px solid rgba(255,255,255,.35);border-radius:5px;padding:1px 5px}
 .hero-pill{display:inline-flex;gap:8px;align-items:center;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.55);color:#e9d5ff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;margin-bottom:20px}
 .hero-mini{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 24px}
@@ -301,9 +338,90 @@ footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
 .ai-panel{background:linear-gradient(145deg,#171233,#3b1470);color:#fff;border:0}
 .ai-panel label.f{color:#ddd6fe}.ai-panel .note{color:#c9cdf5}
 @media(max-width:1180px){.pf-cards{grid-template-columns:repeat(3,1fr)}.feat5{grid-template-columns:repeat(3,1fr)}.tpl-layout{grid-template-columns:210px 1fr}}
-@media(max-width:980px){.split2{grid-template-columns:1fr}.statsbar{grid-template-columns:repeat(2,1fr);gap:18px}.stat2{border-right:0;justify-content:flex-start}.ai-banner{grid-template-columns:1fr}.tpl-layout{grid-template-columns:1fr}.cat-side{position:static}.head-search{display:none}.laptop{display:none}}
+@media(max-width:980px){.split2{grid-template-columns:1fr}.statsbar{grid-template-columns:repeat(2,1fr);gap:18px}.stat2{border-right:0;justify-content:flex-start}.ai-banner{grid-template-columns:1fr}.tpl-layout{grid-template-columns:1fr}.cat-side{position:static}.laptop{display:none}}
 @media(max-width:760px){.pf-cards{grid-template-columns:repeat(2,1fr)}.feat5{grid-template-columns:1fr 1fr}.hand-accent{font-size:26px;top:auto;bottom:6px}.grid.listview .tcard{grid-template-columns:1fr}.premium-rocket{grid-template-columns:1fr}.rocket{font-size:64px}}
 @media(max-width:460px){.pf-cards,.feat5{grid-template-columns:1fr}.statsbar{grid-template-columns:1fr}}
+
+
+/* ===== Responsive + hero contrast fix (every screen) ===== */
+html,body{overflow-x:hidden;max-width:100%}
+img,svg{max-width:100%}
+.wrap{width:100%}
+.hero{background-color:#070b24;background-image:radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.5),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(124,58,237,.45),transparent 60%),linear-gradient(160deg,#070b24,#0d1233 60%,#150a38);color:#fff}
+.hero h1{color:#fff}
+.hero p.lead{color:#d6dbff}
+.hero-pill{background:rgba(124,58,237,.32);border-color:rgba(192,132,252,.8);color:#f3e8ff}
+.hero-mini div{color:#f1f0ff}
+.social{color:#d6dbff}.social b{color:#fff}
+.pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#f1f0ff}
+.hero .btn.outline{color:#fff;border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.06)}
+.hero-visual{width:100%;max-width:640px;margin:0 auto}
+.hero-visual .mock-resume{left:-8px;top:122px;z-index:3}
+.hero-visual .mock-portfolio{right:0;top:16px;width:min(370px,76%);z-index:2}
+.hand-accent{z-index:5}
+.mock-resume{width:min(300px,62%)}
+.mock-portfolio{width:min(390px,78%)}
+.laptop{width:min(300px,58%)}
+.ring-glow{width:min(430px,82%);height:auto;aspect-ratio:1}
+section{padding:clamp(40px,6vw,64px) 0}
+.statsbar{position:relative;z-index:2}
+@media(min-width:1600px){.wrap{max-width:1400px}.hero h1{font-size:76px}}
+@media(max-width:1280px){.nav{gap:12px}.nav nav a{padding:9px 8px;font-size:14px}.head-search{flex-basis:230px}.hero-grid{gap:24px}}
+@media(max-width:1024px){
+ .hero-grid{grid-template-columns:1fr;gap:18px}
+ .hero p.lead{max-width:640px}
+ .hero-visual{min-height:520px}
+ .shell-body{grid-template-columns:168px 320px 1fr}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .feat5{grid-template-columns:repeat(3,1fr)}
+ .pf-cards{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+ .hero{padding:40px 0 52px}
+ .hero h1{font-size:clamp(38px,10vw,54px)}
+ .hero-visual{min-height:480px;max-width:560px}
+ .hero-visual .mock-resume{top:150px;padding:18px}
+ .mock-portfolio{padding:22px}
+ .mock-portfolio h3{font-size:27px}
+ .hand-accent{font-size:25px;right:2px;top:2px}
+ .laptop{display:none}
+ .cf1{top:318px;right:2px}
+ .cf2{display:none}
+ .cf3{left:4px;bottom:2px}
+ .chip-float{padding:12px 14px;font-size:12.5px;min-width:0}
+ .statsbar{grid-template-columns:repeat(2,1fr);gap:16px;padding:22px 14px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .shell-body{grid-template-columns:1fr}
+ .dash-main{padding:20px}
+ .proj-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:430px){
+ .wrap{padding:0 14px}
+ .hero h1{font-size:clamp(34px,11vw,44px)}
+ .hero p.lead{font-size:15px}
+ .hero-cta .btn{flex:1;padding:12px 14px}
+ .hero-mini{gap:12px}
+ .hero-visual{min-height:430px}
+ .hero-visual .mock-resume{width:60%;top:164px;padding:15px}
+ .mock-resume .face{width:48px;height:48px;font-size:16px}
+ .mock-resume h3{font-size:16px}
+ .mock-portfolio{width:74%;padding:18px}
+ .mock-portfolio h3{font-size:23px}
+ .mock-portfolio p{font-size:12.5px}
+ .hand-accent{font-size:21px}
+ .cf1{top:292px}
+ .cf3{bottom:0}
+ .statsbar{grid-template-columns:1fr 1fr;padding:18px 8px}
+ .stat2{gap:9px;padding:2px 6px}.stat2 b{font-size:20px}.stat2 .sic2{width:42px;height:42px}
+ .grid{gap:10px}.mini{height:165px}
+ .pf-cards,.feat5{grid-template-columns:1fr}
+ .proj-grid,.stat-grid{grid-template-columns:1fr}
+ .cv{padding:22px 16px}
+ .shell-top .btn{padding:8px 12px}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.hero-visual{min-height:460px}}
+@media(max-width:640px){.nav .head-search{order:5;flex:1 1 100%;width:100%;max-width:none}}
+.hero-visual .mock-resume{left:-26px;top:146px;width:min(282px,60%)}
 
 @media print{header,.hero,section,footer,.preview-bar,.toast,.modal{display:none!important}.sheet{box-shadow:none;border:0}}
 
@@ -312,24 +430,32 @@ footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="fmark">F</span>Folivex</a>
-<nav><a href="#top">Home</a><a href="#templates">Templates ▾</a><a href="#editor">Tools ▾</a><a href="#faq">Resources ▾</a><a href="#pricing">Pricing</a></nav>
+<nav aria-label="Main">
+<a href="#top">Home</a><a href="#templates">Templates ▾</a><a href="#ai-tool">Tools ▾</a><a href="#faq">Resources ▾</a><a href="#pricing">Pricing</a>
+</nav>
 <span class="sp"></span>
-<label class="head-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="headSearch" type="text" placeholder="Search templates..."><kbd>Ctrl + K</kbd></label>
-<button class="iconbtn" id="searchBtn" aria-label="Search templates"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+<label class="head-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="headSearch" type="text" placeholder="Search templates..." aria-label="Search templates"><kbd>Ctrl + K</kbd></label>
 <button class="loginlink" id="loginBtn">Sign In</button>
 <button class="btn small" id="signupBtn">Get Started →</button>
-<span id="authArea" style="display:none;position:relative;align-items:center;gap:10px">
-<button class="btn ghost small" id="dashBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Dashboard</button>
-<button id="userChip" style="display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 14px 5px 6px;font-weight:700;font-size:13.5px">
-<span id="userAvatar" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#6d28d9);display:inline-flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;flex:none">U</span>
-<span id="userName">User</span><span title="Logged in" style="width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.3)"></span><span style="font-size:11px;color:#86efac">Logged in</span></button>
-<span id="userMenu" style="display:none;position:absolute;right:0;top:52px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px rgba(7,11,36,.35);min-width:240px;padding:14px;z-index:80">
-<b id="menuName" style="display:block">User</b><span id="menuEmail" style="display:block;color:var(--mut);font-size:12.5px;margin:3px 0 10px;word-break:break-all"></span>
-<a href="#dashboard" style="display:block;padding:9px 10px;border-radius:9px;font-weight:700">My Dashboard</a>
-<a href="#editor" style="display:block;padding:9px 10px;border-radius:9px;font-weight:700">My Resumes</a>
-<a href="#portfolio-builder" style="display:block;padding:9px 10px;border-radius:9px;font-weight:700">My Portfolios</a>
+<span id="authArea" style="display:none;position:relative;align-items:center;gap:12px">
+<button class="dash-btn" id="dashBtn">Dashboard</button>
+<button id="userChip" class="avatar-btn" aria-label="Account menu" title="Account">
+<span id="userAvatar">U</span><span class="avatar-dot" title="Logged in"></span></button>
+<span id="userMenu" class="user-menu" style="display:none">
+<b id="menuName" style="display:block">User</b>
+<span id="menuEmail" style="display:block;color:var(--mut);font-size:12.5px;margin:3px 0 4px;word-break:break-all"></span>
+<span style="display:block;color:#16a34a;font-size:12.5px;font-weight:800;margin-bottom:8px">● Logged in</span>
+<a href="#dashboard">My Dashboard</a>
+<a href="#editor">My Resumes</a>
+<a href="#portfolio-builder">My Portfolios</a>
 <button id="logoutBtn" style="width:100%;text-align:left;background:#fee2e2;color:#b91c1c;border:0;border-radius:9px;padding:10px;font-weight:800;margin-top:8px">Logout</button></span>
 </span>
+<button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+<a href="#top">Home</a><a href="#templates">Templates</a><a href="#ai-tool">AI Tool</a><a href="#editor">Editor</a><a href="#portfolio-builder">Portfolio Builder</a><a href="#dashboard">Dashboard</a><a href="#faq">Resources</a><a href="#pricing">Pricing</a>
+<div class="mm-actions mm-loggedout"><button class="btn ghost small" data-mm-auth="login">Sign In</button><button class="btn small" data-mm-auth="signup">Get Started →</button></div>
+<div class="mm-actions mm-loggedin"><a class="btn small" href="#dashboard" style="text-align:center">My Dashboard</a><button class="btn ghost small" data-mm-auth="logout">Logout</button></div>
 </div></header>
 
 <main id="site">
@@ -444,6 +570,35 @@ footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
 <div class="step"><b class="num">4</b><h3>Download or publish</h3><p>Get PDF/Word, or publish the same design as a website-like portfolio with backlinks.</p></div>
 </div></div></section>
 
+
+<section id="ai-tool" style="background:linear-gradient(180deg,#f3f1ff,#fff)"><div class="wrap">
+<span class="pill-label">✦ AI Recommend Tool</span>
+<h2>AI recommends your summary, skills &amp; portfolio</h2>
+<p class="sub">Apna data dalo — AI aap ke role aur field ke hisaab se professional summary, recommended skills, experience points, portfolio headline aur ATS keywords bana kar dega. Phir ek click se resume ya portfolio mein apply kar do. Bilkul free.</p>
+<div class="ai-tool-grid">
+<div class="panel" style="margin:0">
+<h3>Your data</h3>
+<label class="f">Your name</label><input type="text" id="aiName" placeholder="e.g. Ayesha Khan">
+<label class="f">Target role / job</label><input type="text" id="aiRole" placeholder="e.g. Software Developer">
+<div class="row2">
+<div><label class="f">Experience (years)</label><input type="text" id="aiYears" placeholder="e.g. 3"></div>
+<div><label class="f">Level</label><select id="aiLevel"><option>Fresher</option><option selected>Junior</option><option>Mid-level</option><option>Senior</option><option>Expert / Lead</option></select></div>
+</div>
+<label class="f">Your skills (comma-separated)</label><textarea id="aiSkillsInput" placeholder="e.g. JavaScript, React, Git"></textarea>
+<label class="f">Education</label><input type="text" id="aiEducation" placeholder="e.g. BS Computer Science">
+<label class="f">Target industry / field</label>
+<select id="aiIndustry"><option>IT &amp; Software</option><option>Design &amp; Creative</option><option>Marketing</option><option>Sales</option><option>Finance</option><option>Data Science</option><option>Healthcare</option><option>Engineering</option><option>Education</option><option>Business</option><option>HR</option><option>Legal</option><option>Medical</option><option>Other</option></select>
+<label class="f">Target job description (optional, for ATS keywords)</label>
+<textarea id="aiJobDesc" placeholder="Paste the job ad here — AI will pull ATS keywords from it"></textarea>
+<button class="btn" id="aiRecommendBtn" style="width:100%;margin-top:16px">✦ Generate AI Recommendations</button>
+<p class="note">Smart local AI templates tailored to your inputs — no data leaves your browser for generation.</p>
+</div>
+<div id="aiResults">
+<div class="ai-out-card"><h4>✦ Your AI recommendations will appear here</h4>
+<p>Fill your name, target role and skills, then press <b>Generate AI Recommendations</b>. You will get 3 summary options, recommended skills, experience bullet points, a portfolio headline + About, and ATS keywords — each with Copy and Apply buttons.</p></div>
+</div>
+</div></div></section>
+
 <section id="templates" style="background:#fff"><div class="wrap">
 <div class="tpl-intro">
 <div><span class="pill-label">Templates</span>
@@ -509,7 +664,7 @@ footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
 <button class="btn small" id="pdfBtn">Download PDF</button>
 <button class="btn small ghost" id="wordBtn">Download Word</button>
 <span class="sp"></span>
-<button class="btn small green" id="publishBtn">Publish portfolio</button>
+<button class="btn green" id="publishBtn" style="padding:13px 24px;font-size:15px">🚀 Publish Portfolio Live</button>
 </div>
 <div class="sheet" id="sheet"><div id="preview"></div></div>
 <p class="note">Tip: click your name, role or summary in the preview and type — the form updates too. Publishing gives you a shareable Folivex portfolio link from this same design. Your first live portfolio is free, like everything here.</p>
@@ -615,6 +770,7 @@ footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
 <div class="stat"><span class="sic" style="background:#ffedd5;color:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 20h16"/></svg></span><div><b id="dashDownloads">0</b><span>Downloads</span></div></div>
 <div class="stat"><span class="sic" style="background:#dcfce7;color:#16a34a"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.3 5.6.7-4.1 3.9 1.1 5.6L12 14.8 7 17.5l1.1-5.6L4 8l5.6-.7z"/></svg></span><div><b style="font-size:17px">Free Plan</b><span>Active</span></div></div>
 </div>
+<div id="dashLiveLink"></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="font-size:19px">Your Recent Projects</h3><a href="#templates" style="color:var(--vio);font-weight:700;font-size:14px">View All →</a></div>
 <div class="proj-grid" id="recentProjects" style="margin-top:16px"></div>
 <div class="premium-rocket"><div>
@@ -670,6 +826,20 @@ footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
 <label class="f">Password</label><input type="password" id="authPass" placeholder="Your password">
 <button class="btn" id="authSubmit" style="width:100%;margin-top:16px">Continue</button>
 <p class="note" id="authNote"></p>
+</div></div>
+<div class="modal" id="publishModal"><div class="modal-box" style="max-width:520px">
+<button class="x" id="publishClose" style="position:absolute;top:14px;right:14px">×</button>
+<div style="font-size:40px" id="publishIcon">🎉</div>
+<h3 style="font-size:22px;margin:8px 0 6px" id="publishTitle">Your portfolio is live!</h3>
+<p class="note" style="margin:0" id="publishNote">This is your separate live portfolio page. Share this link anywhere — it opens on any device.</p>
+<div class="publish-linkbox"><input type="text" id="publishLink" readonly aria-label="Live portfolio link">
+<button class="btn small" id="publishCopyBtn">Copy Link</button></div>
+<div class="share-row">
+<a class="btn" id="publishOpenBtn" href="#" target="_blank" rel="noopener">Open Portfolio ↗</a>
+<button class="btn ghost" id="publishShareBtn">Share</button>
+<button class="btn ghost" id="publishRetryBtn" style="display:none">Retry Publish</button>
+</div>
+<div class="share-row" id="publishShareLinks"></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -937,8 +1107,10 @@ const _hs=$("#headSearch");
 if(_hs)_hs.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=48;$("#search").value=e.target.value;renderFilters();renderGrid()});
 document.addEventListener("keydown",e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
-  document.getElementById("templates").scrollIntoView({behavior:"smooth"});
-  setTimeout(()=>{const t=$("#search");if(t)t.focus()},350);}
+  const t=$("#headSearch");
+  if(t&&t.offsetParent!==null){t.focus();t.select();}
+  else{document.getElementById("templates").scrollIntoView({behavior:"smooth"});
+   setTimeout(()=>{const g=$("#search");if(g)g.focus()},350);}}
 });
 const _sort=$("#sortSel");if(_sort)_sort.onchange=e=>{sortMode=e.target.value;shown=48;renderGrid()};
 const _gv=$("#gridViewBtn"),_lv=$("#listViewBtn");
@@ -1121,25 +1293,75 @@ async function cloudLoadPortfolio(slug){
  const rows=await res.json();
  return (Array.isArray(rows)&&rows[0]&&rows[0].data)?rows[0].data:null;
 }
-$("#publishBtn").onclick=async()=>{
- const btn=$("#publishBtn"),slug=slugify(state.data.name);
+async function uniquePortfolioSlug(base){
+ let slug=base;
+ for(let i=1;i<=20;i++){
+   let existing=null;
+   try{existing=await cloudLoadPortfolio(slug)}catch(e){existing=null}
+   if(!existing)return slug;
+   const ed=(existing&&existing.data)||{};
+   const myEmail=(currentUser&&currentUser.email)||state.data.email||"";
+   const sameOwner=(ed.email&&myEmail&&ed.email.toLowerCase()===String(myEmail).toLowerCase())
+     ||(ed.name&&state.data.name&&ed.name.trim().toLowerCase()===state.data.name.trim().toLowerCase()
+        &&(!ed.email||!myEmail||ed.email.toLowerCase()===String(myEmail).toLowerCase()));
+   if(sameOwner)return slug; /* own portfolio — upsert/update it */
+   slug=base+"-"+(i+1);
+ }
+ return base+"-"+Date.now().toString(36);
+}
+function portfolioLiveLink(slug){
+ return (CONFIG.SITE_URL||(location.origin+location.pathname)).replace(/#.*$/,"")+"#/p/"+slug;
+}
+function showPublishModal(slug,cloudOk){
+ const link=portfolioLiveLink(slug);
+ $("#publishIcon").textContent=cloudOk?"🎉":"⚠️";
+ $("#publishTitle").textContent=cloudOk?"Your portfolio is live!":"Cloud publish failed";
+ $("#publishNote").textContent=cloudOk
+  ?"This is your separate live portfolio page. Share this link anywhere — it opens on any device, logged in or not."
+  :"Your portfolio was saved on this device only. Check your internet and press Retry Publish to make it live for everyone.";
+ $("#publishLink").value=link;
+ const open=$("#publishOpenBtn");open.href=link;
+ $("#publishRetryBtn").style.display=cloudOk?"none":"";
+ const enc=encodeURIComponent(link),txt=encodeURIComponent("Check out my portfolio: ");
+ $("#publishShareLinks").innerHTML=
+  `<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/?text=${txt}${enc}">WhatsApp</a>`+
+  `<a class="btn ghost small" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${enc}">LinkedIn</a>`+
+  `<a class="btn ghost small" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${txt}&url=${enc}">X / Twitter</a>`;
+ $("#publishModal").classList.add("open");
+}
+$("#publishClose").onclick=()=>$("#publishModal").classList.remove("open");
+$("#publishModal").addEventListener("click",e=>{if(e.target.id==="publishModal")e.target.classList.remove("open")});
+$("#publishCopyBtn").onclick=async()=>{
+ const link=$("#publishLink").value;
+ try{await navigator.clipboard.writeText(link);toast("Portfolio live link copied")}
+ catch(e){$("#publishLink").select();prompt("Copy your portfolio live link:",link)}};
+$("#publishShareBtn").onclick=async()=>{
+ const link=$("#publishLink").value;
+ if(navigator.share){try{await navigator.share({title:state.data.name+" — Folivex Portfolio",text:"Check out my portfolio",url:link})}catch(e){}}
+ else{$("#publishCopyBtn").click()}};
+$("#publishRetryBtn").onclick=()=>{$("#publishModal").classList.remove("open");$("#publishBtn").click()};
+async function publishPortfolio(){
+ const btn=$("#publishBtn");
+ if(!state.data.name||!state.data.name.trim()){toast("Add your name first, then publish");return}
+ btn.disabled=true;const oldText=btn.textContent;btn.textContent="Publishing live…";
+ let slug=slugify(state.data.name),cloudOk=false;
+ try{slug=await uniquePortfolioSlug(slug)}catch(e){}
  const record={slug,templateId:state.template.id,accent:state.accent,font:state.font,
    fontSize:state.fontSize,density:state.density,sections:state.sections,show:state.show,
    data:JSON.parse(JSON.stringify(state.data)),publishedAt:new Date().toISOString()};
  cachePortfolioLocal(record);
- btn.disabled=true;const oldText=btn.textContent;btn.textContent="Publishing…";
- let cloudOk=false;
- try{await cloudSavePortfolio(record);cloudOk=true}
- catch(e){cloudOk=false}
+ try{await cloudSavePortfolio(record);cloudOk=true}catch(e){cloudOk=false}
  btn.disabled=false;btn.textContent=oldText;
- location.hash="#/p/"+slug;
- toast(cloudOk
-   ?"Portfolio published to cloud — your free Folivex link works on any device"
-   :"Saved on this device only — cloud publish failed, please try Publish again");
-};
+ try{localStorage.setItem("rb_my_portfolio",JSON.stringify({slug,link:portfolioLiveLink(slug),cloud:cloudOk}))}catch(e){}
+ renderDashboard();
+ showPublishModal(slug,cloudOk);
+ toast(cloudOk?"Portfolio is LIVE — link ready to share":"Cloud publish failed — press Retry Publish");
+}
+$("#publishBtn").onclick=publishPortfolio;
 let portfolioLoadToken=0;
 async function renderPortfolio(slug){
  const token=++portfolioLoadToken,box=$("#portfolio");
+ document.body.classList.add("portfolio-mode");
  $("#site").style.display="none";box.classList.add("open");
  box.innerHTML=`<div class="wrap" style="padding:60px 16px"><h2>Loading portfolio…</h2>
    <p class="sub">Fetching this live portfolio, one moment.</p></div>`;
@@ -1156,6 +1378,10 @@ async function renderPortfolio(slug){
  state.sections=saved.sections;state.show=saved.show;
  const link=location.href;
  box.innerHTML=`
+ <div style="background:#070b24;color:#fff;padding:12px 0"><div class="wrap" style="display:flex;align-items:center;gap:12px">
+   <a class="logo" href="#top" style="font-size:19px"><span class="fmark sm">F</span>Folivex</a>
+   <span style="color:#c9cdf5;font-size:13px">Live Portfolio</span><span style="flex:1"></span>
+   <a class="btn small" href="#top">Build yours free →</a></div></div>
  <div class="pf-hero" style="background:linear-gradient(120deg,${accent},${accent}bb)"><div class="wrap">
    <div style="font-size:13px;font-weight:800;letter-spacing:2px;opacity:.9">LIVE PORTFOLIO</div>
    <h1 style="font-size:clamp(30px,5vw,50px);margin:8px 0 4px">${esc(d.name)}</h1>
@@ -1207,6 +1433,7 @@ function renderLegal(kind){
 }
 function route(){
  const m=location.hash.match(/^#\/p\/([a-z0-9-]+)/i);
+ if(!m)document.body.classList.remove("portfolio-mode");
  if(m){$("#legal").classList.remove("open");renderPortfolio(m[1])}
  else if(location.hash==="#/privacy"||location.hash==="#/terms"){renderLegal(location.hash.slice(2))}
  else{$("#portfolio").classList.remove("open");$("#portfolio").innerHTML="";
@@ -1233,18 +1460,21 @@ function userDisplay(user){
 function setAvatar(el,d){
  if(!el)return;
  if(d.avatar){el.innerHTML=`<img src="${esc(d.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`}
- else el.textContent=initials(d.name);
+ else el.textContent=(d.name||"U").trim().charAt(0).toUpperCase();
 }
 function updateAuthUI(user){
  currentUser=user||null;
  const loggedIn=!!user,d=user?userDisplay(user):null;
+ document.body.classList.toggle("logged-in",loggedIn);
  const lb=$("#loginBtn"),sb=$("#signupBtn"),area=$("#authArea");
  if(lb)lb.style.display=loggedIn?"none":"";
  if(sb)sb.style.display=loggedIn?"none":"";
  if(area)area.style.display=loggedIn?"inline-flex":"none";
  const dw=$("#dashWelcome");
  if(loggedIn){
-   $("#userName").textContent=d.name;$("#menuName").textContent=d.name;$("#menuEmail").textContent=d.email;
+   const _un=$("#userName");if(_un)_un.textContent=d.name;
+   $("#menuName").textContent=d.name;$("#menuEmail").textContent=d.email;
+   const _chip=$("#userChip");if(_chip)_chip.title=d.name+" — Logged in";
    setAvatar($("#userAvatar"),d);setAvatar($("#dashAvatar"),d);
    if(dw)dw.textContent="Welcome back, "+d.first+" 👋";
    const du=$("#dashUser");if(du)du.style.display="flex";
@@ -1277,6 +1507,14 @@ $("#authClose").onclick=()=>$("#authModal").classList.remove("open");
 $("#authModal").addEventListener("click",e=>{if(e.target.id==="authModal")e.target.classList.remove("open")});
 const _chip=$("#userChip");if(_chip)_chip.onclick=e=>{e.stopPropagation();const m=$("#userMenu");m.style.display=m.style.display==="block"?"none":"block"};
 document.addEventListener("click",e=>{const m=$("#userMenu");if(m&&!m.contains(e.target))m.style.display="none"});
+const _ham=$("#hamburgerBtn");
+if(_ham)_ham.onclick=e=>{e.stopPropagation();const m=$("#mobileMenu");
+ const open=m.classList.toggle("open");_ham.setAttribute("aria-expanded",open)};
+$$("#mobileMenu a").forEach(a=>a.addEventListener("click",()=>$("#mobileMenu").classList.remove("open")));
+$$("[data-mm-auth]").forEach(b=>b.onclick=()=>{$("#mobileMenu").classList.remove("open");
+ if(b.dataset.mmAuth==="login")openAuth("Welcome back");
+ else if(b.dataset.mmAuth==="signup")openAuth("Create your free account");
+ else if(b.dataset.mmAuth==="logout"){const l=$("#logoutBtn");if(l)l.click()}});
 const _dash=$("#dashBtn");if(_dash)_dash.onclick=()=>document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
 const _logout=$("#logoutBtn");if(_logout)_logout.onclick=async()=>{
  try{const sb=await getSupabase();if(sb)await sb.auth.signOut()}catch(e){}
@@ -1325,6 +1563,20 @@ function renderDashboard(){
  const slugs=Object.keys(portfolios);
  const dp=$("#dashPortfolios");if(dp)dp.textContent=slugs.length;
  const dd=$("#dashDownloads");if(dd)dd.textContent=localStorage.getItem("rb_downloads")||0;
+ const liveBox=$("#dashLiveLink");
+ if(liveBox){
+   let mine=null;try{mine=JSON.parse(localStorage.getItem("rb_my_portfolio")||"null")}catch(e){}
+   if(!mine&&slugs.length){const s0=slugs[slugs.length-1];
+     mine={slug:s0,link:portfolioLiveLink(s0),cloud:true}}
+   liveBox.innerHTML=mine?`<div style="background:linear-gradient(120deg,#ede9fe,#fdf2f8);border:1px solid #ddd6fe;border-radius:16px;padding:18px;margin-bottom:22px">
+     <b>🌐 My Portfolio Live Link</b>
+     <div class="publish-linkbox" style="margin-bottom:0"><input type="text" readonly value="${esc(mine.link)}" id="dashLiveInput">
+     <button class="btn small" id="dashLiveCopy">Copy</button>
+     <a class="btn small ghost" href="${esc(mine.link)}" target="_blank" rel="noopener">Open ↗</a></div></div>`:"";
+   const dc=$("#dashLiveCopy");
+   if(dc)dc.onclick=async()=>{try{await navigator.clipboard.writeText($("#dashLiveInput").value);toast("Portfolio live link copied")}
+     catch(e){prompt("Copy your portfolio live link:",$("#dashLiveInput").value)}};
+ }
  const box=$("#recentProjects");if(!box)return;
  const cards=[`<div class="proj"><div class="thumb" style="background:linear-gradient(140deg,#171233,#7c3aed)">${esc(state.data.name)}<br><span style="font-weight:500;font-size:13px;opacity:.9">${esc(state.data.role)}</span></div><div class="pmeta"><b>Current resume</b><br><span>${esc(state.template.name)} · editing now</span></div></div>`];
  slugs.slice(-3).reverse().forEach(slug=>{const r=portfolios[slug];
@@ -1333,7 +1585,7 @@ function renderDashboard(){
  samples.forEach(([n,r,g])=>{if(cards.length<4)cards.push(`<div class="proj"><div class="thumb" style="background:${g}">${n}<br><span style="font-weight:500;font-size:13px;opacity:.9">${r}</span></div><div class="pmeta"><b>Sample project</b><br><span>Start from a template</span></div></div>`)});
  box.innerHTML=cards.slice(0,4).join("");
 }
-const _sb=$("#searchBtn");if(_sb)_sb.onclick=()=>{document.getElementById("templates").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#search").focus(),450)};
+/* single navbar search only (#headSearch) — duplicate search icon removed */
 const _pv=$("#previewBtn");if(_pv)_pv.onclick=()=>{$("#sheet").scrollIntoView({behavior:"smooth",block:"center"});toast("Preview — click your name, role or summary to edit")};
 const _dt=$("#downloadTopBtn");if(_dt)_dt.onclick=()=>$("#pdfBtn").click();
 /* Text Settings panel -> editor state */
@@ -1385,7 +1637,7 @@ const _ais=$("#aiSummaryBtn");if(_ais)_ais.onclick=()=>aiGenerate("summary");
 const _aik=$("#aiSkillsBtn");if(_aik)_aik.onclick=()=>aiGenerate("skills");
 const _aip=$("#aiPortfolioBtn");if(_aip)_aip.onclick=()=>aiGenerate("portfolio");
 const _aia=$("#aiAtsBtn");if(_aia)_aia.onclick=()=>aiGenerate("ats");
-const _aib=$("#aiBannerBtn");if(_aib)_aib.onclick=()=>{document.getElementById("aiPanel").scrollIntoView({behavior:"smooth",block:"center"});toast("AI Assistant — pick your field and generate")};
+const _aib=$("#aiBannerBtn");if(_aib)_aib.onclick=()=>{document.getElementById("ai-tool").scrollIntoView({behavior:"smooth"});toast("AI Tool — apna data dalo, AI recommend karega")};
 
 /* ---------- Portfolio website templates ---------- */
 const PF_TEMPLATES=[
@@ -1421,6 +1673,107 @@ function renderPfTemplates(){
  });
 }
 renderPfTemplates();
+
+/* ---------- AI Recommend Tool (rule-based, tailored to user data) ---------- */
+let aiRec=null;
+function aiKeywords(jd,role,field){
+ const base=(AI_SKILLS[field]||AI_SKILLS.Other).split(",").map(x=>x.trim());
+ let fromJd=[];
+ if(jd){
+   const words=[...new Set(jd.toLowerCase().replace(/[^a-z0-9+# ]/g," ").split(/\s+/)
+     .filter(w=>w.length>2&&!STOP.has(w)))];
+   fromJd=words.slice(0,14).map(w=>w.replace(/\b\w/g,c=>c.toUpperCase()));
+ }
+ return [...new Set([...base,...fromJd])].slice(0,16);
+}
+function aiRecommend(){
+ const name=($("#aiName").value||state.data.name||"").trim();
+ const role=($("#aiRole").value||state.data.role||"Professional").trim();
+ const years=($("#aiYears").value||"").trim();
+ const level=$("#aiLevel").value;
+ const userSkills=$("#aiSkillsInput").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const edu=($("#aiEducation").value||"").trim();
+ const field=$("#aiIndustry").value;
+ const jd=$("#aiJobDesc").value.trim();
+ const recSkills=(AI_SKILLS[field]||AI_SKILLS.Other).split(",").map(x=>x.trim());
+ const allSkills=[...new Set([...userSkills,...recSkills])];
+ const top=allSkills.slice(0,3).join(", ");
+ const expText=years?years+"+ years of experience":level.toLowerCase()+" level experience";
+ const eduText=edu?` ${edu} graduate.`:"";
+ const summaries=[
+  `${role} with ${expText} in ${field.toLowerCase()}, specialising in ${top}. Recognised for delivering measurable results, collaborating with cross-functional teams and continuously improving quality.${eduText} Now seeking a role where I can create real impact and grow with a forward-thinking organisation.`,
+  `Results-driven ${role} (${level}) skilled in ${top}. Proven ability to turn requirements into polished, reliable work on time — improving output, quality and client satisfaction.${eduText} Passionate about learning, mentoring others and building a strong professional brand.`,
+  `Motivated ${role} bringing ${expText} and hands-on strength in ${top}. Known for clear communication, attention to detail and a problem-solving mindset that helps teams ship faster and better.${eduText} Ready to contribute from day one.`
+ ];
+ const bullets=[
+  `Delivered ${field.toLowerCase()} projects end-to-end using ${allSkills[0]||"core tools"}, improving team output and quality by 30%.`,
+  `Collaborated with cross-functional teams to plan, execute and review work — consistently meeting deadlines as a ${level.toLowerCase()} ${role}.`,
+  `Applied ${allSkills[1]||"best practices"} and ${allSkills[2]||"communication"} to solve real client problems and raise satisfaction scores.`,
+  `Mentored junior colleagues, documented processes and introduced workflow improvements that saved time every week.`,
+  `Kept skills current through continuous learning${edu?` and ${edu} foundations`:""}, applying new techniques to live projects.`
+ ];
+ const headline=`${role} | ${top} | ${field}`;
+ const about=`Hello, I'm ${name||"a "+role} — a ${level.toLowerCase()} ${role} with ${expText} in ${field.toLowerCase()}. I specialise in ${top} and love turning ideas into polished, real-world results.${eduText} Explore my work, skills and experience below — and let's build something great together.`;
+ const keywords=aiKeywords(jd,role,field);
+ aiRec={name,role,field,summaries,skills:allSkills,bullets,headline,about,keywords};
+ const card=(title,inner)=>`<div class="ai-out-card"><h4>${title}</h4>${inner}</div>`;
+ const actions=(apply)=>`<div class="ai-actions">${apply}</div>`;
+ $("#aiResults").innerHTML=
+  card("✦ Professional Summary — 3 options",
+    summaries.map((t,i)=>`<p style="margin-bottom:10px"><b>Option ${i+1}:</b> ${esc(t)}</p>
+      <div class="ai-actions" style="margin:0 0 14px">
+      <button class="btn small ghost" data-ai-copy="${esc(t)}">Copy</button>
+      <button class="btn small" data-ai-apply-summary="${i}">Apply Summary to Resume</button></div>`).join(""))+
+  card("✦ Recommended Skills",
+    `<p>${allSkills.map(x=>`<span class="kw" style="background:#ede9fe;color:#6d28d9">${esc(x)}</span>`).join(" ")}</p>`+
+    actions(`<button class="btn small ghost" data-ai-copy="${esc(allSkills.join(", "))}">Copy Skills</button>
+             <button class="btn small" id="aiApplySkills">Apply Skills to Resume</button>`))+
+  card("✦ Experience Bullet Points",
+    `<ul>${bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`+
+    actions(`<button class="btn small ghost" data-ai-copy="${esc(bullets.join("\n"))}">Copy Bullets</button>
+             <button class="btn small" id="aiApplyBullets">Apply to Experience</button>`))+
+  card("✦ Portfolio Headline + About",
+    `<p><b>${esc(headline)}</b></p><p style="margin-top:8px">${esc(about)}</p>`+
+    actions(`<button class="btn small ghost" data-ai-copy="${esc(headline+"\n\n"+about)}">Copy Portfolio Content</button>
+             <button class="btn small" id="aiApplyPortfolio">Apply to Portfolio</button>`))+
+  card("✦ ATS Keywords",
+    `<p>${keywords.map(x=>`<span class="kw">${esc(x)}</span>`).join(" ")}</p>
+     <p class="note">Add the keywords that are true for you into your summary, skills and experience to improve ATS matching.</p>`+
+    actions(`<button class="btn small ghost" data-ai-copy="${esc(keywords.join(", "))}">Copy Keywords</button>`));
+ $$("#aiResults [data-ai-copy]").forEach(b=>b.onclick=async()=>{
+   try{await navigator.clipboard.writeText(b.dataset.aiCopy);toast("Copied")}
+   catch(e){prompt("Copy:",b.dataset.aiCopy)}});
+ $$("#aiResults [data-ai-apply-summary]").forEach(b=>b.onclick=()=>{
+   if(aiRec.name)state.data.name=aiRec.name;
+   if(aiRec.role)state.data.role=aiRec.role;
+   state.data.summary=aiRec.summaries[+b.dataset.aiApplySummary];
+   buildForm();renderPreview();toast("AI summary applied to your resume");
+   document.getElementById("editor").scrollIntoView({behavior:"smooth"});});
+ const as=$("#aiApplySkills");if(as)as.onclick=()=>{
+   state.data.skills=aiRec.skills.join(", ");buildForm();renderPreview();
+   toast("AI recommended skills applied");
+   document.getElementById("editor").scrollIntoView({behavior:"smooth"});};
+ const ab=$("#aiApplyBullets");if(ab)ab.onclick=()=>{
+   if(!state.data.experience.length)state.data.experience.push({title:"",org:"",when:"",desc:""});
+   state.data.experience[0].title=state.data.experience[0].title||("Senior "+aiRec.role);
+   state.data.experience[0].desc=aiRec.bullets.join("\n");
+   buildForm();renderPreview();toast("AI experience points applied");
+   document.getElementById("editor").scrollIntoView({behavior:"smooth"});};
+ const ap=$("#aiApplyPortfolio");if(ap)ap.onclick=()=>{
+   if(aiRec.name)state.data.name=aiRec.name;
+   state.data.role=aiRec.headline;state.data.summary=aiRec.about;
+   buildForm();renderPreview();
+   toast("Portfolio headline + About applied — now Publish Portfolio Live");
+   document.getElementById("editor").scrollIntoView({behavior:"smooth"});};
+ toast("AI recommendations ready — copy or apply");
+}
+const _air=$("#aiRecommendBtn");if(_air)_air.onclick=aiRecommend;
+/* Prefill AI tool from current resume data */
+(function(){const n=$("#aiName"),r=$("#aiRole"),sk=$("#aiSkillsInput");
+ if(n&&!n.value)n.value=state.data.name||"";
+ if(r&&!r.value)r.value=state.data.role||"";
+ if(sk&&!sk.value)sk.value=state.data.skills||"";})();
+
 initAuth();
 </script>
 </body>
