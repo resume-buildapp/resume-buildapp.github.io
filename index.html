@@ -1853,8 +1853,8 @@ async function renderPortfolio(slug){
  <div style="background:#070b24;color:#fff;padding:12px 0"><div class="wrap" style="display:flex;align-items:center;gap:12px">
    <a class="logo" href="#top" style="font-size:19px"><span class="fmark sm">F</span>Folivex</a>
    <span style="color:#c9cdf5;font-size:13px">Live Portfolio</span><span style="flex:1"></span>
-   ${isOwner?`<button class="btn small" id="pfEditBtn">✎ Edit Portfolio</button>`:""}
-   <a class="btn small ghost" href="#top">Build yours free →</a></div></div>
+   ${isOwner?`<button class="btn small" id="pfEditBtn">✎ Edit Portfolio</button>`
+     :`<a class="btn small ghost" href="#top">Build yours free →</a>`}</div></div>
  <div class="pf-hero2" style="background:linear-gradient(120deg,#070b24,${accent})"><div class="wrap">
    ${portraitHTML(d,accent,148,"50%")}
    <div style="min-width:240px;flex:1">
