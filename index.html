@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder — 200+ Free Templates, Canva-Style Editor & Live Portfolio</title>
+<meta name="description" content="Pick from 200+ free resume templates, edit Canva-style, check your ATS score, download PDF/Word, and publish your CV as a live portfolio website.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#4f46e5;--brand2:#06b6d4;--ok:#16a34a;--card:#fff}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px}
+.logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{display:flex;gap:16px;margin-left:auto;font-size:14px;font-weight:600;color:#334155}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--brand);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.green{background:var(--ok)}
+.btn.small{padding:7px 11px;font-size:13px;border-radius:8px}
+.hero{padding:56px 0 34px;text-align:center;background:radial-gradient(800px 340px at 50% -80px,#c7d2fe,transparent),radial-gradient(600px 300px at 85% 0,#a5f3fc,transparent)}
+.hero h1{font-size:clamp(32px,5.4vw,58px);line-height:1.05;letter-spacing:-1.5px;max-width:880px;margin:0 auto}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:17px;max-width:720px;margin:16px auto 22px;line-height:1.6}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+section{padding:42px 0}
+h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.8px}
+.sub{color:var(--mut);margin:8px 0 20px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;margin-bottom:10px}
+.step p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:5px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tcard{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s;text-align:left;padding:0;width:100%}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+.tcard.sel{border-color:var(--brand);box-shadow:0 0 0 3px #c7d2fe}
+.mini{height:230px;overflow:hidden;background:#fff;border-bottom:1px solid var(--line);position:relative;pointer-events:none}
+.mini-inner{transform:scale(.42);transform-origin:top left;width:238%;padding:0}
+.tmeta{padding:12px 14px}
+.tmeta b{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.tmeta p{color:var(--mut);font-size:12.5px;line-height:1.45;margin-top:4px}
+.tag{font-size:10.5px;background:#eef2ff;color:var(--brand);border-radius:999px;padding:2px 8px;font-weight:800;white-space:nowrap}
+.tag.pic{background:#fdf2f8;color:#be185d}
+.more{display:block;margin:22px auto 0}
+.editor{display:grid;grid-template-columns:430px 1fr;gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.panel h3{font-size:16px;margin-bottom:12px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:10px 0 4px}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=tel],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fbfdff}
+.item-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
+.x{border:0;background:#fee2e2;color:#b91c1c;width:26px;height:26px;border-radius:7px;font-weight:900}
+.add{width:100%;margin-top:8px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+input[type=color]{width:52px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:3px}
+input[type=range]{width:100%}
+.toggles label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:5px 0}
+.secorder{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600}
+.secorder button{border:1px solid var(--line);background:#fff;border-radius:7px;width:28px;height:26px}
+.preview-col{position:sticky;top:80px}
+.preview-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.preview-bar .sp{flex:1}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 44px rgba(15,23,42,.13);overflow:hidden;animation:pop .35s ease}
+@keyframes pop{from{opacity:.35;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
+.cv{padding:38px 42px;line-height:1.5;color:#1e293b}
+.cv [contenteditable]{outline:none;border-radius:4px}
+.cv [contenteditable]:hover{background:rgba(79,70,229,.07)}
+.cv [contenteditable]:focus{background:rgba(79,70,229,.12);box-shadow:0 0 0 2px #c7d2fe}
+.cv h1{font-size:32px;line-height:1.1;letter-spacing:-.5px}
+.cv .role{font-size:16px;font-weight:700;margin-top:3px}
+.cv .contact{font-size:12.5px;color:#475569;margin-top:8px;word-break:break-word}
+.cv h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:1.6px;margin:20px 0 8px;padding-bottom:5px}
+.cv p,.cv li{font-size:13.5px}
+.cv ul{padding-left:17px}
+.cv .entry{margin-bottom:12px}
+.cv .entry b{font-size:14.5px}
+.cv .when{float:right;font-size:12px;color:#64748b;font-weight:700}
+.cv .skills{display:flex;flex-wrap:wrap;gap:6px}
+.cv .skill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.cv .photo{width:118px;height:118px;border-radius:50%;object-fit:cover;display:block}
+.cv .initials{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;font-weight:900}
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.check{font-size:13.5px;line-height:1.9}
+.kw{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin:2px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--mut);line-height:1.6;margin-top:8px;font-size:14.5px}
+footer{background:var(--ink);color:#cbd5e1;padding:38px 0;margin-top:30px}
+footer .cols{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+footer a{display:block;padding:4px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:26px;position:relative}
+.gbtn{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:800}
+.or{text-align:center;color:var(--mut);font-size:12px;font-weight:700;margin:14px 0}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:99;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.portfolio{display:none}
+.portfolio.open{display:block}
+.pf-hero{padding:54px 0 30px;color:#fff}
+.pf-body{padding:30px 0 60px}
+.pf-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:18px}
+.linkbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.editor{grid-template-columns:1fr}.preview-col{position:static}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.nav nav{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.mini{height:180px}.cv{padding:24px 18px}.row2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding-top:36px}}
+@media print{header,.hero,section,footer,.preview-bar,.toast,.modal{display:none!important}.sheet{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Resume<span>Builder</span></a>
+<nav><a href="#templates">Templates</a><a href="#editor">Editor</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+<button class="btn ghost small" id="loginBtn" style="margin-left:auto">Log in</button>
+<button class="btn small" id="signupBtn">Sign up free</button>
+</div></header>
+
+<main id="site">
+<div class="hero" id="top"><div class="wrap">
+<h1>Pick a template. Edit it like Canva. <em>Publish it as your portfolio.</em></h1>
+<p>200+ free resume designs — ATS-safe, modern, creative and picture templates. Fill fields made for your template, design it your way, download PDF/Word, or live your CV as a portfolio website with your backlinks. Everything is free.</p>
+<button class="btn" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">Choose a template</button>
+<button class="btn ghost" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Start editing</button>
+<div class="pills"><span class="pill" id="countPill">200+ designs</span><span class="pill">ATS score</span><span class="pill">Job match</span><span class="pill">PDF + Word</span><span class="pill">1 free live portfolio</span><span class="pill">No payment — all free</span></div>
+</div></div>
+
+<section id="how"><div class="wrap"><h2>How it works</h2><p class="sub">A proper tool flow, from template to live portfolio.</p>
+<div class="steps">
+<div class="step"><b class="num">1</b><h3>Select a template</h3><p>Browse 200+ designs and pick the style that fits your job or your portfolio.</p></div>
+<div class="step"><b class="num">2</b><h3>Fill its fields</h3><p>Input fields appear according to your template. Typing updates the design live.</p></div>
+<div class="step"><b class="num">3</b><h3>Design it Canva-style</h3><p>Click text to edit in place, change colours, fonts, photo, sections and spacing.</p></div>
+<div class="step"><b class="num">4</b><h3>Download or publish</h3><p>Get PDF/Word, or publish the same design as a website-like portfolio with backlinks.</p></div>
+</div></div></section>
+
+<section id="templates"><div class="wrap">
+<h2>Template gallery</h2><p class="sub" id="gallerySub">Every design is free. Picture designs are made for portfolios and are labelled not-ATS.</p>
+<div class="toolbar" id="filters"></div>
+<div class="toolbar"><input class="search" id="search" type="text" placeholder="Search designs — e.g. navy, elegant, sidebar, photo…"></div>
+<div class="grid" id="grid"></div>
+<button class="btn ghost more" id="moreBtn">Show more designs</button>
+</div></section>
+
+<section id="editor"><div class="wrap">
+<h2>Editor</h2><p class="sub">Selected design: <b id="selName">—</b>. Fill the fields for this template, or click any text in the preview to edit it directly.</p>
+<div class="editor">
+<div id="formCol"></div>
+<div class="preview-col">
+<div class="preview-bar">
+<button class="btn small" id="pdfBtn">Download PDF</button>
+<button class="btn small ghost" id="wordBtn">Download Word</button>
+<span class="sp"></span>
+<button class="btn small green" id="publishBtn">Publish portfolio</button>
+</div>
+<div class="sheet" id="sheet"><div id="preview"></div></div>
+<p class="note">Tip: click your name, role or summary in the preview and type — the form updates too. Publishing gives you a shareable portfolio link from this same design. Your first live portfolio is free, like everything here.</p>
+<div class="panel" style="margin-top:16px"><h3>ATS score & job match</h3>
+<div class="score"><div class="ring" id="ring">0</div><div class="check" id="atsCheck"></div></div>
+<label class="f">Paste a job description</label>
+<textarea id="jd" placeholder="Paste the job description here to see your match % and missing keywords…"></textarea>
+<div id="jdOut" style="margin-top:10px"></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap"><h2>FAQ</h2><p class="sub">Quick answers.</p>
+<details><summary>Is everything really free?</summary><p>Yes. All 200+ designs, the editor, downloads and your live portfolio are free. There is no payment step.</p></details>
+<details><summary>Which templates are ATS-safe?</summary><p>Templates in the ATS, Modern and Classic filters use clean single-column layouts that applicant tracking systems read well. Picture/Portfolio designs look great for humans and portfolios, and are labelled not-ATS.</p></details>
+<details><summary>Can I add my links and backlinks?</summary><p>Yes. Add your website, LinkedIn, GitHub or any backlinks in the Links section — they show on your resume and on your published portfolio page.</p></details>
+<details><summary>How does the live portfolio work?</summary><p>Publish turns your current design into a website-like portfolio page with its own link you can share anywhere. It uses the same template, colours and content as your resume.</p></details>
+<details><summary>Do I need an account?</summary><p>You can build and download without one. Sign up with Google or email to keep your work saved to your account.</p></details>
+</div></section>
+</main>
+
+<div class="portfolio" id="portfolio"></div>
+
+<footer><div class="wrap cols">
+<div><div class="logo" style="color:#fff">Resume<span>Builder</span></div><p style="font-size:14px;margin-top:8px;max-width:320px;line-height:1.6">Free resume templates, a Canva-style editor, and a live portfolio from the same design.</p></div>
+<div><b style="color:#fff">Tool</b><a href="#templates">Templates</a><a href="#editor">Editor</a><a href="#how">How it works</a></div>
+<div><b style="color:#fff">Company</b><a href="#faq">FAQ</a><a href="#top">About</a><a href="#top">Contact</a><a href="#top">Privacy Policy</a></div>
+</div></footer>
+
+<div class="modal" id="authModal"><div class="modal-box">
+<button class="x" id="authClose" style="position:absolute;top:14px;right:14px">×</button>
+<h3 style="font-size:20px;margin-bottom:6px" id="authTitle">Create your free account</h3>
+<p class="note" style="margin:0 0 16px">Save your resumes and portfolio to your account. Free, always.</p>
+<button class="btn gbtn" id="googleBtn">Continue with Google</button>
+<div class="or">OR WITH EMAIL</div>
+<label class="f">Email</label><input type="email" id="authEmail" placeholder="you@example.com">
+<label class="f">Password</label><input type="password" id="authPass" placeholder="Your password">
+<button class="btn" id="authSubmit" style="width:100%;margin-top:16px">Continue</button>
+<p class="note" id="authNote"></p>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ================= CONFIG (fill / verify at deploy) =================
+   Supabase project 'Resume Builder' (resume.buildapp@gmail.com, Mumbai).
+   Google provider is ENABLED in Supabase Auth. Publishable key is safe for frontend. */
+const CONFIG = {
+  SUPABASE_URL: "https://mukmcrdjngdxvifvzwrt.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_ZB4ezi6I2QHkxY6t-3kCKg_m8Brjvg9",
+  SITE_URL: "https://resume-buildapp.github.io/"
+};
+/* =================================================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+
+/* ---------- 200+ original designs: layouts x palettes x fonts ---------- */
+const LAYOUTS=[
+ {id:"ats",name:"ATS Classic",cat:"ATS",def:"Clean single-column layout that tracking systems read perfectly."},
+ {id:"modern",name:"Modern Line",cat:"Modern",def:"Modern accent rules with a crisp professional header."},
+ {id:"banner",name:"Banner Header",cat:"Modern",def:"Bold colour banner header, clean body underneath."},
+ {id:"sidebar",name:"Sidebar Pro",cat:"Modern",def:"Coloured sidebar for contact and skills, main column for experience."},
+ {id:"elegant",name:"Elegant Serif",cat:"Classic",def:"Centered elegant serif for formal and academic roles."},
+ {id:"executive",name:"Executive",cat:"Classic",def:"Confident executive layout with strong section titles."},
+ {id:"minimal",name:"Minimal Air",cat:"ATS",def:"Lots of white space, minimal lines, very ATS-safe."},
+ {id:"split",name:"Split Header",cat:"Creative",def:"Split header block with a creative edge, still readable."},
+ {id:"timeline",name:"Timeline",cat:"Creative",def:"Experience on a visual timeline with dots and dates."},
+ {id:"cards",name:"Card Sections",cat:"Creative",def:"Each section in a soft card — friendly and modern."},
+ {id:"picture",name:"Picture Portrait",cat:"Picture",def:"Photo-first design for portfolios and client-facing roles.",pic:true},
+ {id:"picture2",name:"Picture Sidebar",cat:"Picture",def:"Big photo sidebar with portfolio-style presentation.",pic:true}
+];
+const PALETTES=[
+ {n:"Navy",c:"#1e3a8a",s:"#dbeafe"},{n:"Indigo",c:"#4f46e5",s:"#e0e7ff"},{n:"Teal",c:"#0f766e",s:"#ccfbf1"},
+ {n:"Emerald",c:"#047857",s:"#d1fae5"},{n:"Burgundy",c:"#881337",s:"#ffe4e6"},{n:"Charcoal",c:"#1f2937",s:"#e5e7eb"},
+ {n:"Sky",c:"#0369a1",s:"#e0f2fe"},{n:"Plum",c:"#7e22ce",s:"#f3e8ff"},{n:"Terracotta",c:"#c2410c",s:"#ffedd5"},
+ {n:"Rose",c:"#be185d",s:"#fce7f3"},{n:"Olive",c:"#4d7c0f",s:"#ecfccb"},{n:"Slate Blue",c:"#334e68",s:"#d9e2ec"}
+];
+const FONTS=[
+ {n:"Inter",f:"Inter,system-ui,Arial,sans-serif"},{n:"Georgia",f:"Georgia,'Times New Roman',serif"},
+ {n:"Verdana",f:"Verdana,Geneva,sans-serif"},{n:"Trebuchet",f:"'Trebuchet MS',Verdana,sans-serif"}
+];
+const TEMPLATES=[];
+LAYOUTS.forEach(L=>PALETTES.forEach((P,pi)=>FONTS.forEach((F,fi)=>{
+  if((pi+fi)%2===1 && pi>7) return; /* trim combos, keep variety */
+  TEMPLATES.push({id:L.id+"-"+pi+"-"+fi,layout:L.id,cat:L.cat,pic:!!L.pic,
+    name:P.n+" "+L.name,def:L.def+" "+P.n+" palette, "+F.n+" type.",
+    accent:P.c,soft:P.s,font:F.f,fontName:F.n});
+})));
+/* TEMPLATES.length is >= 200 by construction (verified in tests) */
+
+let state={
+ template:TEMPLATES[0], accent:TEMPLATES[0].accent, font:TEMPLATES[0].font, fontSize:100, density:100,
+ sections:["summary","experience","education","skills","projects","certifications","languages","links"],
+ show:{summary:true,experience:true,education:true,skills:true,projects:true,certifications:true,languages:true,links:true},
+ data:{
+  name:"Bilal Ahmed",role:"Digital Marketing Executive",email:"bilal@example.com",phone:"+92 300 1234567",
+  city:"Lahore, Pakistan",website:"bilalahmed.example.com",photo:"",
+  summary:"Results-driven marketing executive with 4 years of experience growing brands through SEO, social media and paid campaigns. Increased organic traffic 3x and managed ad budgets with strong ROI.",
+  experience:[{title:"Digital Marketing Executive",org:"TechNova Solutions, Lahore",when:"2022 — Present",desc:"Lead SEO and social campaigns; grew organic traffic 3x in 12 months.\nManage Google and Meta ads with monthly reporting."},
+              {title:"Marketing Assistant",org:"BrightAds Agency",when:"2020 — 2022",desc:"Created content calendars and email campaigns for 12 clients."}],
+  education:[{title:"BBA, Marketing",org:"University of the Punjab",when:"2016 — 2020",desc:"Graduated with distinction; final-year project on digital consumer behaviour."}],
+  skills:"SEO, Google Ads, Meta Ads, Content Writing, Email Marketing, Google Analytics, Canva, WordPress",
+  projects:[{title:"E-commerce Growth Campaign",org:"Personal project",when:"2023",desc:"Built a store funnel that doubled conversion rate in one quarter."}],
+  certifications:[{title:"Google Digital Marketing Certificate",org:"Google",when:"2023",desc:""}],
+  languages:"English (Fluent), Urdu (Native), Punjabi (Conversational)",
+  links:[{label:"LinkedIn",url:"https://linkedin.com/in/example"},{label:"Portfolio",url:"https://example.com"}]
+ }
+};
+const SEC_LABEL={summary:"Summary",experience:"Experience",education:"Education",skills:"Skills",projects:"Projects",certifications:"Certifications",languages:"Languages",links:"Links & Backlinks"};
+
+function initials(n){return n.trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase()||"CV"}
+function entriesHTML(list,accent){
+ return list.filter(e=>e.title||e.org).map(e=>`<div class="entry"><span class="when">${esc(e.when)}</span><b>${esc(e.title)}</b>${e.org?` — <span>${esc(e.org)}</span>`:""}${e.desc?`<div>${esc(e.desc).replace(/\n/g,"<br>")}</div>`:""}</div>`).join("");
+}
+function sectionHTML(key,d,accent,soft){
+ if(!state.show[key])return"";
+ let body="";
+ if(key==="summary"){if(!d.summary)return"";body=`<p contenteditable data-edit="summary">${esc(d.summary)}</p>`}
+ else if(key==="skills"){const sk=d.skills.split(",").map(s=>s.trim()).filter(Boolean);if(!sk.length)return"";
+   body=`<div class="skills">${sk.map(s=>`<span class="skill" style="background:${soft};color:${accent}">${esc(s)}</span>`).join("")}</div>`}
+ else if(key==="languages"){if(!d.languages)return"";body=`<p>${esc(d.languages)}</p>`}
+ else if(key==="links"){const ls=d.links.filter(l=>l.url);if(!ls.length)return"";
+   body=`<p>${ls.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:${accent};font-weight:700">${esc(l.label||l.url)}</a>`).join(" &nbsp;·&nbsp; ")}</p>`}
+ else{body=entriesHTML(d[key]||[],accent);if(!body)return""}
+ return `<h2 class="sec" style="color:${accent};border-bottom:2px solid ${soft}">${SEC_LABEL[key]}</h2>${body}`;
+}
+function renderCV(tpl,data,opts={}){
+ const d=data,accent=opts.accent||tpl.accent,soft=tpl.soft,font=opts.font||tpl.font;
+ const size=(opts.fontSize||100)/100, pad=Math.round(38*(opts.density||100)/100);
+ const contact=[d.email,d.phone,d.city,d.website].filter(Boolean).map(esc).join(" &nbsp;·&nbsp; ");
+ const secs=state.sections.map(k=>sectionHTML(k,d,accent,soft)).join("");
+ const photo=d.photo?`<img class="photo" src="${d.photo}" alt="">`:`<div class="initials" style="background:${accent}">${esc(initials(d.name))}</div>`;
+ const head=`<h1 contenteditable data-edit="name">${esc(d.name)}</h1><div class="role" style="color:${accent}" contenteditable data-edit="role">${esc(d.role)}</div><div class="contact">${contact}</div>`;
+ let inner="";
+ if(tpl.layout==="sidebar"||tpl.layout==="picture2"){
+   inner=`<div style="display:grid;grid-template-columns:250px 1fr;min-height:600px">
+     <div style="background:${accent};color:#fff;padding:34px 24px">${tpl.pic?photo:""}<h1 contenteditable data-edit="name" style="font-size:27px;margin-top:14px">${esc(d.name)}</h1>
+     <div style="font-weight:700;opacity:.92" contenteditable data-edit="role">${esc(d.role)}</div>
+     <div style="font-size:12.5px;line-height:2;margin-top:16px;word-break:break-word">${[d.email,d.phone,d.city,d.website].filter(Boolean).map(esc).join("<br>")}</div>
+     <div style="margin-top:18px;font-size:13px"><b>Skills</b><div style="opacity:.94;line-height:1.9">${d.skills.split(",").map(s=>esc(s.trim())).filter(Boolean).join("<br>")}</div></div></div>
+     <div style="padding:${pad}px 34px">${state.sections.filter(k=>k!=="skills").map(k=>sectionHTML(k,d,accent,soft)).join("")}</div></div>`;
+ }else if(tpl.layout==="banner"){
+   inner=`<div style="background:linear-gradient(120deg,${accent},${accent}cc);color:#fff;padding:36px 42px">
+     <h1 contenteditable data-edit="name">${esc(d.name)}</h1><div style="font-weight:700;font-size:16px" contenteditable data-edit="role">${esc(d.role)}</div>
+     <div style="font-size:12.5px;margin-top:8px;opacity:.94">${contact}</div></div><div style="padding:${pad}px 42px">${secs}</div>`;
+ }else if(tpl.layout==="picture"){
+   inner=`<div class="cv" style="padding:${pad}px 42px"><div style="display:flex;gap:24px;align-items:center">${photo}<div>${head}</div></div>${secs}</div>`;
+ }else if(tpl.layout==="elegant"){
+   inner=`<div class="cv" style="padding:${pad}px 48px;text-align:center"><h1 contenteditable data-edit="name" style="font-weight:600;letter-spacing:1px">${esc(d.name)}</h1>
+     <div class="role" style="color:${accent};text-transform:uppercase;letter-spacing:2.5px;font-size:13px" contenteditable data-edit="role">${esc(d.role)}</div>
+     <div class="contact">${contact}</div><div style="text-align:left">${secs}</div></div>`;
+ }else if(tpl.layout==="cards"){
+   inner=`<div class="cv" style="padding:${pad}px 36px;background:#f8fafc">${head}
+     ${state.sections.map(k=>{const h=sectionHTML(k,d,accent,soft);return h?`<div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:6px 20px 16px;margin-top:14px">${h}</div>`:""}).join("")}</div>`;
+ }else if(tpl.layout==="timeline"){
+   inner=`<div class="cv" style="padding:${pad}px 42px;border-left:10px solid ${accent}">${head}${secs}</div>`;
+ }else if(tpl.layout==="split"){
+   inner=`<div class="cv" style="padding:0"><div style="display:grid;grid-template-columns:1.4fr 1fr">
+     <div style="padding:34px 20px 10px 42px"><h1 contenteditable data-edit="name">${esc(d.name)}</h1><div class="role" style="color:${accent}" contenteditable data-edit="role">${esc(d.role)}</div></div>
+     <div style="background:${soft};padding:34px 26px 10px;font-size:12.5px;line-height:2;word-break:break-word">${[d.email,d.phone,d.city,d.website].filter(Boolean).map(esc).join("<br>")}</div></div>
+     <div style="padding:6px 42px ${pad}px">${secs}</div></div>`;
+ }else{ /* ats, modern, executive, minimal */
+   const center=tpl.layout==="executive"?"text-align:center":"";
+   const rule=tpl.layout==="minimal"?"":`<div style="height:4px;background:${accent};border-radius:4px;margin:14px 0 4px"></div>`;
+   inner=`<div class="cv" style="padding:${pad}px 42px;${center}">${head}${rule}<div style="text-align:left">${secs}</div></div>`;
+ }
+ return `<div style="font-family:${font};font-size:${size}em">${inner}</div>`;
+}
+function renderPreview(){
+ const el=$("#preview");
+ el.innerHTML=renderCV(state.template,state.data,{accent:state.accent,font:state.font,fontSize:state.fontSize,density:state.density});
+ const sheet=$("#sheet");sheet.style.animation="none";void sheet.offsetWidth;sheet.style.animation="";
+ $$("#preview [contenteditable]").forEach(n=>{
+   n.addEventListener("blur",()=>{const k=n.dataset.edit;if(k){state.data[k]=n.textContent.trim();syncForm();updateATS();}});
+ });
+ updateATS();
+}
+</script>
+<script>
+/* ---------- Gallery ---------- */
+const FILTERS=["All","ATS","Modern","Classic","Creative","Picture"];
+let filter="All",query="",shown=24;
+function renderFilters(){
+ $("#filters").innerHTML=FILTERS.map(f=>`<button class="chip ${f===filter?"on":""}" data-f="${f}">${f==="Picture"?"Picture / Portfolio":f}</button>`).join("")
+  +`<span style="margin-left:auto;font-weight:700;color:var(--mut);font-size:13px">${filtered().length} designs · all free</span>`;
+ $$("#filters .chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;shown=24;renderFilters();renderGrid()});
+}
+function filtered(){return TEMPLATES.filter(t=>(filter==="All"||t.cat===filter)&&(!query||(t.name+" "+t.def+" "+t.cat).toLowerCase().includes(query)))}
+function renderGrid(){
+ const list=filtered().slice(0,shown);
+ $("#grid").innerHTML=list.map(t=>`<button class="tcard ${t.id===state.template.id?"sel":""}" data-id="${t.id}">
+   <div class="mini"><div class="mini-inner">${renderCV(t,state.data,{})}</div></div>
+   <div class="tmeta"><b>${esc(t.name)} <span class="tag ${t.pic?"pic":""}">${t.pic?"Portfolio · not ATS":t.cat}</span></b><p>${esc(t.def)}</p></div></button>`).join("")
+   ||`<p class="sub">No designs match your search.</p>`;
+ $$("#grid .tcard").forEach(c=>c.onclick=()=>selectTemplate(c.dataset.id,true));
+ $("#moreBtn").style.display=filtered().length>shown?"block":"none";
+}
+$("#moreBtn").onclick=()=>{shown+=24;renderGrid()};
+$("#search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=24;renderFilters();renderGrid()});
+function selectTemplate(id,scroll){
+ const t=TEMPLATES.find(x=>x.id===id);if(!t)return;
+ state.template=t;state.accent=t.accent;state.font=t.font;
+ $("#selName").textContent=t.name+(t.pic?" (picture/portfolio design)":"");
+ buildForm();renderPreview();renderGrid();
+ if(scroll)$("#editor").scrollIntoView({behavior:"smooth"});
+ toast("Template selected: "+t.name);
+}
+
+/* ---------- Form: fields according to template ---------- */
+function field(label,key,type="text",ph=""){return `<label class="f">${label}</label><input type="${type}" data-k="${key}" value="${esc(state.data[key])}" placeholder="${ph}">`}
+function repeatHTML(key,title,fields){
+ return `<div class="panel"><h3>${title}</h3><div id="rep-${key}">
+ ${state.data[key].map((e,i)=>`<div class="item"><div class="item-head">${title.replace(/s$/,"")} ${i+1}<button class="x" data-del="${key}:${i}">×</button></div>
+   ${fields.map(([l,f])=>f==="desc"?`<label class="f">${l}</label><textarea data-r="${key}:${i}:${f}">${esc(e[f])}</textarea>`
+     :`<label class="f">${l}</label><input type="text" data-r="${key}:${i}:${f}" value="${esc(e[f])}">`).join("")}</div>`).join("")}
+ </div><button class="btn ghost small add" data-add="${key}">+ Add ${title.replace(/s$/,"").toLowerCase()}</button></div>`;
+}
+function buildForm(){
+ const t=state.template,d=state.data;
+ $("#formCol").innerHTML=`
+ <div class="panel"><h3>Design — Canva-style</h3>
+   <label class="f">Accent colour</label>
+   <div class="swatches">${PALETTES.map(p=>`<button class="sw" data-sw="${p.c}" style="background:${p.c}" title="${p.n}"></button>`).join("")}
+   <input type="color" id="accentPick" value="${state.accent}"></div>
+   <label class="f">Font family</label>
+   <select id="fontSel">${FONTS.map(f=>`<option value="${esc(f.f)}" ${f.f===state.font?"selected":""}>${f.n}</option>`).join("")}</select>
+   <label class="f">Text size</label><input type="range" id="sizeRange" min="85" max="118" value="${state.fontSize}">
+   <label class="f">Spacing / density</label><input type="range" id="densRange" min="60" max="130" value="${state.density}">
+   ${t.pic?`<label class="f">Your photo (picture template)</label><input type="file" id="photoIn" accept="image/*">`:""}
+   <label class="f">Show / hide sections</label><div class="toggles">
+   ${Object.keys(SEC_LABEL).map(k=>`<label><input type="checkbox" data-show="${k}" ${state.show[k]?"checked":""}> ${SEC_LABEL[k]}</label>`).join("")}</div>
+   <label class="f">Section order</label>
+   ${state.sections.map((k,i)=>`<div class="secorder"><span>${SEC_LABEL[k]}</span><span>
+     <button data-up="${i}">↑</button> <button data-down="${i}">↓</button></span></div>`).join("")}
+ </div>
+ <div class="panel"><h3>Personal info</h3>
+   ${field("Full name","name")}${field("Job title / role","role")}
+   <div class="row2"><div>${field("Email","email","email")}</div><div>${field("Phone","phone","tel")}</div></div>
+   <div class="row2"><div>${field("City, Country","city")}</div><div>${field("Website","website")}</div></div>
+   ${t.pic?"":`<label class="f">Photo (optional, for portfolio)</label><input type="file" id="photoIn" accept="image/*">`}
+ </div>
+ <div class="panel"><h3>Summary</h3><textarea data-k="summary" style="min-height:110px">${esc(d.summary)}</textarea></div>
+ ${repeatHTML("experience","Experience",[["Job title","title"],["Company","org"],["Dates","when"],["What you did (one point per line)","desc"]])}
+ ${repeatHTML("education","Education",[["Degree","title"],["School / University","org"],["Dates","when"],["Details","desc"]])}
+ <div class="panel"><h3>Skills</h3><label class="f">Comma-separated</label><textarea data-k="skills">${esc(d.skills)}</textarea></div>
+ ${repeatHTML("projects","Projects",[["Project name","title"],["Where / for whom","org"],["Dates","when"],["Details","desc"]])}
+ ${repeatHTML("certifications","Certifications",[["Certificate","title"],["Issued by","org"],["Year","when"],["Details","desc"]])}
+ <div class="panel"><h3>Languages</h3><textarea data-k="languages">${esc(d.languages)}</textarea></div>
+ <div class="panel"><h3>Links & backlinks</h3><div id="rep-links">
+   ${d.links.map((l,i)=>`<div class="item"><div class="item-head">Link ${i+1}<button class="x" data-del="links:${i}">×</button></div>
+     <label class="f">Label</label><input type="text" data-r="links:${i}:label" value="${esc(l.label)}">
+     <label class="f">URL</label><input type="url" data-r="links:${i}:url" value="${esc(l.url)}" placeholder="https://…"></div>`).join("")}
+   </div><button class="btn ghost small add" data-add="links">+ Add link / backlink</button>
+   <p class="note">These links appear on your resume and your published portfolio.</p></div>`;
+ bindForm();
+}
+function bindForm(){
+ $$("#formCol [data-k]").forEach(n=>n.addEventListener("input",()=>{state.data[n.dataset.k]=n.value;renderPreview()}));
+ $$("#formCol [data-r]").forEach(n=>n.addEventListener("input",()=>{const[k,i,f]=n.dataset.r.split(":");state.data[k][+i][f]=n.value;renderPreview()}));
+ $$("#formCol [data-del]").forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.del.split(":");state.data[k].splice(+i,1);buildForm();renderPreview()});
+ $$("#formCol [data-add]").forEach(b=>b.onclick=()=>{const k=b.dataset.add;
+   state.data[k].push(k==="links"?{label:"",url:""}:{title:"",org:"",when:"",desc:""});buildForm();renderPreview()});
+ $$("#formCol [data-sw]").forEach(b=>b.onclick=()=>{state.accent=b.dataset.sw;$("#accentPick").value=b.dataset.sw;renderPreview()});
+ const ap=$("#accentPick");if(ap)ap.addEventListener("input",()=>{state.accent=ap.value;renderPreview()});
+ $("#fontSel").onchange=e=>{state.font=e.target.value;renderPreview()};
+ $("#sizeRange").oninput=e=>{state.fontSize=+e.target.value;renderPreview()};
+ $("#densRange").oninput=e=>{state.density=+e.target.value;renderPreview()};
+ $$("#formCol [data-show]").forEach(c=>c.onchange=()=>{state.show[c.dataset.show]=c.checked;renderPreview()});
+ $$("#formCol [data-up]").forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i>0){[state.sections[i-1],state.sections[i]]=[state.sections[i],state.sections[i-1]];buildForm();renderPreview()}});
+ $$("#formCol [data-down]").forEach(b=>b.onclick=()=>{const i=+b.dataset.down;if(i<state.sections.length-1){[state.sections[i+1],state.sections[i]]=[state.sections[i],state.sections[i+1]];buildForm();renderPreview()}});
+ const ph=$("#photoIn");if(ph)ph.onchange=()=>{const f=ph.files[0];if(!f)return;const r=new FileReader();
+   r.onload=()=>{state.data.photo=r.result;renderPreview();toast("Photo added")};r.readAsDataURL(f)};
+}
+function syncForm(){$$("#formCol [data-k]").forEach(n=>{if(document.activeElement!==n)n.value=state.data[n.dataset.k]??""})}
+
+/* ---------- ATS + JD match ---------- */
+function resumeText(){const d=state.data;return [d.name,d.role,d.summary,d.skills,d.languages,
+ ...["experience","education","projects","certifications"].flatMap(k=>d[k].flatMap(e=>[e.title,e.org,e.desc]))].join(" ").toLowerCase()}
+function updateATS(){
+ const d=state.data,checks=[
+  ["Name & role added",!!(d.name&&d.role)],["Contact email & phone",!!(d.email&&d.phone)],
+  ["Summary 40+ words",d.summary.trim().split(/\s+/).length>=40],
+  ["Experience with details",d.experience.some(e=>e.title&&e.desc)],
+  ["Education added",d.education.some(e=>e.title)],
+  ["6+ skills listed",d.skills.split(",").filter(s=>s.trim()).length>=6],
+  ["Numbers / results in experience",/\d/.test(d.experience.map(e=>e.desc).join(" "))],
+  ["ATS-safe template",!state.template.pic]];
+ const score=Math.round(checks.filter(c=>c[1]).length/checks.length*100);
+ const ring=$("#ring");ring.textContent=score;
+ ring.style.background=`conic-gradient(${score>=75?"#16a34a":score>=50?"#f59e0b":"#dc2626"} ${score*3.6}deg,#e2e8f0 0)`;
+ ring.style.boxShadow="inset 0 0 0 10px #fff";
+ $("#atsCheck").innerHTML=checks.map(c=>`<div>${c[1]?"✅":"⬜"} ${c[0]}</div>`).join("");
+ jdMatch();
+}
+const STOP=new Set("the and for with you your our are will this that from have has who can all any per job work team role years year experience required requirements skills ability strong good".split(" "));
+function jdMatch(){
+ const jd=$("#jd").value.trim(),out=$("#jdOut");if(!jd){out.innerHTML="";return}
+ const words=[...new Set(jd.toLowerCase().replace(/[^a-z0-9+# ]/g," ").split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)))];
+ const text=resumeText(),hit=words.filter(w=>text.includes(w)),miss=words.filter(w=>!text.includes(w));
+ const pct=words.length?Math.round(hit.length/words.length*100):0;
+ out.innerHTML=`<b>Job match: ${pct}%</b> (${hit.length}/${words.length} keywords found)`+
+  (miss.length?`<div style="margin-top:6px">Missing keywords to consider adding:<br>${miss.slice(0,18).map(w=>`<span class="kw">${esc(w)}</span>`).join("")}</div>`:"");
+}
+$("#jd").addEventListener("input",jdMatch);
+</script>
+<script>
+/* ---------- Downloads ---------- */
+$("#pdfBtn").onclick=()=>{
+ const w=window.open("","_blank");
+ if(!w){window.print();return}
+ w.document.write(`<!DOCTYPE html><html><head><title>${esc(state.data.name)} — Resume</title>
+ <style>body{margin:0;font-family:Arial}.cv{padding:38px 42px;line-height:1.5;color:#1e293b}.cv h1{font-size:32px;margin:0}
+ .cv .role{font-size:16px;font-weight:700}.cv .contact{font-size:12.5px;color:#475569;margin-top:8px}
+ .cv h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:1.6px;margin:20px 0 8px;padding-bottom:5px}
+ .cv p,.cv li{font-size:13.5px}.cv .entry{margin-bottom:12px}.cv .when{float:right;font-size:12px;color:#64748b;font-weight:700}
+ .cv .skills{display:flex;flex-wrap:wrap;gap:6px}.cv .skill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+ .cv .photo,.cv .initials{width:118px;height:118px;border-radius:50%;object-fit:cover}
+ .cv .initials{display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;font-weight:900}
+ @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>
+ ${$("#preview").innerHTML}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
+ w.document.close();
+};
+$("#wordBtn").onclick=()=>{
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+ <head><meta charset="utf-8"><title>${esc(state.data.name)} Resume</title></head><body>${$("#preview").innerHTML}</body></html>`;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff",html],{type:"application/msword"}));
+ a.download=(state.data.name||"resume").replace(/\s+/g,"-")+"-resume.doc";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Word file downloaded");
+};
+
+/* ---------- Publish portfolio (localStorage now; Supabase-ready shape) ---------- */
+function slugify(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"my-portfolio"}
+$("#publishBtn").onclick=()=>{
+ const slug=slugify(state.data.name);
+ const record={slug,templateId:state.template.id,accent:state.accent,font:state.font,
+   fontSize:state.fontSize,density:state.density,sections:state.sections,show:state.show,
+   data:JSON.parse(JSON.stringify(state.data)),publishedAt:new Date().toISOString()};
+ const all=JSON.parse(localStorage.getItem("rb_portfolios")||"{}");
+ all[slug]=record;localStorage.setItem("rb_portfolios",JSON.stringify(all));
+ location.hash="#/p/"+slug;
+ toast("Portfolio published — free live link ready");
+};
+function renderPortfolio(slug){
+ const all=JSON.parse(localStorage.getItem("rb_portfolios")||"{}");
+ const rec=all[slug],box=$("#portfolio");
+ $("#site").style.display="none";box.classList.add("open");
+ if(!rec){box.innerHTML=`<div class="wrap" style="padding:60px 16px"><h2>Portfolio not found</h2>
+   <p class="sub">This link has not been published on this device yet.</p><a class="btn" href="#top">Build yours free</a></div>`;return}
+ const tpl=TEMPLATES.find(t=>t.id===rec.templateId)||TEMPLATES[0],d=rec.data,accent=rec.accent;
+ const saved={sections:state.sections,show:state.show};state.sections=rec.sections;state.show=rec.show;
+ const cv=renderCV(tpl,d,{accent,font:rec.font,fontSize:rec.fontSize,density:rec.density});
+ state.sections=saved.sections;state.show=saved.show;
+ const link=location.href;
+ box.innerHTML=`
+ <div class="pf-hero" style="background:linear-gradient(120deg,${accent},${accent}bb)"><div class="wrap">
+   <div style="font-size:13px;font-weight:800;letter-spacing:2px;opacity:.9">LIVE PORTFOLIO</div>
+   <h1 style="font-size:clamp(30px,5vw,50px);margin:8px 0 4px">${esc(d.name)}</h1>
+   <div style="font-size:18px;font-weight:700;opacity:.95">${esc(d.role)}${d.city?" · "+esc(d.city):""}</div>
+   <div class="linkbtns">
+     ${d.email?`<a class="btn" style="background:#fff;color:${accent}" href="mailto:${esc(d.email)}">Email me</a>`:""}
+     ${d.phone?`<a class="btn ghost" href="tel:${esc(d.phone.replace(/\s/g,""))}">Call</a>`:""}
+     <button class="btn ghost" id="copyLink">Copy portfolio link</button>
+     <a class="btn ghost" href="#editor">Edit / build yours free</a>
+   </div></div></div>
+ <div class="wrap pf-body">
+   <div class="pf-card"><h2 style="margin-bottom:10px">About</h2><p style="line-height:1.7;color:#334155">${esc(d.summary)}</p>
+   ${d.links.filter(l=>l.url).length?`<h3 style="margin:18px 0 8px">My links & backlinks</h3>
+     <div class="linkbtns">${d.links.filter(l=>l.url).map(l=>`<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label||l.url)}</a>`).join("")}</div>`:""}
+   </div>
+   <div class="sheet">${cv}</div>
+   <p class="note" style="text-align:center;margin-top:18px">Made free with ResumeBuilder · Design: ${esc(tpl.name)}</p>
+ </div>`;
+ $("#copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Portfolio link copied")}
+   catch(e){prompt("Copy your portfolio link:",link)}};
+ window.scrollTo(0,0);
+}
+function route(){
+ const m=location.hash.match(/^#\/p\/([a-z0-9-]+)/i);
+ if(m){renderPortfolio(m[1])}
+ else{$("#portfolio").classList.remove("open");$("#portfolio").innerHTML="";$("#site").style.display=""}
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- Auth: Continue with Google via Supabase ---------- */
+let supabaseClient=null;
+async function getSupabase(){
+ if(supabaseClient)return supabaseClient;
+ if(!CONFIG.SUPABASE_URL||!CONFIG.SUPABASE_ANON_KEY||CONFIG.SUPABASE_ANON_KEY.includes("PLACEHOLDER"))return null;
+ const mod=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+ supabaseClient=mod.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
+ return supabaseClient;
+}
+function openAuth(title){$("#authTitle").textContent=title;$("#authModal").classList.add("open")}
+$("#loginBtn").onclick=()=>openAuth("Welcome back");
+$("#signupBtn").onclick=()=>openAuth("Create your free account");
+$("#authClose").onclick=()=>$("#authModal").classList.remove("open");
+$("#authModal").addEventListener("click",e=>{if(e.target.id==="authModal")e.target.classList.remove("open")});
+$("#googleBtn").onclick=async()=>{
+ const note=$("#authNote");note.textContent="Connecting to Google…";
+ try{const sb=await getSupabase();
+   if(!sb){note.textContent="Google sign-in is being connected. You can keep building free without an account.";return}
+   const {error}=await sb.auth.signInWithOAuth({provider:"google",
+     options:{redirectTo:CONFIG.SITE_URL||location.origin+location.pathname}});
+   if(error)note.textContent=error.message;
+ }catch(e){note.textContent="Could not start Google sign-in. Please try again."}
+};
+$("#authSubmit").onclick=async()=>{
+ const email=$("#authEmail").value.trim(),pass=$("#authPass").value,note=$("#authNote");
+ if(!email||!pass){note.textContent="Enter your email and password.";return}
+ try{const sb=await getSupabase();
+   if(!sb){note.textContent="Accounts are being connected. Your work is saved on this device meanwhile.";return}
+   const signup=$("#authTitle").textContent.includes("Create");
+   const {error}=signup?await sb.auth.signUp({email,password:pass})
+                        :await sb.auth.signInWithPassword({email,password:pass});
+   note.textContent=error?error.message:(signup?"Account created — check your email to confirm.":"Signed in. Welcome back!");
+   if(!error)setTimeout(()=>$("#authModal").classList.remove("open"),900);
+ }catch(e){note.textContent="Something went wrong. Please try again."}
+};
+
+/* ---------- Init ---------- */
+$("#countPill").textContent=TEMPLATES.length+" free designs";
+$("#gallerySub").textContent=TEMPLATES.length+" free designs. Picture designs are made for portfolios and are labelled not-ATS.";
+$("#selName").textContent=state.template.name;
+renderFilters();renderGrid();buildForm();renderPreview();route();
+</script>
+</body>
+</html>
