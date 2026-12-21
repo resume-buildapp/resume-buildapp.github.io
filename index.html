@@ -727,7 +727,7 @@ section{padding:clamp(40px,6vw,64px) 0}
 <select id="sortSel"><option value="popular">Popular</option><option value="newest">Newest</option><option value="name">Name A–Z</option></select></label>
 </div>
 <div class="grid" id="grid"></div>
-<button class="btn ghost more" id="moreBtn">Load more templates</button>
+<button class="btn ghost more" id="moreBtn">Show More Templates</button>
 </div></div>
 </div></section>
 
@@ -1591,7 +1591,8 @@ $("#pdfBtn").onclick=()=>{bumpDownloads();
  const css=document.querySelector("style")?document.querySelector("style").textContent:"";
  w.document.write(`<!DOCTYPE html><html><head><title>${esc(state.data.name)} — Resume</title>
  <style>${css} body{margin:0;background:#fff} @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>
- ${$("#preview").innerHTML}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
+ ${$("#preview").innerHTML}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script>
+</body></html>`);
  w.document.close();
 };
 $("#wordBtn").onclick=()=>{bumpDownloads();
@@ -2280,5 +2281,761 @@ const _air=$("#aiRecommendBtn");if(_air)_air.onclick=aiRecommend;
 
 initAuth();
 </script>
+<style>
+/* ===== Canva editor rail + drawer ===== */
+.shell-body{position:relative;grid-template-columns:64px 320px minmax(0,1fr) 220px!important}
+.side{padding:14px 8px!important;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:35}
+.side .rail-logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#a855f7,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:21px;margin-bottom:14px;box-shadow:0 8px 20px rgba(124,58,237,.5)}
+.rail-btn{position:relative;width:48px;height:48px;border:0;border-radius:13px;background:transparent;color:#c9cdf5;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.18s;flex:none}
+.rail-btn svg{width:22px;height:22px}
+.rail-btn:hover,.rail-btn.on{background:linear-gradient(135deg,rgba(168,85,247,.55),rgba(109,40,217,.55));color:#fff}
+.rail-btn .rail-label{position:absolute;left:58px;top:50%;transform:translateY(-50%) translateX(-6px);background:#171233;color:#fff;font-size:13px;font-weight:700;padding:7px 13px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:.18s;box-shadow:0 10px 26px rgba(0,0,0,.35);z-index:60}
+.rail-btn:hover .rail-label{opacity:1;transform:translateY(-50%) translateX(0)}
+.editor-panel{position:absolute;left:64px;top:0;bottom:0;width:302px;max-width:calc(100% - 64px);background:#fff;border-right:1px solid var(--line);box-shadow:24px 0 44px rgba(23,18,51,.16);z-index:34;padding:20px;overflow:auto;transform:translateX(-115%);transition:transform .25s ease;visibility:hidden}
+.editor-panel.open{transform:none;visibility:visible}
+.editor-panel h3{font-size:18px;margin-bottom:4px}.editor-panel .ep-sub{color:var(--mut);font-size:13px;line-height:1.55;margin-bottom:14px}
+.ep-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#ede9fe;color:var(--vio);font-weight:900;cursor:pointer}
+.ep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.ep-icon-btn{border:1px solid var(--line);background:#fbfaff;border-radius:13px;padding:11px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#334155;cursor:pointer}
+.ep-icon-btn svg{width:21px;height:21px;color:var(--vio)}
+.ep-icon-btn:hover{border-color:#c4b5fd;background:#f3efff}
+.ep-item{width:100%;text-align:left;border:1px solid var(--line);background:#fbfaff;border-radius:13px;padding:13px 15px;font-weight:700;font-size:14px;margin-bottom:9px;cursor:pointer;color:var(--ink)}
+.ep-item:hover{border-color:#c4b5fd;background:#f3efff}.ep-item small{display:block;color:var(--mut);font-weight:500;margin-top:2px}
+.ep-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.ep-swatch{height:46px;border-radius:12px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.ep-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ep-thumb{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fbfaff}
+.ep-thumb img{width:100%;height:82px;object-fit:cover;display:block}
+.ep-thumb .ep-thumb-actions{display:flex;gap:6px;padding:8px}.ep-thumb button{flex:1;border:0;border-radius:8px;padding:7px 2px;font-size:11.5px;font-weight:800;background:#ede9fe;color:var(--vio);cursor:pointer}
+.add-page-row{display:flex;justify-content:center;margin:16px 0 4px}
+.cv-extra{position:relative;background:#fff;padding:18px 44px 26px}
+.cv-page{position:relative;background:#fff;min-height:520px;padding:44px;margin-top:22px;box-shadow:0 0 0 1px #e8ecf6}
+.cv-page h2{font-size:26px;margin-bottom:14px}.cv-page .page-body{color:#3f4c63;line-height:1.75;font-size:14.5px;white-space:pre-wrap}
+.del-extra{position:absolute;top:6px;right:8px;width:24px;height:24px;border-radius:50%;border:0;background:#fee2e2;color:#b91c1c;font-weight:900;cursor:pointer;z-index:5}
+.extra-badge{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:800;border-radius:999px;padding:9px 18px;font-size:13.5px;margin:6px 8px 6px 0}
+.extra-divider{height:4px;border-radius:4px;margin:16px 0}
+.extra-frame{border:2px solid;border-radius:16px;padding:18px 22px;margin:14px 0;font-weight:600;color:#334155;background:rgba(124,58,237,.05)}
+.extra-icons{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.extra-icon{display:inline-flex;align-items:center;gap:8px;border:1px solid #e8ecf6;border-radius:999px;padding:8px 15px;font-weight:700;font-size:13px;background:#fbfaff}
+.extra-icon svg{width:17px;height:17px}
+.extra-shapes{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0}
+@media(max-width:1180px){.shell-body{grid-template-columns:64px 300px minmax(0,1fr)!important}.textset{grid-column:2/4}}
+@media(max-width:900px){.shell-body{grid-template-columns:1fr!important}.side{flex-direction:row;overflow-x:auto;justify-content:flex-start;padding:10px!important}.side .rail-logo{margin:0 8px 0 0;flex:none}.rail-btn .rail-label{display:none}.editor-panel{left:0;width:min(320px,94vw)}.textset{grid-column:auto}}
+/* ===== Full template preview + wizard ===== */
+.fx-modal{position:fixed;inset:0;z-index:130;background:rgba(7,11,36,.78);backdrop-filter:blur(8px);display:none;overflow:auto;padding:22px 14px}
+.fx-modal.open{display:block}
+.fx-box{max-width:1080px;margin:0 auto;background:#f6f7ff;border-radius:24px;overflow:hidden;box-shadow:0 44px 100px rgba(0,0,0,.5);animation:pop .25s ease}
+.fx-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#0d1233,#3b1470);color:#fff;padding:18px 24px}
+.fx-head h3{font-size:21px}.fx-head p{color:#ddd6fe;font-size:13px;margin-top:2px}
+.fx-head .sp{flex:1}.fx-close{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-weight:900;cursor:pointer;flex:none}
+.fx-stage{padding:26px 18px;display:flex;justify-content:center}
+.fx-paper{width:740px;max-width:100%;background:#fff;box-shadow:0 24px 60px rgba(23,18,51,.22);overflow:hidden}
+.fx-paper-inner{width:740px;transform-origin:top left}
+.fx-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 18px 28px}
+.wiz-progress{height:9px;background:#e8e4fb}.wiz-progress i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#6d28d9);transition:width .3s}
+.wiz-steps{display:flex;gap:6px;flex-wrap:wrap;padding:14px 24px 0}
+.wiz-step{font-size:11.5px;font-weight:800;color:#8b90c4;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.wiz-step.on{background:linear-gradient(135deg,#a855f7,#6d28d9);color:#fff;border-color:transparent}
+.wiz-step.done{color:var(--vio);border-color:#c4b5fd}
+.wiz-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;padding:22px 24px;align-items:start}
+.wiz-form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;max-height:72vh;overflow:auto}
+.wiz-form h3{font-size:20px;margin-bottom:4px}.wiz-form .ep-sub{color:var(--mut);font-size:13px;margin-bottom:12px;line-height:1.55}
+.wiz-preview{background:#eceafd;border-radius:18px;padding:20px;display:flex;justify-content:center;overflow:hidden}
+.wiz-nav{display:flex;gap:12px;justify-content:space-between;padding:0 24px 26px;flex-wrap:wrap}
+.wiz-final{display:grid;gap:11px;margin-top:8px}.wiz-final .btn{width:100%}
+@media(max-width:860px){.wiz-grid{grid-template-columns:1fr;padding:16px}.wiz-form{max-height:none}.fx-stage{padding:16px 8px}}
+/* ===== Auth redesign (image 2) ===== */
+#authModal .modal-box{max-width:920px;width:100%;padding:0;overflow:hidden;border-radius:26px}
+.auth-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:560px}
+.auth-left{position:relative;background:radial-gradient(circle at 82% 22%,rgba(168,85,247,.55),transparent 42%),linear-gradient(150deg,#070b24,#2a0a54 72%,#4c1d95);color:#fff;padding:38px 36px;overflow:hidden}
+.auth-left .logo{color:#fff;font-size:23px}
+.auth-left h2{font-size:clamp(38px,4.6vw,56px);line-height:1.04;margin:34px 0 14px}
+.auth-left h2 .grad{background:linear-gradient(90deg,#c084fc,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-left p{color:#ddd6fe;line-height:1.65;max-width:340px}
+.auth-hand{font-family:'Segoe Script','Comic Sans MS',cursive;color:#e9d5ff;font-size:21px;transform:rotate(-4deg);margin:22px 0 6px}
+.auth-mini-resume{position:absolute;right:26px;bottom:92px;width:196px;background:#fff;color:#0b1026;border-radius:16px;padding:16px;transform:rotate(5deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.auth-mini-resume b{font-size:14px}.auth-mini-resume .amr-role{color:var(--vio);font-size:11.5px;font-weight:800;margin:2px 0 10px}
+.auth-mini-resume .bar{height:6px;background:#e8e4fb;border-radius:6px;margin:7px 0}.auth-mini-resume .bar i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#6d28d9);border-radius:6px}
+.auth-ring{position:absolute;right:-70px;bottom:-40px;width:340px;height:340px;border:3px solid rgba(192,132,252,.55);border-radius:50%;box-shadow:0 0 60px rgba(168,85,247,.55)}
+.auth-feats{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-size:11.5px;font-weight:700;color:#e9d5ff;position:relative;z-index:2}
+.auth-safe{position:absolute;left:36px;bottom:26px;font-size:12px;color:#c4b5fd;z-index:2}
+.auth-right{padding:40px 38px;background:linear-gradient(180deg,#fff,#faf8ff);display:flex;flex-direction:column;justify-content:center;position:relative}
+.auth-right .logo{color:var(--ink);font-size:24px;justify-content:center}
+.auth-right h3{font-size:27px;text-align:center;margin:16px 0 6px}
+.auth-right .auth-sub{text-align:center;color:var(--mut);font-size:14px;margin-bottom:22px}
+.auth-right .gbtn{width:100%;justify-content:center}
+.auth-switch{text-align:center;font-size:13.5px;color:var(--mut);margin-top:18px}
+.auth-switch button{border:0;background:none;color:var(--vio);font-weight:800;cursor:pointer;font:inherit}
+.auth-forgot{border:0;background:none;color:var(--vio);font-weight:700;font-size:13px;cursor:pointer;padding:0}
+.auth-terms{text-align:center;font-size:12px;color:var(--mut);line-height:1.6;margin-top:16px}
+.auth-success{text-align:center;padding:26px 6px}
+.auth-check{width:92px;height:92px;border-radius:50%;margin:0 auto 20px;background:radial-gradient(circle at 35% 30%,#c084fc,#6d28d9);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 44px rgba(124,58,237,.5)}
+.auth-check svg{width:46px;height:46px}
+@media(max-width:760px){.auth-grid{grid-template-columns:1fr;min-height:0}.auth-left{padding:26px}.auth-left h2{margin:20px 0 10px;font-size:36px}.auth-mini-resume,.auth-ring,.auth-safe{display:none}.auth-feats{margin-top:16px}.auth-right{padding:28px 22px}}
+@media print{.editor-panel,.add-page-row,.del-extra,.fx-modal{display:none!important}}
+</style>
+<div class="fx-modal" id="fullTplModal" role="dialog" aria-label="Template preview">
+ <div class="fx-box">
+  <div class="fx-head"><span class="fmark sm">F</span><div><h3 id="fullTplName">Template</h3><p id="fullTplSub">Full preview — press Next to fill your data step by step, or customize in the Canva-style editor.</p></div><span class="sp"></span>
+  <button class="fx-close" id="fullTplClose" aria-label="Close preview">×</button></div>
+  <div class="fx-stage"><div class="fx-paper" id="fullTplPaper"><div class="fx-paper-inner" id="fullTplInner"></div></div></div>
+  <div class="fx-actions">
+   <button class="btn ghost" id="fullTplBack">← All Templates</button>
+   <button class="btn ghost" id="fullTplCustomize">🎨 Customize in Editor</button>
+   <button class="btn" id="fullTplNext" style="padding:14px 34px;font-size:16px">Next → Fill My Data</button>
+  </div>
+ </div>
+</div>
+<div class="fx-modal" id="wizardModal" role="dialog" aria-label="Resume wizard">
+ <div class="fx-box" style="max-width:1240px">
+  <div class="fx-head"><span class="fmark sm">F</span><div><h3 id="wizTitle">Build your CV</h3><p id="wizSub">Step by step — your CV updates live on the right.</p></div><span class="sp"></span>
+  <button class="btn ghost small" id="wizCustomizeTop">🎨 Customize in Editor</button>
+  <button class="fx-close" id="wizClose" aria-label="Close wizard">×</button></div>
+  <div class="wiz-progress"><i id="wizProgressBar" style="width:12%"></i></div>
+  <div class="wiz-steps" id="wizSteps"></div>
+  <div class="wiz-grid">
+   <div class="wiz-form" id="wizForm"></div>
+   <div class="wiz-preview"><div class="fx-paper" id="wizPaper"><div class="fx-paper-inner" id="wizInner"></div></div></div>
+  </div>
+  <div class="wiz-nav">
+   <button class="btn ghost" id="wizBack">← Back</button>
+   <button class="btn" id="wizNext" style="padding:14px 36px;font-size:16px">Next →</button>
+  </div>
+ </div>
+</div>
+<script>
+/* ===== Canva editor + wizard + auth redesign layer ===== */
+(function(){
+"use strict";
+const ICON_LIB=[
+["Star","M12 2l2.4 5.3 5.6.7-4.1 3.9 1.1 5.6L12 14.8 7 17.5l1.1-5.6L4 8l5.6-.7z"],
+["Heart","M12 20.5S3.5 15 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3C20.5 15 12 20.5 12 20.5z"],
+["Check","m4 12.5 5 5L20 6.5"],["Bolt","M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"],
+["Briefcase","M3 8h18v11H3zM9 8V5h6v3M3 13h18"],["Code","m8 7-5 5 5 5m8-10 5 5-5 5"],
+["Chart","M4 20V10m6 10V4m6 16v-8m4 8H2"],["Award","M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm-3.5 1L7 22l5-3 5 3-1.5-6"],
+["Book","M5 3h13v18H5zM5 18h13"],["Camera","M3 8h3l2-3h8l2 3h3v11H3zM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"],
+["Globe","M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"],
+["Shield","M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"],["Target","M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"],
+["Rocket","M12 2c3 2 5 6 5 10l-5 5-5-5c0-4 2-8 5-10zm0 18v2M7 17l-3 4 5-2m8-2 3 4-5-2"],
+["Mail","M3 6h18v12H3zM3 7l9 6 9-6"],["Phone","M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"],
+["Pin","M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"],
+["Link","M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"],
+["Music","M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"],
+["Trophy","M7 4h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 5m10-5h3a3 3 0 0 1-3 5M12 14v4m-4 3h8m-4-3v3"]];
+const iconSVG=(name,color,size)=>{const f=ICON_LIB.find(x=>x[0]===name)||ICON_LIB[0];
+ return `<svg viewBox="0 0 24 24" fill="none" stroke="${color||state.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${size?`width="${size}" height="${size}"`:""}><path d="${f[1]}"/></svg>`};
+state.design=state.design||{extras:[],bg:"",pages:[],uploads:[]};
+let pendingTemplateId=null,pendingShowMore=false,wasLoggedIn=false,wizStep=0,authMode="signin";
+try{pendingTemplateId=localStorage.getItem("rb_pending_template")||null}catch(e){}
+
+/* ---------- design extras / pages rendering ---------- */
+function extrasHTML(){
+ const ex=state.design.extras||[];if(!ex.length)return"";
+ const items=ex.map((e,i)=>{
+  const del=`<button class="del-extra no-print" data-del-extra="${i}" title="Remove">×</button>`;
+  if(e.type==="divider")return `<div style="position:relative">${del}<div class="extra-divider" style="background:linear-gradient(90deg,${state.accent},transparent)"></div></div>`;
+  if(e.type==="badge")return `<span style="position:relative;display:inline-block">${del}<span class="extra-badge" style="background:${state.accent}">✦ ${esc(e.text||state.data.role)}</span></span>`;
+  if(e.type==="frame")return `<div style="position:relative">${del}<div class="extra-frame" style="border-color:${state.accent}">${esc(e.text||"")}</div></div>`;
+  if(e.type==="icon")return `<span style="position:relative;display:inline-block">${del}<span class="extra-icon">${iconSVG(e.icon)}${esc(e.text||e.icon)}</span></span>`;
+  if(e.type==="shape"){
+   const c=state.accent;let s="";
+   if(e.shape==="circle")s=`<span style="display:inline-block;width:54px;height:54px;border-radius:50%;background:${c}"></span>`;
+   else if(e.shape==="square")s=`<span style="display:inline-block;width:50px;height:50px;border-radius:10px;background:${c}"></span>`;
+   else if(e.shape==="triangle")s=`<span style="display:inline-block;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:52px solid ${c}"></span>`;
+   else if(e.shape==="star")s=iconSVG("Star",c,56);
+   else if(e.shape==="heart")s=iconSVG("Heart",c,54);
+   else s=`<span style="display:inline-block;width:110px;height:16px;border-radius:99px;background:linear-gradient(90deg,${c},transparent)"></span>`;
+   return `<span style="position:relative;display:inline-block;margin:6px 10px">${del}${s}</span>`;}
+  return""}).join("");
+ const hasInline=ex.some(e=>["badge","icon","shape"].includes(e.type));
+ return `<div class="cv-extra">${hasInline?`<div class="extra-icons">${items}</div>`:items}</div>`;
+}
+function pagesHTML(){
+ return (state.design.pages||[]).map((p,i)=>`<div class="cv-page">
+  <button class="del-extra no-print" data-del-page="${i}" title="Delete page">×</button>
+  <div style="font-size:11px;font-weight:800;letter-spacing:2px;color:${state.accent};text-transform:uppercase;margin-bottom:10px">Folivex · Page ${i+2}</div>
+  <h2 contenteditable data-page-title="${i}">${esc(p.title)}</h2>
+  <div class="page-body" contenteditable data-page-body="${i}">${esc(p.body)}</div></div>`).join("");
+}
+function fullCVHTML(){return renderCV(state.template,state.data,{accent:state.accent,font:state.font,fontSize:state.fontSize,density:state.density})+extrasHTML()+pagesHTML()}
+const _origRenderPreview=renderPreview;
+renderPreview=function(){
+ _origRenderPreview();
+ const pv=$("#preview");if(!pv)return;
+ pv.insertAdjacentHTML("beforeend",extrasHTML()+pagesHTML());
+ if(state.design.bg){const root=pv.querySelector(".cv-root");
+  if(root){root.style.background=state.design.bg;root.style.backgroundSize="cover";root.style.backgroundPosition="center"}}
+ $$("#preview [data-del-extra]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+  state.design.extras.splice(+b.dataset.delExtra,1);renderPreview();toast("Element removed")});
+ $$("#preview [data-del-page]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+  state.design.pages.splice(+b.dataset.delPage,1);renderPreview();toast("Page deleted")});
+ $$("#preview [data-page-title]").forEach(n=>n.addEventListener("blur",()=>{
+  state.design.pages[+n.dataset.pageTitle].title=n.textContent.trim()}));
+ $$("#preview [data-page-body]").forEach(n=>n.addEventListener("blur",()=>{
+  state.design.pages[+n.dataset.pageBody].body=n.textContent.trim()}));
+ fitPreview();
+};
+function addPage(){state.design.pages.push({title:"Additional Details",
+ body:"Write more about your experience, projects, achievements or references here. Click this text and type — this page prints and downloads with your CV."});
+ renderPreview();toast("Page "+(state.design.pages.length+1)+" added below your CV");
+ const sh=$("#sheet");if(sh)sh.scrollIntoView({behavior:"smooth",block:"end"})}
+
+/* ---------- gallery gating: 12 logged-out, login on click/show more ---------- */
+const _origRenderGrid=renderGrid;
+renderGrid=function(){
+ if(!currentUser)shown=Math.min(shown,12);
+ _origRenderGrid();
+ const mb=$("#moreBtn");
+ if(mb&&filtered().length>shown){mb.style.display="block";
+  mb.textContent=currentUser?"Load more templates":"Show More Templates — login to see all "+TEMPLATES.length}
+};
+function applyTemplateInternal(id){
+ const t=TEMPLATES.find(x=>x.id===id);if(!t)return null;
+ state.template=t;state.accent=t.accent;state.font=t.font;
+ state.data=personaData(PERSONAS[t.persona]);state.editingSlug=null;
+ state.design={extras:[],bg:"",pages:[],uploads:state.design.uploads||[]};
+ $("#selName").textContent=t.name+(t.pic?" (picture/portfolio design)":"");
+ buildForm();renderPreview();renderGrid();renderDashboard();
+ return t;
+}
+function requireLoginFor(action){
+ if(action.template){pendingTemplateId=action.template;
+  try{localStorage.setItem("rb_pending_template",action.template)}catch(e){}}
+ if(action.showMore)pendingShowMore=true;
+ openAuth("Welcome back");
+ const note=$("#authNote");
+ if(note)note.textContent="Login to continue — templates are free, and after login we will open exactly what you selected.";
+ toast("Login to continue with this template — it's free");
+}
+selectTemplate=function(id,scroll){
+ if(!currentUser){requireLoginFor({template:id});return}
+ const t=applyTemplateInternal(id);if(!t)return;
+ openFullPreview();
+};
+const _more=$("#moreBtn");
+if(_more)_more.onclick=()=>{
+ if(!currentUser){requireLoginFor({showMore:true});return}
+ shown+=48;renderGrid()};
+function continueAfterLogin(){
+ if(pendingTemplateId){const id=pendingTemplateId;pendingTemplateId=null;
+  try{localStorage.removeItem("rb_pending_template")}catch(e){}
+  if(applyTemplateInternal(id)){openFullPreview();return}}
+ if(pendingShowMore){pendingShowMore=false;shown+=48;renderGrid();
+  document.getElementById("templates").scrollIntoView({behavior:"smooth"})}
+}
+const _origUpdateAuthUI=updateAuthUI;
+updateAuthUI=function(user,session){
+ _origUpdateAuthUI(user,session);
+ if(user&&!wasLoggedIn){wasLoggedIn=true;shown=Math.max(shown,48);renderGrid();
+  const modalOpen=$("#authModal")&&$("#authModal").classList.contains("open");
+  if(modalOpen&&typeof showAuthSuccess==="function")
+   setTimeout(()=>showAuthSuccess(user),650);
+  else setTimeout(continueAfterLogin,450)}
+ if(!user){wasLoggedIn=false;shown=Math.min(shown,12);renderGrid()}
+};
+
+/* ---------- full template preview ---------- */
+function fitPaper(paper,inner){
+ if(!paper||!inner)return;
+ const w=paper.clientWidth||740,scale=Math.min(1,w/740);
+ inner.style.transform=`scale(${scale})`;
+ paper.style.height=(inner.scrollHeight*scale)+"px";
+}
+function openFullPreview(){
+ $("#fullTplName").textContent=state.template.name;
+ $("#fullTplSub").textContent=state.data.name+" · "+state.data.role+" — full preview. Press Next to fill your data step by step, or customize in the Canva-style editor.";
+ $("#fullTplInner").innerHTML=fullCVHTML();
+ $("#fullTplModal").classList.add("open");
+ document.body.style.overflow="hidden";
+ requestAnimationFrame(()=>fitPaper($("#fullTplPaper"),$("#fullTplInner")));
+}
+function closeFullPreview(){$("#fullTplModal").classList.remove("open");document.body.style.overflow=""}
+$("#fullTplClose").onclick=closeFullPreview;
+$("#fullTplBack").onclick=()=>{closeFullPreview();
+ document.getElementById("templates").scrollIntoView({behavior:"smooth"})};
+function goCustomize(){closeFullPreview();closeWizard();buildForm();renderPreview();
+ document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+ toast("Canva-style editor — use the left icons: Templates, Elements, Text, Photos, Icons, Shapes, Background, Uploads")}
+$("#fullTplCustomize").onclick=goCustomize;
+$("#fullTplNext").onclick=()=>{closeFullPreview();openWizard(0)};
+$("#fullTplModal").addEventListener("click",e=>{if(e.target.id==="fullTplModal")closeFullPreview()});
+
+/* ---------- wizard ---------- */
+const WIZ_STEPS=["Personal","Summary","Experience","Education","Skills & Languages","Projects, Certs & Links","Photo & Design","Final CV"];
+function wizField(label,key,type){return `<label class="f">${label}</label><input type="${type||"text"}" data-wk="${key}" value="${esc(state.data[key]||"")}">`}
+function wizRepeat(key,title,fields){
+ return `<h4 style="margin:16px 0 4px">${title}</h4>`+(state.data[key]||[]).map((e,i)=>
+  `<div class="item"><div class="item-head">${title.replace(/s$/,"")} ${i+1}<button class="x" data-wdel="${key}:${i}">×</button></div>
+   ${fields.map(([l,f])=>f==="desc"?`<label class="f">${l}</label><textarea data-wr="${key}:${i}:${f}">${esc(e[f]||"")}</textarea>`
+    :`<label class="f">${l}</label><input type="text" data-wr="${key}:${i}:${f}" value="${esc(e[f]||"")}">`).join("")}</div>`).join("")
+  +`<button class="btn ghost small add" data-wadd="${key}">+ Add ${title.replace(/s$/,"").toLowerCase()}</button>`;
+}
+function wizFormHTML(){
+ const d=state.data;
+ const head=(t,s)=>`<h3>${t}</h3><p class="ep-sub">${s}</p>`;
+ if(wizStep===0)return head("Personal info","Fields for the "+esc(state.template.name)+" template. Your CV updates live.")+
+  wizField("Full name","name")+wizField("Job title / role","role")+
+  wizField("Email","email","email")+wizField("Phone","phone","tel")+
+  wizField("City, Country","city")+wizField("Website","website");
+ if(wizStep===1)return head("Professional summary","2–4 lines about your experience and strengths. AI Assistant in the editor can write this for you.")+
+  `<label class="f">Summary</label><textarea data-wk="summary" style="min-height:170px">${esc(d.summary||"")}</textarea>`;
+ if(wizStep===2)return head("Experience","Your jobs, newest first. One achievement per line.")+
+  wizRepeat("experience","Experience",[["Job title","title"],["Company","org"],["Dates","when"],["What you did (one point per line)","desc"]]);
+ if(wizStep===3)return head("Education","Degrees and schools.")+
+  wizRepeat("education","Education",[["Degree","title"],["School / University","org"],["Dates","when"],["Details","desc"]]);
+ if(wizStep===4)return head("Skills & languages","Comma-separated. Levels can be fine-tuned with sliders in the editor.")+
+  `<label class="f">Skills</label><textarea data-wk="skills">${esc(d.skills||"")}</textarea>
+   <label class="f">Languages</label><textarea data-wk="languages">${esc(d.languages||"")}</textarea>`;
+ if(wizStep===5)return head("Projects, certifications & links","Showcase work, certificates and backlinks for your portfolio.")+
+  wizRepeat("projects","Projects",[["Project name","title"],["Where / for whom","org"],["Dates","when"],["Details","desc"]])+
+  wizRepeat("certifications","Certifications",[["Certificate","title"],["Issued by","org"],["Year","when"],["Details","desc"]])+
+  `<h4 style="margin:16px 0 4px">Links & backlinks</h4>`+(d.links||[]).map((l,i)=>
+   `<div class="item"><div class="item-head">Link ${i+1}<button class="x" data-wdel="links:${i}">×</button></div>
+    <label class="f">Label</label><input type="text" data-wr="links:${i}:label" value="${esc(l.label||"")}">
+    <label class="f">URL</label><input type="url" data-wr="links:${i}:url" value="${esc(l.url||"")}"></div>`).join("")
+  +`<button class="btn ghost small add" data-wadd="links">+ Add link / backlink</button>`;
+ if(wizStep===6)return head("Photo & design","Add your photo and pick colours and font for this template.")+
+  `<label class="f">Your photo</label><input type="file" id="wizPhoto" accept="image/*">
+   ${d.photo?`<img src="${d.photo}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:50%;margin-top:12px">`:""}
+   <label class="f">Accent colour</label><div class="swatches">${PALETTES.map(p=>
+    `<button class="sw" data-wsw="${p.c}" style="background:${p.c}" title="${p.n}"></button>`).join("")}
+    <input type="color" id="wizAccent" value="${state.accent}"></div>
+   <label class="f">Font family</label><select id="wizFont">${FONTS.map(f=>
+    `<option value="${esc(f.f)}" ${f.f===state.font?"selected":""}>${f.n}</option>`).join("")}</select>
+   <label class="f">Background</label><div class="ep-swatches" style="grid-template-columns:repeat(4,1fr)">
+    ${["","#f8fafc","#fdf2f8","#eff6ff","linear-gradient(160deg,#ede9fe,#fff)","linear-gradient(160deg,#0d1233,#3b1470)","linear-gradient(160deg,#fef3c7,#fff)","linear-gradient(160deg,#ccfbf1,#fff)"]
+     .map((bg,i)=>`<button class="ep-swatch" data-wbg="${esc(bg)}" title="${i===0?"Default":"Background"}" style="background:${bg||"#fff"};${i===0?"display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--vio)":""}">${i===0?"✕":""}</button>`).join("")}</div>`;
+ return head("Your CV is ready 🎉","Download it, publish it live as your portfolio, or customize it Canva-style in the editor.")+
+  `<div class="wiz-final">
+   <button class="btn" id="wizPdf">⬇ Download PDF</button>
+   <button class="btn ghost" id="wizWord">⬇ Download Word</button>
+   <button class="btn green" id="wizPublish">🚀 Publish Portfolio Live</button>
+   <button class="btn ghost" id="wizCustomize">🎨 Customize in Editor</button>
+  </div><p class="note">Publishing saves under your login email — only you can edit your portfolio, everyone else can only view it.</p>`;
+}
+function renderWizard(){
+ $("#wizTitle").textContent="Build your CV — "+state.template.name;
+ $("#wizSub").textContent="Step "+(wizStep+1)+" of "+WIZ_STEPS.length+": "+WIZ_STEPS[wizStep]+" · live preview updates as you type.";
+ $("#wizProgressBar").style.width=((wizStep+1)/WIZ_STEPS.length*100)+"%";
+ $("#wizSteps").innerHTML=WIZ_STEPS.map((s,i)=>
+  `<span class="wiz-step ${i===wizStep?"on":i<wizStep?"done":""}">${i+1}. ${s}</span>`).join("");
+ $("#wizForm").innerHTML=wizFormHTML();
+ $("#wizInner").innerHTML=fullCVHTML();
+ $("#wizBack").textContent=wizStep===0?"← Full Preview":"← Back";
+ $("#wizNext").style.display=wizStep===WIZ_STEPS.length-1?"none":"";
+ $("#wizNext").textContent=wizStep===WIZ_STEPS.length-2?"Finish → Final CV":"Next →";
+ requestAnimationFrame(()=>fitPaper($("#wizPaper"),$("#wizInner")));
+ bindWizard();
+}
+function wizRefreshPreview(){$("#wizInner").innerHTML=fullCVHTML();
+ requestAnimationFrame(()=>fitPaper($("#wizPaper"),$("#wizInner")))}
+function bindWizard(){
+ $$("#wizForm [data-wk]").forEach(n=>n.addEventListener("input",()=>{
+  state.data[n.dataset.wk]=n.value;wizRefreshPreview()}));
+ $$("#wizForm [data-wr]").forEach(n=>n.addEventListener("input",()=>{
+  const[k,i,f]=n.dataset.wr.split(":");state.data[k][+i][f]=n.value;wizRefreshPreview()}));
+ $$("#wizForm [data-wdel]").forEach(b=>b.onclick=()=>{
+  const[k,i]=b.dataset.wdel.split(":");state.data[k].splice(+i,1);renderWizard()});
+ $$("#wizForm [data-wadd]").forEach(b=>b.onclick=()=>{const k=b.dataset.wadd;
+  state.data[k].push(k==="links"?{label:"",url:""}:{title:"",org:"",when:"",desc:""});renderWizard()});
+ $$("#wizForm [data-wsw]").forEach(b=>b.onclick=()=>{state.accent=b.dataset.wsw;renderWizard()});
+ $$("#wizForm [data-wbg]").forEach(b=>b.onclick=()=>{state.design.bg=b.dataset.wbg;wizRefreshPreview()});
+ const wa=$("#wizAccent");if(wa)wa.addEventListener("input",()=>{state.accent=wa.value;wizRefreshPreview()});
+ const wf=$("#wizFont");if(wf)wf.onchange=()=>{state.font=wf.value;wizRefreshPreview()};
+ const wp=$("#wizPhoto");if(wp)wp.onchange=()=>{const f=wp.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{state.data.photo=r.result;
+   state.design.uploads.push(r.result);renderWizard();toast("Photo added")};r.readAsDataURL(f)};
+ const pdf=$("#wizPdf");if(pdf)pdf.onclick=()=>$("#pdfBtn").click();
+ const wd=$("#wizWord");if(wd)wd.onclick=()=>$("#wordBtn").click();
+ const pub=$("#wizPublish");if(pub)pub.onclick=()=>{syncDesignToData();closeWizard();publishPortfolio()};
+ const cu=$("#wizCustomize");if(cu)cu.onclick=goCustomize;
+}
+function openWizard(step){wizStep=step||0;$("#wizardModal").classList.add("open");
+ document.body.style.overflow="hidden";renderWizard()}
+function closeWizard(){const m=$("#wizardModal");if(m)m.classList.remove("open");
+ document.body.style.overflow="";buildForm();renderPreview()}
+$("#wizClose").onclick=closeWizard;
+$("#wizCustomizeTop").onclick=goCustomize;
+$("#wizBack").onclick=()=>{if(wizStep===0){closeWizard();openFullPreview()}
+ else{wizStep--;renderWizard()}};
+$("#wizNext").onclick=()=>{if(wizStep<WIZ_STEPS.length-1){wizStep++;renderWizard();
+ $("#wizForm").scrollTop=0}};
+$("#wizardModal").addEventListener("click",e=>{if(e.target.id==="wizardModal")closeWizard()});
+window.addEventListener("resize",()=>{
+ if($("#fullTplModal").classList.contains("open"))fitPaper($("#fullTplPaper"),$("#fullTplInner"));
+ if($("#wizardModal").classList.contains("open"))fitPaper($("#wizPaper"),$("#wizInner"))});
+
+/* ---------- Canva editor rail + panels ---------- */
+const RAIL=[
+["templates","Templates",'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'],
+["elements","Elements",'<path d="M12 3l9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'],
+["text","Text",'<path d="M5 6V4h14v2M12 4v16m-3 0h6"/>'],
+["photos","Photos",'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 3-3 3 3"/>'],
+["icons","Icons",'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'],
+["shapes","Shapes",'<circle cx="8" cy="8" r="5"/><rect x="13" y="13" width="8" height="8" rx="1"/>'],
+["background","Background",'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/>'],
+["uploads","Uploads",'<path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 20h16"/>'],
+["settings","Settings",'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>']];
+const side=document.querySelector(".shell-body .side");
+if(side){side.innerHTML='<span class="rail-logo" title="Folivex">F</span>'+RAIL.map(([k,label,path])=>
+ `<button class="rail-btn" data-panel="${k}" aria-label="${label}" title="${label}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>
+  <span class="rail-label">${label}</span></button>`).join("")}
+const shellBody=document.querySelector(".shell-body");
+const panel=document.createElement("div");
+panel.className="editor-panel";panel.id="editorPanel";
+if(shellBody)shellBody.appendChild(panel);
+let openPanelKey=null;
+function panelHTML(key){
+ const head=(t,s)=>`<button class="ep-close" id="epClose" aria-label="Close panel">×</button><h3>${t}</h3><p class="ep-sub">${s}</p>`;
+ if(key==="templates"){
+  const list=[...TEMPLATES].sort((a,b)=>b.popular-a.popular).slice(0,36);
+  return head("Templates","Switch design instantly — your data stays. All 648 are in the gallery above.")+
+   list.map(t=>`<button class="ep-item" data-ep-template="${t.id}">
+    <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${t.accent};margin-right:8px"></span>${esc(t.name)}
+    <small>${esc(PERSONAS[t.persona].name)} · ${esc(t.field)} · FREE</small></button>`).join("")+
+   `<button class="btn ghost" id="epAllTemplates" style="width:100%">Browse all 648 templates</button>`}
+ if(key==="elements")return head("Elements","Click to insert into your CV. Remove with the × on the element.")+
+  `<button class="ep-item" data-ep-element="divider">— Divider line<small>Accent gradient rule</small></button>
+   <button class="ep-item" data-ep-element="badge">✦ Highlight badge<small>Your role as a pill badge</small></button>
+   <button class="ep-item" data-ep-element="frame">▣ Framed highlight box<small>Your summary in a framed box</small></button>
+   <button class="ep-item" id="epAddPage">＋ Add Page<small>New page below your CV, like Canva</small></button>`;
+ if(key==="text"){const ts=state.textStyle;
+  return head("Text","Text styles for your name and role. Tip: click any text in the CV to open this panel.")+
+  `<label class="f">Font</label><select id="epFont">
+    ${[["Poppins","Poppins,Inter,Arial,sans-serif"],["Inter","Inter,system-ui,Arial,sans-serif"],
+       ["Georgia","Georgia,'Times New Roman',serif"],["Verdana","Verdana,Geneva,sans-serif"],
+       ["Trebuchet","'Trebuchet MS',Verdana,sans-serif"]]
+      .map(([n,f])=>`<option value="${esc(f)}" ${f===state.font?"selected":""}>${n}</option>`).join("")}</select>
+   <label class="f">Name size</label><input type="range" id="epSize" min="70" max="150" value="${ts.size||100}">
+   <div class="ts-row" style="margin-top:12px">
+    <button class="ts-btn ${ts.bold?"on":""}" id="epBold" title="Bold">B</button>
+    <button class="ts-btn ${ts.italic?"on":""}" id="epItalic" title="Italic"><i>I</i></button>
+    <button class="ts-btn ${ts.underline?"on":""}" id="epUnderline" title="Underline"><u>U</u></button></div>
+   <label class="f">Colour</label><input type="color" id="epColor" value="${ts.color||state.accent}" style="width:100%">
+   <label class="f">Alignment</label><div class="ts-row">
+    ${["left","center","right"].map(a=>`<button class="ts-btn ${ts.align===a?"on":""}" data-ep-align="${a}">${a==="left"?"☰":a==="center"?"≡":"☰"}</button>`).join("")}</div>
+   <p class="note">Click your name, role or summary in the preview and type to edit directly.</p>`}
+ if(key==="photos")return head("Photos","Upload your photo — it replaces the portrait in this template. Click the photo in the CV to come here.")+
+  (state.data.photo?`<img src="${state.data.photo}" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 14px">`:"")+
+  `<label class="f">Upload / replace photo</label><input type="file" id="epPhoto" accept="image/*">
+   ${state.data.photo?`<button class="btn ghost" id="epPhotoRemove" style="width:100%;margin-top:12px">Remove photo</button>`:""}
+   <p class="note">Picture templates show your photo big. ATS templates keep it for your portfolio.</p>`;
+ if(key==="icons")return head("Icons","Different icons — click one to insert it into your CV with its label.")+
+  `<div class="ep-grid">${ICON_LIB.map(([n])=>
+   `<button class="ep-icon-btn" data-ep-icon="${n}">${iconSVG(n)}${n}</button>`).join("")}</div>`;
+ if(key==="shapes")return head("Shapes","Click a shape to insert it into your CV in your accent colour.")+
+  `<div class="ep-grid">${[["circle","Circle"],["square","Square"],["triangle","Triangle"],
+    ["star","Star"],["heart","Heart"],["line","Line"]].map(([s,l])=>
+   `<button class="ep-icon-btn" data-ep-shape="${s}">${
+     s==="star"?iconSVG("Star"):s==="heart"?iconSVG("Heart"):
+     s==="circle"?`<span style="width:24px;height:24px;border-radius:50%;background:${state.accent};display:block"></span>`:
+     s==="square"?`<span style="width:22px;height:22px;border-radius:6px;background:${state.accent};display:block"></span>`:
+     s==="triangle"?`<span style="width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:23px solid ${state.accent};display:block"></span>`:
+     `<span style="width:34px;height:7px;border-radius:99px;background:${state.accent};display:block;margin:9px 0"></span>`}${l}</button>`).join("")}</div>`;
+ if(key==="background"){
+  const bgs=["","#f8fafc","#fdf2f8","#eff6ff","#fefce8","#ecfdf5","#fff7ed","#f5f3ff",
+   "linear-gradient(160deg,#ede9fe,#ffffff)","linear-gradient(160deg,#dbeafe,#ffffff)",
+   "linear-gradient(160deg,#fce7f3,#ffffff)","linear-gradient(160deg,#ccfbf1,#ffffff)",
+   "linear-gradient(160deg,#0d1233,#3b1470)","linear-gradient(160deg,#111827,#374151)",
+   "linear-gradient(160deg,#fef3c7,#ffffff)","linear-gradient(160deg,#fee2e2,#ffffff)"];
+  return head("Background","Page background colour or gradient for your CV.")+
+  `<div class="ep-swatches">${bgs.map((bg,i)=>
+   `<button class="ep-swatch" data-ep-bg="${esc(bg)}" title="${i===0?"Default":"Background"}"
+     style="background:${bg||"#fff"};${i===0?"display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--vio)":""}">${i===0?"✕":""}</button>`).join("")}</div>
+   <label class="f">Custom colour</label><input type="color" id="epBgColor" value="#f5f3ff" style="width:100%">
+   <label class="f">Background image</label><input type="file" id="epBgImage" accept="image/*">`}
+ if(key==="uploads")return head("Uploads","Upload images, then apply each as your photo or as the CV background.")+
+  `<label class="f">Upload images</label><input type="file" id="epUploads" accept="image/*" multiple>
+   <div class="ep-thumbs" style="margin-top:14px">${(state.design.uploads||[]).map((u,i)=>
+    `<div class="ep-thumb"><img src="${u}" alt="">
+     <div class="ep-thumb-actions"><button data-ep-up-photo="${i}">Photo</button>
+     <button data-ep-up-bg="${i}">Background</button></div></div>`).join("")||
+    `<p class="note">No uploads yet — your photo uploads will appear here.</p>`}</div>`;
+ if(key==="settings")return head("Settings","Spacing, sections and ATS for this CV.")+
+  `<label class="f">Spacing / density</label><input type="range" id="epDensity" min="60" max="130" value="${state.density}">
+   <label class="f">Text size</label><input type="range" id="epFontSize" min="85" max="118" value="${state.fontSize}">
+   <label class="f">Show / hide sections</label><div class="toggles">
+   ${Object.keys(SEC_LABEL).map(k=>`<label><input type="checkbox" data-ep-show="${k}" ${state.show[k]?"checked":""}> ${SEC_LABEL[k]}</label>`).join("")}</div>
+   <div class="panel" style="margin-top:16px"><h3>ATS score: <span id="epAts">${($("#ring")||{}).textContent||"—"}</span></h3>
+   <p class="note">${state.template.pic?"Picture design — great for portfolio, labelled not-ATS.":"ATS-safe template."} Full checklist and job match are under the preview.</p>
+   <button class="btn ghost small" id="epAtsGo">Open ATS & job match</button></div>`;
+ return"";
+}
+function readFileAsDataURL(file,cb){const r=new FileReader();
+ r.onload=()=>cb(r.result);r.readAsDataURL(file)}
+function bindPanel(key){
+ const close=$("#epClose");if(close)close.onclick=()=>openPanel(null);
+ $$("#editorPanel [data-ep-template]").forEach(b=>b.onclick=()=>{
+  if(applyTemplateInternal(b.dataset.epTemplate))toast("Template switched — your editor is ready")});
+ const all=$("#epAllTemplates");if(all)all.onclick=()=>{openPanel(null);
+  document.getElementById("templates").scrollIntoView({behavior:"smooth"})};
+ $$("#editorPanel [data-ep-element]").forEach(b=>b.onclick=()=>{
+  const t=b.dataset.epElement;
+  state.design.extras.push({type:t,text:t==="badge"?state.data.role:
+   t==="frame"?(state.data.summary||"").slice(0,220):""});
+  renderPreview();toast("Element added to your CV")});
+ const ap=$("#epAddPage");if(ap)ap.onclick=addPage;
+ const ef=$("#epFont");if(ef)ef.onchange=()=>{state.font=ef.value;buildForm();renderPreview()};
+ const es=$("#epSize");if(es)es.oninput=()=>{state.textStyle.size=+es.value;applyTextSettings()};
+ [["epBold","bold"],["epItalic","italic"],["epUnderline","underline"]].forEach(([id,k])=>{
+  const b=document.getElementById(id);if(b)b.onclick=()=>{
+   state.textStyle[k]=!state.textStyle[k];b.classList.toggle("on",state.textStyle[k]);applyTextSettings()}});
+ const ec=$("#epColor");if(ec)ec.oninput=()=>{state.textStyle.color=ec.value;
+  state.accent=ec.value;renderPreview()};
+ $$("#editorPanel [data-ep-align]").forEach(b=>b.onclick=()=>{
+  state.textStyle.align=b.dataset.epAlign;
+  $$("#editorPanel [data-ep-align]").forEach(x=>x.classList.toggle("on",x===b));
+  applyTextSettings()});
+ const ph=$("#epPhoto");if(ph)ph.onchange=()=>{const f=ph.files[0];if(!f)return;
+  readFileAsDataURL(f,url=>{state.data.photo=url;state.design.uploads.push(url);
+   renderPreview();openPanel("photos",true);toast("Photo added to your CV")})};
+ const pr=$("#epPhotoRemove");if(pr)pr.onclick=()=>{state.data.photo="";
+  renderPreview();openPanel("photos",true);toast("Photo removed")};
+ $$("#editorPanel [data-ep-icon]").forEach(b=>b.onclick=()=>{
+  state.design.extras.push({type:"icon",icon:b.dataset.epIcon,text:b.dataset.epIcon});
+  renderPreview();toast(b.dataset.epIcon+" icon added to your CV")});
+ $$("#editorPanel [data-ep-shape]").forEach(b=>b.onclick=()=>{
+  state.design.extras.push({type:"shape",shape:b.dataset.epShape});
+  renderPreview();toast("Shape added to your CV")});
+ $$("#editorPanel [data-ep-bg]").forEach(b=>b.onclick=()=>{
+  state.design.bg=b.dataset.epBg;renderPreview();toast("Background applied")});
+ const bc=$("#epBgColor");if(bc)bc.oninput=()=>{state.design.bg=bc.value;renderPreview()};
+ const bi=$("#epBgImage");if(bi)bi.onchange=()=>{const f=bi.files[0];if(!f)return;
+  readFileAsDataURL(f,url=>{state.design.uploads.push(url);
+   state.design.bg=`url(${url}) center/cover no-repeat`;renderPreview();
+   toast("Background image applied")})};
+ const up=$("#epUploads");if(up)up.onchange=()=>{
+  const files=[...up.files];let done=0;if(!files.length)return;
+  files.forEach(f=>readFileAsDataURL(f,url=>{state.design.uploads.push(url);
+   if(++done===files.length){openPanel("uploads",true);toast(files.length+" image(s) uploaded")}}))};
+ $$("#editorPanel [data-ep-up-photo]").forEach(b=>b.onclick=()=>{
+  state.data.photo=state.design.uploads[+b.dataset.epUpPhoto];
+  renderPreview();toast("Photo applied")});
+ $$("#editorPanel [data-ep-up-bg]").forEach(b=>b.onclick=()=>{
+  state.design.bg=`url(${state.design.uploads[+b.dataset.epUpBg]}) center/cover no-repeat`;
+  renderPreview();toast("Background applied")});
+ const dn=$("#epDensity");if(dn)dn.oninput=()=>{state.density=+dn.value;renderPreview()};
+ const fs=$("#epFontSize");if(fs)fs.oninput=()=>{state.fontSize=+fs.value;renderPreview()};
+ $$("#editorPanel [data-ep-show]").forEach(c=>c.onchange=()=>{
+  state.show[c.dataset.epShow]=c.checked;buildForm();renderPreview()});
+ const ag=$("#epAtsGo");if(ag)ag.onclick=()=>{openPanel(null);
+  const a=$("#atsPanel");if(a)a.scrollIntoView({behavior:"smooth"})};
+}
+function openPanel(key,force){
+ if(!key||(openPanelKey===key&&!force)){openPanelKey=null;
+  panel.classList.remove("open");
+  $$(".rail-btn").forEach(b=>b.classList.remove("on"));return}
+ openPanelKey=key;
+ panel.innerHTML=panelHTML(key);
+ panel.classList.add("open");
+ $$(".rail-btn").forEach(b=>b.classList.toggle("on",b.dataset.panel===key));
+ bindPanel(key);
+}
+$$(".rail-btn").forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));
+/* Add Page button below the CV */
+const sheetEl=$("#sheet");
+if(sheetEl){const row=document.createElement("div");row.className="add-page-row";
+ row.innerHTML=`<button class="btn ghost" id="addPageBtn">＋ Add Page</button>`;
+ sheetEl.insertAdjacentElement("afterend",row);
+ $("#addPageBtn").onclick=addPage}
+/* Click photo -> Photos panel, click text -> Text panel */
+const pvEl=$("#preview");
+if(pvEl)pvEl.addEventListener("click",e=>{
+ if(e.target.closest("[data-del-extra],[data-del-page]"))return;
+ if(e.target.closest(".portrait,img")){openPanel("photos",true);return}
+ if(e.target.closest("h1,.role,p,li,h2,.entry-r,.sec-head,.contact-row,.contact-list"))
+  openPanel("text",true);
+});
+/* Downloads include extras + pages, without delete buttons */
+function cleanPreviewHTML(){const c=$("#preview").cloneNode(true);
+ c.querySelectorAll(".no-print,.del-extra").forEach(n=>n.remove());
+ c.querySelectorAll("[contenteditable]").forEach(n=>n.removeAttribute("contenteditable"));
+ return c.innerHTML}
+$("#pdfBtn").onclick=()=>{bumpDownloads();
+ const w=window.open("","_blank");if(!w){window.print();return}
+ const css=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+ w.document.write(`<!DOCTYPE html><html><head><title>${esc(state.data.name)} — Resume</title>
+ <style>${css} body{margin:0;background:#fff}.cv-page{page-break-before:always}
+ @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head>
+ <body>${cleanPreviewHTML()}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
+ w.document.close()};
+$("#wordBtn").onclick=()=>{bumpDownloads();
+ const css=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+ <head><meta charset="utf-8"><title>${esc(state.data.name)} Resume</title><style>${css}</style></head>
+ <body>${cleanPreviewHTML()}</body></html>`;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff",html],{type:"application/msword"}));
+ a.download=(state.data.name||"resume").replace(/\s+/g,"-")+"-resume.doc";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Word file downloaded")};
+/* Persist design extras with portfolio record (owner security unchanged) */
+function syncDesignToData(){state.data.design=JSON.parse(JSON.stringify(
+ {extras:state.design.extras,bg:state.design.bg,pages:state.design.pages}))}
+const pubBtn=$("#publishBtn");
+if(pubBtn)pubBtn.addEventListener("click",syncDesignToData,true);
+const _origLoadRecord=loadRecordIntoEditor;
+loadRecordIntoEditor=function(rec,slug){_origLoadRecord(rec,slug);
+ const d=(rec.data&&rec.data.design)||{};
+ state.design={extras:d.extras||[],bg:d.bg||"",pages:d.pages||[],
+  uploads:state.design.uploads||[]};
+ renderPreview()};
+
+/* ---------- Auth redesign: Welcome Back / Create / Sign In / Reset / Success ---------- */
+const authBox=document.querySelector("#authModal .modal-box");
+if(authBox){authBox.innerHTML=`
+<button class="x" id="authClose" style="position:absolute;top:14px;right:14px;z-index:5">×</button>
+<div class="auth-grid">
+ <div class="auth-left">
+  <div class="logo"><span class="fmark sm">F</span>Folivex</div>
+  <h2>Welcome<br><span class="grad">Back!</span></h2>
+  <p>Continue your journey to build a stunning resume and portfolio.</p>
+  <div class="auth-hand">Your Career,<br>Our Priority</div>
+  <div class="auth-feats"><span>▣ Resume Builder</span><span>▦ Portfolio Builder</span><span>✦ AI Assistant</span><span>⬡ Free Templates</span></div>
+  <div class="auth-mini-resume"><b>Resume</b><div class="amr-role">Your Name · Your Role</div>
+   <div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:72%"></i></div><div class="bar"><i style="width:94%"></i></div>
+   <b style="display:block;margin-top:12px">Portfolio</b><div class="amr-role">Build. Showcase. Grow.</div></div>
+  <div class="auth-ring"></div>
+  <div class="auth-safe">🛡 Your data is safe with us. Only your email can edit your portfolio.</div>
+ </div>
+ <div class="auth-right">
+  <div id="authMainView">
+   <div class="logo"><span class="fmark sm">F</span>Folivex</div>
+   <h3 id="authTitle">Sign In</h3>
+   <p class="auth-sub" id="authSub">Choose an account to continue.</p>
+   <button class="btn gbtn" id="googleBtn">Continue with Google</button>
+   <div class="or">or</div>
+   <div id="authNameRow" style="display:none"><label class="f">Your name</label>
+    <input type="text" id="authName" placeholder="Enter your name"></div>
+   <label class="f">Email</label>
+   <input type="email" id="authEmail" placeholder="Enter your email address">
+   <div id="authPassRow"><label class="f">Password</label>
+    <input type="password" id="authPass" placeholder="Create a password"></div>
+   <div style="display:flex;justify-content:flex-end;margin-top:8px">
+    <button class="auth-forgot" id="authForgot">Forgot password?</button></div>
+   <button class="btn" id="authSubmit" style="width:100%;margin-top:14px">Sign In →</button>
+   <p class="note" id="authNote" style="text-align:center"></p>
+   <p class="auth-terms">By continuing, you agree to our
+    <a href="#/terms" style="color:var(--vio);font-weight:700">Terms of Service</a> and
+    <a href="#/privacy" style="color:var(--vio);font-weight:700">Privacy Policy</a>.</p>
+   <p class="auth-switch" id="authSwitch"></p>
+  </div>
+  <div id="authResetView" style="display:none">
+   <div class="logo"><span class="fmark sm">F</span>Folivex</div>
+   <h3>Reset Your Password</h3>
+   <p class="auth-sub">Enter your email address and we'll send you a reset link.</p>
+   <label class="f">Email</label>
+   <input type="email" id="resetEmail" placeholder="Enter your email">
+   <button class="btn" id="resetSubmit" style="width:100%;margin-top:16px">Send Reset Link →</button>
+   <p class="note" id="resetNote" style="text-align:center"></p>
+   <p class="auth-switch"><button id="resetBack">← Back to Sign In</button></p>
+  </div>
+  <div id="authSuccessView" style="display:none">
+   <div class="auth-success">
+    <div class="auth-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 7"/></svg></div>
+    <h3 style="margin-top:0">Welcome to Folivex!</h3>
+    <p class="auth-sub" id="authSuccessSub">Your account is ready. Start building your resume and portfolio now!</p>
+    <button class="btn" id="authGoDashboard" style="width:100%">Go to Dashboard →</button>
+    <button class="btn ghost" id="authContinuePending" style="width:100%;margin-top:10px;display:none">Continue to My Template →</button>
+   </div>
+  </div>
+ </div>
+</div>`}
+function setAuthMode(mode){
+ authMode=mode;
+ const main=$("#authMainView"),reset=$("#authResetView"),succ=$("#authSuccessView");
+ if(main)main.style.display=mode==="reset"||mode==="success"?"none":"";
+ if(reset)reset.style.display=mode==="reset"?"":"none";
+ if(succ)succ.style.display=mode==="success"?"":"none";
+ if(mode==="signin"||mode==="signup"){
+  const signup=mode==="signup";
+  $("#authTitle").textContent=signup?"Create Your Account":"Sign In";
+  $("#authSub").textContent=signup?"Start building your career profile today.":"Choose an account to continue.";
+  $("#authNameRow").style.display=signup?"":"none";
+  $("#authPass").placeholder=signup?"Create a password":"Enter your password";
+  $("#authSubmit").textContent=signup?"Sign Up →":"Sign In →";
+  $("#authForgot").style.display=signup?"none":"";
+  $("#authSwitch").innerHTML=signup
+   ?`Already have an account? <button id="authSwitchBtn">Sign In</button>`
+   :`Don't have an account? <button id="authSwitchBtn">Sign Up</button>`;
+  const sw=$("#authSwitchBtn");
+  if(sw)sw.onclick=()=>setAuthMode(signup?"signin":"signup");
+ }
+}
+function showAuthSuccess(user){
+ setAuthMode("success");
+ const sub=$("#authSuccessSub");
+ if(sub)sub.textContent="Welcome"+(user?", "+userDisplay(user).first:"")+
+  "! Your account is ready. Start building your resume and portfolio now!";
+ const cont=$("#authContinuePending");
+ if(cont)cont.style.display=(pendingTemplateId||pendingShowMore)?"":"none";
+ $("#authModal").classList.add("open");
+}
+openAuth=function(title){
+ const t=String(title||"");
+ setAuthMode(/create|sign up/i.test(t)?"signup":/reset/i.test(t)?"reset":"signin");
+ if(t&&!/welcome back|create your|sign in/i.test(t)){
+  const sub=$("#authSub");if(sub)sub.textContent=t}
+ $("#authModal").classList.add("open");
+};
+$("#authClose").onclick=()=>$("#authModal").classList.remove("open");
+$("#authForgot").onclick=()=>{setAuthMode("reset");
+ const e=$("#authEmail").value.trim();if(e)$("#resetEmail").value=e};
+$("#resetBack").onclick=()=>setAuthMode("signin");
+$("#authGoDashboard").onclick=()=>{$("#authModal").classList.remove("open");
+ pendingTemplateId=null;pendingShowMore=false;
+ try{localStorage.removeItem("rb_pending_template")}catch(e){}
+ document.getElementById("dashboard").scrollIntoView({behavior:"smooth"})};
+$("#authContinuePending").onclick=()=>{$("#authModal").classList.remove("open");
+ continueAfterLogin()};
+$("#googleBtn").onclick=async()=>{
+ const note=$("#authNote");note.textContent="Connecting to Google…";
+ try{const sb=await getSupabase();
+  if(!sb){note.textContent="Google sign-in is being connected. Please try email sign-in.";return}
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",
+   options:{redirectTo:CONFIG.SITE_URL||location.origin+location.pathname}});
+  if(error)note.textContent=error.message;
+ }catch(e){note.textContent="Could not start Google sign-in. Please try again."}};
+$("#authSubmit").onclick=async()=>{
+ const email=$("#authEmail").value.trim(),pass=$("#authPass").value,note=$("#authNote");
+ if(!email||!pass){note.textContent="Enter your email and password.";return}
+ note.textContent=authMode==="signup"?"Creating your account…":"Signing you in…";
+ try{const sb=await getSupabase();
+  if(!sb){note.textContent="Accounts are being connected. Please try again shortly.";return}
+  const signup=authMode==="signup";
+  const nameEl=$("#authName"),fullName=nameEl?nameEl.value.trim():"";
+  const {data,error}=signup
+   ?await sb.auth.signUp({email,password:pass,
+     options:fullName?{data:{full_name:fullName}}:undefined})
+   :await sb.auth.signInWithPassword({email,password:pass});
+  if(error){note.textContent=error.message;return}
+  if(data&&data.user&&data.session){
+   updateAuthUI(data.user,data.session);
+   showAuthSuccess(data.user);
+   toast("Welcome, "+userDisplay(data.user).first+" — you are logged in");
+  }else if(signup){
+   note.textContent="Account created — please sign in with your email and password.";
+   setAuthMode("signin");$("#authEmail").value=email;
+  }else note.textContent="Signed in. Welcome back!";
+ }catch(e){note.textContent="Something went wrong. Please try again."}};
+$("#resetSubmit").onclick=async()=>{
+ const email=$("#resetEmail").value.trim(),note=$("#resetNote");
+ if(!email){note.textContent="Enter your email address first.";return}
+ note.textContent="Sending reset link…";
+ try{const sb=await getSupabase();
+  if(!sb){note.textContent="Accounts are being connected. Please try again shortly.";return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,
+   {redirectTo:CONFIG.SITE_URL||location.origin+location.pathname});
+  note.textContent=error?error.message:
+   "Reset link sent — check your email inbox to set a new password.";
+ }catch(e){note.textContent="Could not send the reset link. Please try again."}};
+/* expose for tests / parent verification */
+window.FolivexEditor={openPanel,openWizard,closeWizard,openFullPreview,closeFullPreview,
+ addPage,setAuthMode,showAuthSuccess,applyTemplateInternal,
+ get pendingTemplateId(){return pendingTemplateId}};
+shown=12;renderGrid();renderPreview();
+})();
+</script>
+
 </body>
 </html>
