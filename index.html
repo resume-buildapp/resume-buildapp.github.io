@@ -485,6 +485,27 @@ section{padding:clamp(40px,6vw,64px) 0}
 .cv-side-grid{display:grid;grid-template-columns:32% 68%;min-height:840px}
 @media(max-width:520px){.cv-side-grid{grid-template-columns:40% 60%}.entry-gutter{grid-template-columns:76px 1fr;gap:10px}}
 @media print{header,.hero,section,footer,.preview-bar,.toast,.modal,.search-overlay{display:none!important}.sheet{box-shadow:none;border:0}}
+/* Showcase polish + editable levels + professional portfolio site */
+.tcard{transition:transform .22s ease,box-shadow .22s ease}
+.tcard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(23,18,51,.18)}
+.mini{box-shadow:inset 0 -18px 24px -18px rgba(23,18,51,.35)}
+.lvl-row{display:grid;grid-template-columns:1fr 92px 58px 26px;gap:8px;align-items:center;margin:8px 0}
+.lvl-row input[type=text]{margin:0}.lvl-row input[type=range]{width:92px;accent-color:var(--vio)}
+.lvl-row .lvl-num{display:flex;align-items:center;gap:2px;font-weight:800;font-size:13px;color:var(--vio)}
+.lvl-row .lvl-num input{width:42px;margin:0;padding:7px 5px;text-align:center}
+.pf-site{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+.pf-hero2{color:#fff;border-radius:0 0 28px 28px;padding:46px 0 40px}
+.pf-hero2 .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.pf-hero2 .portrait{border:5px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pf-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.pf-card2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(23,18,51,.06)}
+.pf-card2 h2{font-size:21px;margin-bottom:12px}
+.pf-card2.full{grid-column:1/-1}
+.owner-badge{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+.my-pf{display:grid;gap:12px;margin-bottom:22px}
+.my-pf-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.my-pf-row b{font-size:15px}.my-pf-row .lk{color:var(--mut);font-size:13px;word-break:break-all}
+@media(max-width:760px){.pf-grid2{grid-template-columns:1fr}.lvl-row{grid-template-columns:1fr 70px 52px 24px}.lvl-row input[type=range]{width:70px}}
 
 </style>
 </head>
@@ -741,7 +762,7 @@ section{padding:clamp(40px,6vw,64px) 0}
 <button class="btn green" id="publishBtn" style="padding:13px 24px;font-size:15px">🚀 Publish Portfolio Live</button>
 </div>
 <div class="sheet" id="sheet"><div id="preview"></div></div>
-<p class="note">Tip: click your name, role or summary in the preview and type — the form updates too. Publishing gives you a shareable Folivex portfolio link from this same design. Your first live portfolio is free, like everything here.</p>
+<p class="note">Tip: click your name, role or summary in the preview and type — the form updates too. Publishing gives you a shareable Folivex portfolio link from this same design. Login required to publish — only your logged-in email can edit your portfolio; everyone else can only view it. Free, like everything here.</p>
 <div class="panel ai-panel" id="aiPanel" style="margin-top:16px"><h3>✦ AI Assistant</h3>
 <p class="note" style="margin-top:0">Generate a professional summary and skills for your role and field, then edit them in the form. Smart templates, instantly — free.</p>
 <label class="f">Your field</label>
@@ -844,7 +865,7 @@ section{padding:clamp(40px,6vw,64px) 0}
 <div class="stat"><span class="sic" style="background:#ffedd5;color:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 20h16"/></svg></span><div><b id="dashDownloads">0</b><span>Downloads</span></div></div>
 <div class="stat"><span class="sic" style="background:#dcfce7;color:#16a34a"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.3 5.6.7-4.1 3.9 1.1 5.6L12 14.8 7 17.5l1.1-5.6L4 8l5.6-.7z"/></svg></span><div><b style="font-size:17px">Free Plan</b><span>Active</span></div></div>
 </div>
-<div id="dashLiveLink"></div>
+<div id="dashLiveLink"></div><h3 style="font-size:19px;margin:4px 0 12px">My Portfolios</h3><div class="my-pf" id="myPortfolios"></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="font-size:19px">Your Recent Projects</h3><a href="#templates" style="color:var(--vio);font-weight:700;font-size:14px">View All →</a></div>
 <div class="proj-grid" id="recentProjects" style="margin-top:16px"></div>
 <div class="premium-rocket"><div>
@@ -874,8 +895,8 @@ section{padding:clamp(40px,6vw,64px) 0}
 <details><summary>Is everything really free?</summary><p>Yes. All 500+ designs, the editor, downloads and your live portfolio are free. Pro plans are coming later — there is no payment step today.</p></details>
 <details><summary>Which templates are ATS-safe?</summary><p>Templates in the ATS, Modern and Classic filters use clean single-column layouts that applicant tracking systems read well. Picture/Portfolio designs look great for humans and portfolios, and are labelled not-ATS.</p></details>
 <details><summary>Can I add my links and backlinks?</summary><p>Yes. Add your website, LinkedIn, GitHub or any backlinks in the Links section — they show on your resume and on your published Folivex portfolio page.</p></details>
-<details><summary>How does the live portfolio work?</summary><p>Publish turns your current design into a website-like portfolio page with its own link you can share anywhere. It uses the same template, colours and content as your resume, and opens on any device.</p></details>
-<details><summary>Do I need an account?</summary><p>You can build and download without one. Sign up with Google or email to keep your work saved to your Folivex account.</p></details>
+<details><summary>How does the live portfolio work?</summary><p>Publish turns your current design into a professional portfolio website with its own link you can share anywhere. You must be logged in to publish, and only your logged-in email can edit it later — visitors can only view. It opens on any device.</p></details>
+<details><summary>Do I need an account?</summary><p>You can build and download without one. To publish a portfolio you log in with Google or email — that way only your email can edit your portfolio.</p></details>
 </div></section>
 </main>
 
@@ -1029,9 +1050,9 @@ Worked directly with clients and stakeholders to understand needs and exceed exp
               {title:p.role,org:"Growing Company, "+cityShort,when:"2018 — 2021",desc:`Built strong professional foundations while handling day-to-day ${p.role.toLowerCase()} responsibilities.
 Consistently met targets, supported team goals and earned positive client feedback.`}],
   education:[{title:"Bachelor's Degree",org:"Recognised University, "+cityShort,when:"2014 — 2018",desc:"Graduated with distinction. Active in societies, competitions and final-year project work."}],
-  skills,projects:[{title:p.role+" Portfolio Project",org:"Personal showcase project",when:"2023",desc:"A complete showcase project demonstrating core skills, planning and measurable impact from start to finish."}],
+  skills,skillLevels:skillList.map((x,i)=>72+((p.hue+i*13)%27)),projects:[{title:p.role+" Portfolio Project",org:"Personal showcase project",when:"2023",desc:"A complete showcase project demonstrating core skills, planning and measurable impact from start to finish."}],
   certifications:[{title:"Professional Certificate in "+p.role,org:"Industry Institute",when:"2022",desc:"Advanced professional training with practical, assessed coursework."}],
-  languages:"English (Fluent), "+lang2,links:[{label:"LinkedIn",url:"https://linkedin.com/in/example"},{label:"Portfolio",url:"https://example.com"}]};
+  languages:"English (Fluent), "+lang2,languageLevels:[5,lang2.includes("Native")?5:lang2.includes("Basic")?2:3],links:[{label:"LinkedIn",url:"https://linkedin.com/in/example"},{label:"Portfolio",url:"https://example.com"}]};
 }
 const STYLE_NAMES=["Modern Dark","Clean Minimal","Creative Flow","Elegant Classic","Tech Pro","Modern Purple","Corporate","Soft Beige","Bold Black","Artistic","Fresh Green","Professional Blue","Elegant Pink","Dark Sidebar","Classic Pro","Modern Blue","Creative Clean","Bold Dark","Elegant Gold","Minimal White","Tech Edge","Purple Dream","Soft Green","Executive Navy","Academic Scholar","Technical Grid","Simple Classic","ATS Prime"];
 const TEMPLATES=[];let _ti=0;
@@ -1106,18 +1127,22 @@ function contactListHTML(d,color,iconColor){
  return `<div class="contact-list" style="color:${color}">${contactItems(d).map(([k,v])=>`<span>${cvIcon(k,iconColor)}${esc(v)}</span>`).join("")}</div>`;
 }
 function skillList(d){return String(d.skills||"").split(",").map(x=>x.trim()).filter(Boolean)}
+function skillLevel(d,i){const v=d.skillLevels&&d.skillLevels[i];return Math.max(5,Math.min(100,Math.round(+v||(74+((seedOf(d)+i*13)%25)))))}
+function langList(d){return String(d.languages||"").split(",").map(x=>x.trim()).filter(Boolean)}
+function langLevel(d,i){const v=d.languageLevels&&d.languageLevels[i];if(v)return Math.max(1,Math.min(5,Math.round(+v)));
+ const l=(langList(d)[i]||"").toLowerCase();return l.includes("native")||l.includes("fluent")?5:l.includes("basic")?2:3}
 function skillsHTML(d,accent,soft,mode,dark){
  const sk=skillList(d);if(!sk.length)return"";const sd=seedOf(d);
- if(mode==="bars")return `<div class="skill-bars">${sk.map((x,i)=>{const lv=74+((sd+i*13)%25);
+ if(mode==="bars")return `<div class="skill-bars">${sk.map((x,i)=>{const lv=skillLevel(d,i);
    return `<div class="skill-bar"><div class="sb-top" style="color:${dark?"#fff":"#334155"}"><span>${esc(x)}</span><span style="color:${dark?"#e0e7ff":accent}">${lv}%</span></div><div class="track"><div class="fill" style="width:${lv}%;background:linear-gradient(90deg,${accent},${accent}99)"></div></div></div>`}).join("")}</div>`;
- if(mode==="dots")return `<div class="skill-dots">${sk.map((x,i)=>{const lv=3+((sd+i*7)%3);
+ if(mode==="dots")return `<div class="skill-dots">${sk.map((x,i)=>{const lv=Math.max(1,Math.round(skillLevel(d,i)/20));
    return `<div class="skill-dot" style="color:${dark?"#fff":"#334155"}"><span>${esc(x)}</span><span class="dots">${[1,2,3,4,5].map(n=>`<i style="${n<=lv?`background:${accent}`:""}"></i>`).join("")}</span></div>`}).join("")}</div>`;
  if(mode==="text")return `<p style="font-size:13.5px;line-height:1.7;color:#334155">${sk.map(esc).join(" &nbsp;·&nbsp; ")}</p>`;
  return `<div class="skills" style="display:flex;flex-wrap:wrap;gap:7px">${sk.map(x=>`<span class="skill" style="background:${dark?"rgba(255,255,255,.16)":soft};color:${dark?"#fff":accent};border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800">${esc(x)}</span>`).join("")}</div>`;
 }
 function languagesHTML(d,accent,dark){
- const langs=String(d.languages||"").split(",").map(x=>x.trim()).filter(Boolean);if(!langs.length)return"";
- return langs.map((l,i)=>{const lv=l.toLowerCase().includes("native")?5:l.toLowerCase().includes("fluent")?5:l.toLowerCase().includes("basic")?2:3;
+ const langs=langList(d);if(!langs.length)return"";
+ return langs.map((l,i)=>{const lv=langLevel(d,i);
   return `<div class="lang-row" style="color:${dark?"#fff":"#334155"}"><span>${esc(l)}</span><span class="dots">${[1,2,3,4,5].map(n=>`<i style="${n<=lv?`background:${accent}`:""}"></i>`).join("")}</span></div>`}).join("");
 }
 function bulletsHTML(desc){
@@ -1417,7 +1442,7 @@ const _all=$("#allTplBtn");if(_all)_all.onclick=()=>{fieldFilter="All Templates"
 function selectTemplate(id,scroll){
  const t=TEMPLATES.find(x=>x.id===id);if(!t)return;
  state.template=t;state.accent=t.accent;state.font=t.font;
- state.data=personaData(PERSONAS[t.persona]);
+ state.data=personaData(PERSONAS[t.persona]);state.editingSlug=null;
  $("#selName").textContent=t.name+(t.pic?" (picture/portfolio design)":"");
  buildForm();renderPreview();renderGrid();renderDashboard();
  if(scroll)$("#editor").scrollIntoView({behavior:"smooth"});
@@ -1460,10 +1485,20 @@ function buildForm(){
  <div class="panel"><h3>Summary</h3><textarea data-k="summary" style="min-height:110px">${esc(d.summary)}</textarea></div>
  ${repeatHTML("experience","Experience",[["Job title","title"],["Company","org"],["Dates","when"],["What you did (one point per line)","desc"]])}
  ${repeatHTML("education","Education",[["Degree","title"],["School / University","org"],["Dates","when"],["Details","desc"]])}
- <div class="panel"><h3>Skills</h3><label class="f">Comma-separated</label><textarea data-k="skills">${esc(d.skills)}</textarea></div>
+ <div class="panel"><h3>Skills & levels</h3><p class="note" style="margin:0 0 6px">Har skill ka level % slider se set karo — bars preview mein foran badlenge.</p>
+ ${skillList(d).map((sk,i)=>`<div class="lvl-row"><input type="text" data-skill-name="${i}" value="${esc(sk)}" aria-label="Skill name">
+   <input type="range" min="5" max="100" data-skill-level="${i}" value="${skillLevel(d,i)}" aria-label="Skill level">
+   <span class="lvl-num"><input type="number" min="5" max="100" data-skill-num="${i}" value="${skillLevel(d,i)}">%</span>
+   <button class="x" data-skill-del="${i}" title="Remove skill">×</button></div>`).join("")}
+ <button class="btn ghost small add" id="addSkillBtn">+ Add skill</button></div>
  ${repeatHTML("projects","Projects",[["Project name","title"],["Where / for whom","org"],["Dates","when"],["Details","desc"]])}
  ${repeatHTML("certifications","Certifications",[["Certificate","title"],["Issued by","org"],["Year","when"],["Details","desc"]])}
- <div class="panel"><h3>Languages</h3><textarea data-k="languages">${esc(d.languages)}</textarea></div>
+ <div class="panel"><h3>Languages & levels</h3>
+ ${langList(d).map((lg,i)=>`<div class="lvl-row"><input type="text" data-lang-name="${i}" value="${esc(lg)}" aria-label="Language">
+   <input type="range" min="1" max="5" step="1" data-lang-level="${i}" value="${langLevel(d,i)}" aria-label="Language level">
+   <span class="lvl-num"><input type="number" min="1" max="5" data-lang-num="${i}" value="${langLevel(d,i)}">/5</span>
+   <button class="x" data-lang-del="${i}" title="Remove language">×</button></div>`).join("")}
+ <button class="btn ghost small add" id="addLangBtn">+ Add language</button></div>
  <div class="panel"><h3>Links & backlinks</h3><div id="rep-links">
    ${d.links.map((l,i)=>`<div class="item"><div class="item-head">Link ${i+1}<button class="x" data-del="links:${i}">×</button></div>
      <label class="f">Label</label><input type="text" data-r="links:${i}:label" value="${esc(l.label)}">
@@ -1486,6 +1521,33 @@ function bindForm(){
  $$("#formCol [data-show]").forEach(c=>c.onchange=()=>{state.show[c.dataset.show]=c.checked;renderPreview()});
  $$("#formCol [data-up]").forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i>0){[state.sections[i-1],state.sections[i]]=[state.sections[i],state.sections[i-1]];buildForm();renderPreview()}});
  $$("#formCol [data-down]").forEach(b=>b.onclick=()=>{const i=+b.dataset.down;if(i<state.sections.length-1){[state.sections[i+1],state.sections[i]]=[state.sections[i],state.sections[i+1]];buildForm();renderPreview()}});
+ const syncSkills=()=>{state.data.skills=skillList(state.data).join(", ")};
+ $$("#formCol [data-skill-name]").forEach(n=>n.addEventListener("input",()=>{const i=+n.dataset.skillName;
+   const sk=skillList(state.data);sk[i]=n.value;state.data.skills=sk.join(", ");renderPreview()}));
+ const setSkillLevel=(i,v)=>{state.data.skillLevels=state.data.skillLevels||[];
+   state.data.skillLevels[i]=Math.max(5,Math.min(100,+v||5));renderPreview();
+   $$("#formCol [data-skill-level]").forEach(r=>{if(+r.dataset.skillLevel===i)r.value=state.data.skillLevels[i]});
+   $$("#formCol [data-skill-num]").forEach(r=>{if(+r.dataset.skillNum===i)r.value=state.data.skillLevels[i]})};
+ $$("#formCol [data-skill-level]").forEach(n=>n.addEventListener("input",()=>setSkillLevel(+n.dataset.skillLevel,n.value)));
+ $$("#formCol [data-skill-num]").forEach(n=>n.addEventListener("input",()=>setSkillLevel(+n.dataset.skillNum,n.value)));
+ $$("#formCol [data-skill-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.skillDel;const sk=skillList(state.data);
+   sk.splice(i,1);state.data.skills=sk.join(", ");(state.data.skillLevels||[]).splice(i,1);buildForm();renderPreview()});
+ const asb=$("#addSkillBtn");if(asb)asb.onclick=()=>{const sk=skillList(state.data);sk.push("New Skill");
+   state.data.skills=sk.join(", ");state.data.skillLevels=state.data.skillLevels||[];state.data.skillLevels.push(80);
+   buildForm();renderPreview()};
+ $$("#formCol [data-lang-name]").forEach(n=>n.addEventListener("input",()=>{const i=+n.dataset.langName;
+   const lg=langList(state.data);lg[i]=n.value;state.data.languages=lg.join(", ");renderPreview()}));
+ const setLangLevel=(i,v)=>{state.data.languageLevels=state.data.languageLevels||[];
+   state.data.languageLevels[i]=Math.max(1,Math.min(5,+v||1));renderPreview();
+   $$("#formCol [data-lang-level]").forEach(r=>{if(+r.dataset.langLevel===i)r.value=state.data.languageLevels[i]});
+   $$("#formCol [data-lang-num]").forEach(r=>{if(+r.dataset.langNum===i)r.value=state.data.languageLevels[i]})};
+ $$("#formCol [data-lang-level]").forEach(n=>n.addEventListener("input",()=>setLangLevel(+n.dataset.langLevel,n.value)));
+ $$("#formCol [data-lang-num]").forEach(n=>n.addEventListener("input",()=>setLangLevel(+n.dataset.langNum,n.value)));
+ $$("#formCol [data-lang-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.langDel;const lg=langList(state.data);
+   lg.splice(i,1);state.data.languages=lg.join(", ");(state.data.languageLevels||[]).splice(i,1);buildForm();renderPreview()});
+ const alb=$("#addLangBtn");if(alb)alb.onclick=()=>{const lg=langList(state.data);lg.push("New Language");
+   state.data.languages=lg.join(", ");state.data.languageLevels=state.data.languageLevels||[];state.data.languageLevels.push(3);
+   buildForm();renderPreview()};
  const ph=$("#photoIn");if(ph)ph.onchange=()=>{const f=ph.files[0];if(!f)return;const r=new FileReader();
    r.onload=()=>{state.data.photo=r.result;renderPreview();toast("Photo added")};r.readAsDataURL(f)};
 }
@@ -1542,18 +1604,28 @@ $("#wordBtn").onclick=()=>{bumpDownloads();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Word file downloaded");
 };
 
-/* ---------- Publish portfolio (Supabase cloud + localStorage fallback/cache) ----------
-   Cloud table: public.portfolios (slug text primary key, data jsonb,
-   created_at timestamptz default now) — see supabase-portfolios.sql.
-   The whole record is stored in the `data` jsonb column, so a published
-   link (#/p/<slug>) opens on any device. localStorage remains a cache /
-   offline fallback if the cloud save or load fails. */
+/* ---------- Publish portfolio (owner-only editing) ----------
+   Security: public can VIEW (RLS select). Publish/edit requires login;
+   requests carry the user's Supabase session token and owner_id =
+   auth.uid(), and RLS only allows insert/update/delete where
+   owner_id = auth.uid(). So only the email that published a portfolio
+   can edit it — crafting requests as another user is blocked by RLS.
+   Legacy rows (owner_id null) are view-only/locked.
+   Schema: supabase-portfolios.sql / supabase-portfolios-owner-migration.sql */
 function slugify(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"my-portfolio"}
-function supabaseHeaders(extra={}){
+function supabaseHeaders(extra={},token){
  return Object.assign({
    "apikey":CONFIG.SUPABASE_ANON_KEY,
-   "Authorization":"Bearer "+CONFIG.SUPABASE_ANON_KEY
+   "Authorization":"Bearer "+(token||CONFIG.SUPABASE_ANON_KEY)
  },extra);
+}
+async function getSessionToken(){
+ if(typeof currentSession!=="undefined"&&currentSession&&currentSession.access_token)
+   return currentSession.access_token;
+ try{const sb=await getSupabase();if(sb){const {data}=await sb.auth.getSession();
+   if(data&&data.session){updateAuthUI(data.session.user,data.session);
+     return data.session.access_token}}}catch(e){}
+ return null;
 }
 function cachePortfolioLocal(record){
  try{
@@ -1566,51 +1638,57 @@ function readPortfolioLocal(slug){
  try{return JSON.parse(localStorage.getItem("rb_portfolios")||"{}")[slug]||null}
  catch(e){return null}
 }
-async function cloudSavePortfolio(record){
+async function cloudSavePortfolio(record,token){
  const res=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/portfolios",{
    method:"POST",
    headers:supabaseHeaders({
      "Content-Type":"application/json",
      "Prefer":"resolution=merge-duplicates,return=minimal"
-   }),
-   body:JSON.stringify([{slug:record.slug,data:record}])
+   },token),
+   body:JSON.stringify([{slug:record.slug,data:record,
+     owner_id:record.owner_id,owner_email:record.owner_email}])
  });
- if(!res.ok)throw new Error("Supabase save failed ("+res.status+")");
+ if(!res.ok){const e=new Error("Supabase save failed ("+res.status+")");e.status=res.status;throw e}
 }
-async function cloudLoadPortfolio(slug){
- const url=CONFIG.SUPABASE_URL+"/rest/v1/portfolios?slug=eq."
-   +encodeURIComponent(slug)+"&select=data";
- const res=await fetch(url,{headers:supabaseHeaders({"Accept":"application/json"})});
+async function cloudLoadPortfolioRow(slug){
+ const base=CONFIG.SUPABASE_URL+"/rest/v1/portfolios?slug=eq."+encodeURIComponent(slug);
+ let res=await fetch(base+"&select=slug,data,owner_id,owner_email",
+   {headers:supabaseHeaders({"Accept":"application/json"})});
+ if(res.status===400){ /* pre-migration table without owner columns */
+   res=await fetch(base+"&select=slug,data",{headers:supabaseHeaders({"Accept":"application/json"})});
+ }
  if(!res.ok)throw new Error("Supabase load failed ("+res.status+")");
  const rows=await res.json();
- return (Array.isArray(rows)&&rows[0]&&rows[0].data)?rows[0].data:null;
+ return (Array.isArray(rows)&&rows[0])?rows[0]:null;
 }
-async function uniquePortfolioSlug(base){
+async function cloudLoadPortfolio(slug){
+ const row=await cloudLoadPortfolioRow(slug);
+ return row?row.data:null;
+}
+async function uniquePortfolioSlug(base,user){
  let slug=base;
  for(let i=1;i<=20;i++){
-   let existing=null;
-   try{existing=await cloudLoadPortfolio(slug)}catch(e){existing=null}
-   if(!existing)return slug;
-   const ed=(existing&&existing.data)||{};
-   const myEmail=(currentUser&&currentUser.email)||state.data.email||"";
-   const sameOwner=(ed.email&&myEmail&&ed.email.toLowerCase()===String(myEmail).toLowerCase())
-     ||(ed.name&&state.data.name&&ed.name.trim().toLowerCase()===state.data.name.trim().toLowerCase()
-        &&(!ed.email||!myEmail||ed.email.toLowerCase()===String(myEmail).toLowerCase()));
-   if(sameOwner)return slug; /* own portfolio — upsert/update it */
-   slug=base+"-"+(i+1);
+   let row=null;
+   try{row=await cloudLoadPortfolioRow(slug)}catch(e){row=null}
+   if(!row)return slug;
+   if(user&&row.owner_id&&row.owner_id===user.id)return slug; /* own — update same URL */
+   slug=base+"-"+(i+1); /* another owner or locked legacy row */
  }
  return base+"-"+Date.now().toString(36);
 }
 function portfolioLiveLink(slug){
  return (CONFIG.SITE_URL||(location.origin+location.pathname)).replace(/#.*$/,"")+"#/p/"+slug;
 }
-function showPublishModal(slug,cloudOk){
+function showPublishModal(slug,cloudOk,errStatus){
  const link=portfolioLiveLink(slug);
  $("#publishIcon").textContent=cloudOk?"🎉":"⚠️";
- $("#publishTitle").textContent=cloudOk?"Your portfolio is live!":"Cloud publish failed";
+ $("#publishTitle").textContent=cloudOk?"Your portfolio is live!":
+   (errStatus===401||errStatus===403)?"Login / owner check failed":"Cloud publish failed";
  $("#publishNote").textContent=cloudOk
-  ?"This is your separate live portfolio page. Share this link anywhere — it opens on any device, logged in or not."
-  :"Your portfolio was saved on this device only. Check your internet and press Retry Publish to make it live for everyone.";
+  ?"This is your professional live portfolio website. Share this link anywhere — anyone can view it, but only your logged-in email ("+((currentUser&&currentUser.email)||"your account")+") can edit it."
+  :(errStatus===401||errStatus===403)
+   ?"Your portfolio was NOT published. Publishing/editing needs the same logged-in email that owns it. Login with that email and press Retry Publish."
+   :"Your portfolio was NOT published live. Check your internet and press Retry Publish.";
  $("#publishLink").value=link;
  const open=$("#publishOpenBtn");open.href=link;
  $("#publishRetryBtn").style.display=cloudOk?"none":"";
@@ -1632,24 +1710,114 @@ $("#publishShareBtn").onclick=async()=>{
  if(navigator.share){try{await navigator.share({title:state.data.name+" — Folivex Portfolio",text:"Check out my portfolio",url:link})}catch(e){}}
  else{$("#publishCopyBtn").click()}};
 $("#publishRetryBtn").onclick=()=>{$("#publishModal").classList.remove("open");$("#publishBtn").click()};
+function loadRecordIntoEditor(rec,slug){
+ const tpl=TEMPLATES.find(t=>t.id===rec.templateId)||TEMPLATES[0];
+ state.template=tpl;state.accent=rec.accent||tpl.accent;state.font=rec.font||tpl.font;
+ state.fontSize=rec.fontSize||100;state.density=rec.density||100;
+ if(rec.sections)state.sections=rec.sections;
+ if(rec.show)state.show=rec.show;
+ state.data=JSON.parse(JSON.stringify(rec.data||{}));
+ state.editingSlug=slug||rec.slug||null;
+ $("#selName").textContent=tpl.name+" — editing your portfolio "+(state.editingSlug?("("+state.editingSlug+")"):"");
+ buildForm();renderPreview();
+}
 async function publishPortfolio(){
  const btn=$("#publishBtn");
  if(!state.data.name||!state.data.name.trim()){toast("Add your name first, then publish");return}
+ const token=await getSessionToken();
+ if(!currentUser||!token){
+   pendingPublish=true;
+   try{localStorage.setItem("rb_pending_publish","1")}catch(e){}
+   openAuth("Login to publish your portfolio");
+   const note=$("#authNote");
+   if(note)note.textContent="Login to publish — only your email can edit your portfolio. After login, publishing will continue.";
+   toast("Login to publish — only your email can edit your portfolio");
+   return;
+ }
  btn.disabled=true;const oldText=btn.textContent;btn.textContent="Publishing live…";
- let slug=slugify(state.data.name),cloudOk=false;
- try{slug=await uniquePortfolioSlug(slug)}catch(e){}
+ let slug=state.editingSlug||slugify(state.data.name),cloudOk=false,errStatus=0;
+ try{
+   if(state.editingSlug){
+     const row=await cloudLoadPortfolioRow(state.editingSlug);
+     if(row&&row.owner_id!==currentUser.id){
+       slug=await uniquePortfolioSlug(slugify(state.data.name),currentUser);
+     }
+   }else{
+     slug=await uniquePortfolioSlug(slug,currentUser);
+   }
+ }catch(e){}
  const record={slug,templateId:state.template.id,accent:state.accent,font:state.font,
    fontSize:state.fontSize,density:state.density,sections:state.sections,show:state.show,
+   owner_id:currentUser.id,owner_email:currentUser.email,
    data:JSON.parse(JSON.stringify(state.data)),publishedAt:new Date().toISOString()};
- cachePortfolioLocal(record);
- try{await cloudSavePortfolio(record);cloudOk=true}catch(e){cloudOk=false}
+ try{await cloudSavePortfolio(record,token);cloudOk=true}
+ catch(e){cloudOk=false;errStatus=e.status||0}
  btn.disabled=false;btn.textContent=oldText;
- try{localStorage.setItem("rb_my_portfolio",JSON.stringify({slug,link:portfolioLiveLink(slug),cloud:cloudOk}))}catch(e){}
- renderDashboard();
- showPublishModal(slug,cloudOk);
- toast(cloudOk?"Portfolio is LIVE — link ready to share":"Cloud publish failed — press Retry Publish");
+ if(cloudOk){
+   state.editingSlug=slug;
+   cachePortfolioLocal(record);
+   try{localStorage.setItem("rb_my_portfolio",JSON.stringify({slug,link:portfolioLiveLink(slug),cloud:true,owner_id:currentUser.id}))}catch(e){}
+ }
+ renderDashboard();renderMyPortfolios();
+ showPublishModal(slug,cloudOk,errStatus);
+ toast(cloudOk?"Portfolio is LIVE — only your email can edit it":
+   (errStatus===401||errStatus===403)?"Not published — login with the owner email":"Cloud publish failed — press Retry Publish");
 }
 $("#publishBtn").onclick=publishPortfolio;
+/* Dashboard: only MY portfolios (owner_id = me), with View/Copy/Edit/Delete */
+async function renderMyPortfolios(){
+ const box=$("#myPortfolios");if(!box)return;
+ if(!currentUser){
+   box.innerHTML=`<div class="my-pf-row"><span><b>Login to see your portfolios</b><br>
+     <span class="lk">Your published portfolios are tied to your email — only you can edit them.</span></span>
+     <span style="flex:1"></span><button class="btn small" id="myPfLogin">Login</button></div>`;
+   const b=$("#myPfLogin");if(b)b.onclick=()=>openAuth("Welcome back");
+   const dp=$("#dashPortfolios");if(dp)dp.textContent=0;
+   return;
+ }
+ box.innerHTML=`<p class="note">Loading your portfolios…</p>`;
+ let rows=[];
+ try{
+   const token=await getSessionToken();
+   const url=CONFIG.SUPABASE_URL+"/rest/v1/portfolios?owner_id=eq."
+     +encodeURIComponent(currentUser.id)
+     +"&select=slug,data,owner_id,owner_email,created_at&order=created_at.desc";
+   const res=await fetch(url,{headers:supabaseHeaders({"Accept":"application/json"},token)});
+   if(res.ok)rows=await res.json();
+ }catch(e){rows=[]}
+ const dp=$("#dashPortfolios");if(dp)dp.textContent=rows.length;
+ if(!rows.length){
+   box.innerHTML=`<div class="my-pf-row"><span><b>No portfolio published yet</b><br>
+     <span class="lk">Publish from the editor — it will appear here, editable only by ${esc(currentUser.email||"your email")}.</span></span>
+     <span style="flex:1"></span><a class="btn small" href="#editor">Publish Portfolio</a></div>`;
+   return;
+ }
+ box.innerHTML=rows.map(r=>{
+   const d=(r.data&&r.data.data)||{},link=portfolioLiveLink(r.slug);
+   return `<div class="my-pf-row"><span><b>${esc(d.name||r.slug)}</b> · ${esc(d.role||"")}<br>
+     <span class="lk">${esc(link)}</span></span><span style="flex:1"></span>
+     <a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener">View</a>
+     <button class="btn small ghost" data-pf-copy="${esc(link)}">Copy</button>
+     <button class="btn small" data-pf-edit="${esc(r.slug)}">Edit</button>
+     <button class="btn small ghost" data-pf-del="${esc(r.slug)}">Delete</button></div>`;
+ }).join("");
+ $$("#myPortfolios [data-pf-copy]").forEach(b=>b.onclick=async()=>{
+   try{await navigator.clipboard.writeText(b.dataset.pfCopy);toast("Portfolio link copied")}
+   catch(e){prompt("Copy your portfolio link:",b.dataset.pfCopy)}});
+ $$("#myPortfolios [data-pf-edit]").forEach(b=>b.onclick=async()=>{
+   const row=await cloudLoadPortfolioRow(b.dataset.pfEdit);
+   if(row&&row.data){loadRecordIntoEditor(row.data,row.slug);
+     location.hash="#editor";document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+     toast("Editing your portfolio — Publish updates the same link")}});
+ $$("#myPortfolios [data-pf-del]").forEach(b=>b.onclick=async()=>{
+   if(!confirm("Delete this portfolio? Its link will stop working."))return;
+   const token=await getSessionToken();
+   const res=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/portfolios?slug=eq."
+     +encodeURIComponent(b.dataset.pfDel),
+     {method:"DELETE",headers:supabaseHeaders({},token)});
+   toast(res.ok?"Portfolio deleted":"Delete failed — only the owner can delete");
+   renderMyPortfolios();renderDashboard();});
+}
 let portfolioLoadToken=0;
 async function renderPortfolio(slug){
  const token=++portfolioLoadToken,box=$("#portfolio");
@@ -1657,45 +1825,76 @@ async function renderPortfolio(slug){
  $("#site").style.display="none";box.classList.add("open");
  box.innerHTML=`<div class="wrap" style="padding:60px 16px"><h2>Loading portfolio…</h2>
    <p class="sub">Fetching this live portfolio, one moment.</p></div>`;
- let rec=null;
- try{rec=await cloudLoadPortfolio(slug);if(rec)cachePortfolioLocal(rec)}
- catch(e){rec=null}
- if(token!==portfolioLoadToken)return; /* user navigated away meanwhile */
- if(!rec)rec=readPortfolioLocal(slug);
+ let row=null,rec=null;
+ try{row=await cloudLoadPortfolioRow(slug);rec=row?row.data:null;
+   if(rec)cachePortfolioLocal(rec)}
+ catch(e){row=null;rec=null}
+ if(token!==portfolioLoadToken)return;
+ if(!rec){rec=readPortfolioLocal(slug);
+   if(rec)row={slug,data:rec,owner_id:rec.owner_id||null,owner_email:rec.owner_email||null}}
  if(!rec){box.innerHTML=`<div class="wrap" style="padding:60px 16px"><h2>Portfolio not found</h2>
    <p class="sub">This portfolio link has not been published yet, or it could not be loaded. Check the link, or build yours free.</p><a class="btn" href="#top">Build yours free</a></div>`;return}
- const tpl=TEMPLATES.find(t=>t.id===rec.templateId)||TEMPLATES[0],d=rec.data,accent=rec.accent;
- const saved={sections:state.sections,show:state.show};state.sections=rec.sections;state.show=rec.show;
+ /* Make sure auth state is known before deciding Edit visibility */
+ if(!currentUser){try{await getSessionToken()}catch(e){}}
+ if(token!==portfolioLoadToken)return;
+ const isOwner=!!(currentUser&&row&&row.owner_id&&currentUser.id===row.owner_id);
+ const tpl=TEMPLATES.find(t=>t.id===rec.templateId)||TEMPLATES[0],d=rec.data,accent=rec.accent||tpl.accent;
+ const saved={sections:state.sections,show:state.show};
+ if(rec.sections)state.sections=rec.sections;if(rec.show)state.show=rec.show;
  const cv=renderCV(tpl,d,{accent,font:rec.font,fontSize:rec.fontSize,density:rec.density});
+ const skillsSec=skillsHTML(d,accent,"#ede9fe","bars",false);
+ const expSec=entriesRich(d.experience||[],accent,"#ede9fe","timeline");
+ const eduSec=entriesRich(d.education||[],accent,"#ede9fe","standard");
+ const projSec=entriesRich(d.projects||[],accent,"#ede9fe","standard");
  state.sections=saved.sections;state.show=saved.show;
  const link=location.href;
+ const links=(d.links||[]).filter(l=>l.url);
  box.innerHTML=`
  <div style="background:#070b24;color:#fff;padding:12px 0"><div class="wrap" style="display:flex;align-items:center;gap:12px">
    <a class="logo" href="#top" style="font-size:19px"><span class="fmark sm">F</span>Folivex</a>
    <span style="color:#c9cdf5;font-size:13px">Live Portfolio</span><span style="flex:1"></span>
-   <a class="btn small" href="#top">Build yours free →</a></div></div>
- <div class="pf-hero" style="background:linear-gradient(120deg,${accent},${accent}bb)"><div class="wrap">
+   ${isOwner?`<button class="btn small" id="pfEditBtn">✎ Edit Portfolio</button>`:""}
+   <a class="btn small ghost" href="#top">Build yours free →</a></div></div>
+ <div class="pf-hero2" style="background:linear-gradient(120deg,#070b24,${accent})"><div class="wrap">
+   ${portraitHTML(d,accent,148,"50%")}
+   <div style="min-width:240px;flex:1">
    <div style="font-size:13px;font-weight:800;letter-spacing:2px;opacity:.9">LIVE PORTFOLIO</div>
-   <h1 style="font-size:clamp(30px,5vw,50px);margin:8px 0 4px">${esc(d.name)}</h1>
-   <div style="font-size:18px;font-weight:700;opacity:.95">${esc(d.role)}${d.city?" · "+esc(d.city):""}</div>
-   <div class="linkbtns">
+   <h1 style="font-size:clamp(32px,5vw,54px);margin:8px 0 4px;color:#fff">${esc(d.name)}</h1>
+   <div style="font-size:19px;font-weight:700;opacity:.95">${esc(d.role)}${d.city?" · "+esc(d.city):""}</div>
+   <div style="margin-top:10px">${isOwner
+     ?`<span class="owner-badge">● You own this portfolio — only your email can edit it</span>`
+     :`<span class="owner-badge">View only</span>`}</div>
+   <div class="linkbtns" style="margin-top:16px">
      ${d.email?`<a class="btn" style="background:#fff;color:${accent}" href="mailto:${esc(d.email)}">Email me</a>`:""}
      ${d.phone?`<a class="btn ghost" href="tel:${esc(d.phone.replace(/\s/g,""))}">Call</a>`:""}
      <button class="btn ghost" id="copyLink">Copy portfolio link</button>
-     <a class="btn ghost" href="#editor">Edit / build yours free</a>
-   </div></div></div>
- <div class="wrap pf-body">
-   <div class="pf-card"><h2 style="margin-bottom:10px">About</h2><p style="line-height:1.7;color:#334155">${esc(d.summary)}</p>
-   ${d.links.filter(l=>l.url).length?`<h3 style="margin:18px 0 8px">My links & backlinks</h3>
-     <div class="linkbtns">${d.links.filter(l=>l.url).map(l=>`<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label||l.url)}</a>`).join("")}</div>`:""}
+     ${isOwner?`<button class="btn" id="pfEditBtn2">✎ Edit Portfolio</button>`:""}
+   </div></div></div></div>
+ <div class="pf-site">
+   <div class="pf-grid2">
+   <div class="pf-card2 full"><h2>About</h2><p style="line-height:1.75;color:#334155">${esc(d.summary||"")}</p>
+   ${links.length?`<h3 style="margin:18px 0 8px">My links & backlinks</h3>
+     <div class="linkbtns">${links.map(l=>`<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label||l.url)}</a>`).join("")}</div>`:""}
    </div>
+   ${skillsSec?`<div class="pf-card2"><h2>Skills</h2>${skillsSec}</div>`:""}
+   ${eduSec?`<div class="pf-card2"><h2>Education</h2>${eduSec}</div>`:""}
+   ${expSec?`<div class="pf-card2 full"><h2>Experience</h2>${expSec}</div>`:""}
+   ${projSec?`<div class="pf-card2 full"><h2>Projects</h2>${projSec}</div>`:""}
+   </div>
+   <h2 style="margin:30px 0 14px;text-align:center">Resume — ${esc(tpl.name)}</h2>
    <div class="sheet" style="max-width:880px;margin:0 auto">${cv}</div>
    <p class="note" style="text-align:center;margin-top:18px">Made free with Folivex · Design: ${esc(tpl.name)}</p>
  </div>`;
  $("#copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Portfolio link copied")}
    catch(e){prompt("Copy your portfolio link:",link)}};
+ const doEdit=()=>{loadRecordIntoEditor(rec,slug);location.hash="#editor";
+   setTimeout(()=>document.getElementById("editor").scrollIntoView({behavior:"smooth"}),60);
+   toast("Editing your portfolio — Publish updates the same link")};
+ const eb=$("#pfEditBtn");if(eb)eb.onclick=doEdit;
+ const eb2=$("#pfEditBtn2");if(eb2)eb2.onclick=doEdit;
  window.scrollTo(0,0);
 }
+
 function renderLegal(kind){
  const box=$("#legal");$("#site").style.display="none";
  $("#portfolio").classList.remove("open");box.classList.add("open");
@@ -1706,7 +1905,7 @@ function renderLegal(kind){
  <p class="sub">Last updated: 21 December 2026 · Folivex is a free resume and portfolio builder.</p>
  ${privacy?`
  <h3>What we collect</h3><p>When you create an account we store your email and profile details from Google or email sign-up (via Supabase Auth). Resume and portfolio content you publish is stored in our Supabase database so your portfolio link works on any device. Drafts may also be saved in your browser (localStorage).</p>
- <h3>Published portfolios are public</h3><p><b>Warning:</b> a published portfolio link is public — anyone who has the link can view the name, contact details, links and resume content on that page. Do not publish private information you do not want shared. Only publish contact details you are happy for employers and the public to see.</p>
+ <h3>Published portfolios are public</h3><p><b>Warning:</b> a published portfolio link is public — anyone who has the link can view the name, contact details, links and resume content on that page. Do not publish private information you do not want shared. Only publish contact details you are happy for employers and the public to see. Only the logged-in email that published a portfolio can edit or delete it; everyone else can only view it.</p>
  <h3>How we use data</h3><ul><li>To run your account, editor, downloads and portfolio pages.</li><li>To keep the service secure and working.</li><li>We do not sell your personal data.</li></ul>
  <h3>Third-party services</h3><p>Folivex uses Supabase (database/authentication), Google (optional sign-in) and GitHub Pages (hosting). Their privacy policies apply to their processing.</p>
  <h3>Your choices</h3><p>You can edit your content anytime, stop publishing, or ask us to delete your account and published portfolio. Clearing your browser storage removes local drafts.</p>
@@ -1743,6 +1942,8 @@ async function getSupabase(){
  return supabaseClient;
 }
 let currentUser=null;
+let currentSession=null;
+let pendingPublish=false;
 function userDisplay(user){
  const md=(user&&user.user_metadata)||{};
  const name=md.full_name||md.name||((user&&user.email)||"User").split("@")[0];
@@ -1754,8 +1955,9 @@ function setAvatar(el,d){
  if(d.avatar){el.innerHTML=`<img src="${esc(d.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`}
  else el.textContent=(d.name||"U").trim().charAt(0).toUpperCase();
 }
-function updateAuthUI(user){
+function updateAuthUI(user,session){
  currentUser=user||null;
+ currentSession=session||(user?currentSession:null);
  const loggedIn=!!user,d=user?userDisplay(user):null;
  document.body.classList.toggle("logged-in",loggedIn);
  const lb=$("#loginBtn"),sb=$("#signupBtn"),area=$("#authArea");
@@ -1776,14 +1978,24 @@ function updateAuthUI(user){
    const du=$("#dashUser");if(du)du.style.display="none";
    const menu=$("#userMenu");if(menu)menu.style.display="none";
  }
+ if(typeof renderMyPortfolios==="function")renderMyPortfolios();
+}
+function afterAuthChange(){
+ if(typeof renderMyPortfolios==="function")renderMyPortfolios();
+ if(pendingPublish&&currentUser){pendingPublish=false;
+   try{localStorage.removeItem("rb_pending_publish")}catch(e){}
+   setTimeout(()=>publishPortfolio(),350);}
 }
 async function initAuth(){
  try{
   const sb=await getSupabase();if(!sb)return;
   const {data}=await sb.auth.getSession();
-  updateAuthUI(data&&data.session?data.session.user:null);
+  updateAuthUI(data&&data.session?data.session.user:null,data&&data.session);
+  try{if(localStorage.getItem("rb_pending_publish")==="1"&&data&&data.session)pendingPublish=true}catch(e){}
+  afterAuthChange();
   sb.auth.onAuthStateChange((event,session)=>{
-    updateAuthUI(session?session.user:null);
+    updateAuthUI(session?session.user:null,session);
+    afterAuthChange();
     if(event==="SIGNED_IN"&&session&&session.user){
       $("#authModal").classList.remove("open");
       toast("Welcome, "+userDisplay(session.user).first+" — you are logged in");
@@ -1810,7 +2022,7 @@ $$("[data-mm-auth]").forEach(b=>b.onclick=()=>{$("#mobileMenu").classList.remove
 const _dash=$("#dashBtn");if(_dash)_dash.onclick=()=>document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
 const _logout=$("#logoutBtn");if(_logout)_logout.onclick=async()=>{
  try{const sb=await getSupabase();if(sb)await sb.auth.signOut()}catch(e){}
- updateAuthUI(null);toast("Logged out");
+ updateAuthUI(null,null);afterAuthChange();toast("Logged out");
 };
 $("#googleBtn").onclick=async()=>{
  const note=$("#authNote");note.textContent="Connecting to Google…";
@@ -1830,7 +2042,7 @@ $("#authSubmit").onclick=async()=>{
    const {data,error}=signup?await sb.auth.signUp({email,password:pass})
                         :await sb.auth.signInWithPassword({email,password:pass});
    note.textContent=error?error.message:(signup?"Account created — check your email to confirm.":"Signed in. Welcome back!");
-   if(!error&&data&&data.user){updateAuthUI(data.user);
+   if(!error&&data&&data.user){updateAuthUI(data.user,data.session);afterAuthChange();
      toast("Welcome, "+userDisplay(data.user).first+" — you are logged in");}
    if(!error)setTimeout(()=>$("#authModal").classList.remove("open"),700);
  }catch(e){note.textContent="Something went wrong. Please try again."}
@@ -1888,7 +2100,7 @@ tsToggle("#tsBold","bold");tsToggle("#tsItalic","italic");tsToggle("#tsUnderline
 const _tsc=$("#tsColor");if(_tsc)_tsc.oninput=e=>{state.textStyle.color=e.target.value;state.accent=e.target.value;const ap=$("#accentPick");if(ap)ap.value=e.target.value;renderPreview()};
 $$("[data-align]").forEach(b=>b.onclick=()=>{state.textStyle.align=b.dataset.align;$$("[data-align]").forEach(x=>x.classList.toggle("on",x===b));applyTextSettings()});
 const _pub=$("#publishBtn");if(_pub)_pub.addEventListener("click",()=>setTimeout(renderDashboard,1200));
-renderDashboard();
+renderDashboard();renderMyPortfolios();
 
 /* ---------- AI Assistant (rule-based, free) ---------- */
 const AI_SKILLS={
@@ -1914,7 +2126,7 @@ function aiGenerate(kind){
  if(kind==="summary"||kind==="portfolio"){
    d.summary=`${role} with proven experience in ${field.toLowerCase()}, specialising in ${top}. Recognised for delivering measurable results, collaborating with cross-functional teams and continuously improving quality. Now seeking a role where I can create real impact and grow with a forward-thinking organisation.`;
  }
- if(kind==="skills"||kind==="portfolio"){d.skills=skills}
+ if(kind==="skills"||kind==="portfolio"){d.skills=skills;d.skillLevels=skills.split(",").map((x,i)=>88-i*3)}
  if(kind==="ats"){
    const jd=$("#jd").value.trim();
    if(jd){jdMatch();const out=$("#aiOut");if(out)out.textContent="ATS check done — see job match and missing keywords below. Add the true keywords to your skills and experience.";}
@@ -2042,7 +2254,7 @@ function aiRecommend(){
    buildForm();renderPreview();toast("AI summary applied to your resume");
    document.getElementById("editor").scrollIntoView({behavior:"smooth"});});
  const as=$("#aiApplySkills");if(as)as.onclick=()=>{
-   state.data.skills=aiRec.skills.join(", ");buildForm();renderPreview();
+   state.data.skills=aiRec.skills.join(", ");state.data.skillLevels=aiRec.skills.map((x,i)=>88-i*3);buildForm();renderPreview();
    toast("AI recommended skills applied");
    document.getElementById("editor").scrollIntoView({behavior:"smooth"});};
  const ab=$("#aiApplyBullets");if(ab)ab.onclick=()=>{
